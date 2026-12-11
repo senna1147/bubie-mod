@@ -123,6 +123,8 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
 
     private final BubieInventory inventory = new BubieInventory(this);
     private final JobRunner runner = new JobRunner(this);
+    /** A following Miner is busy with an ore (see EscortMineGoal): it keeps its working look instead of FOLLOWING. */
+    public boolean escorting;
     /** What it was hit with while working as a Dummy (not saved: a fresh log after a reload). */
     private final DamageLog damageLog = new DamageLog();
     private final Dj dj = new Dj(this);
@@ -243,6 +245,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         goalSelector.addGoal(2, new BubieFleeGoal(this));
         goalSelector.addGoal(3, new RestGoal(this));
         goalSelector.addGoal(4, new WorkGoal(this));
+        goalSelector.addGoal(4, new com.bubie.entity.ai.EscortMineGoal(this)); // a following Miner takes the ores it passes
         goalSelector.addGoal(5, new FollowOwnerGoal(this));
         // also flagless: a greeting or a glance, never in the way of work
         goalSelector.addGoal(6, new BubieSocialGoal(this));
@@ -1121,7 +1124,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
                 getNavigation().stop();
                 setStatus(Status.STAYING);
             }
-        } else if (getMode() == Mode.FOLLOW && getStatus() != Status.FLEEING && !runner.isDelivering()) {
+        } else if (getMode() == Mode.FOLLOW && getStatus() != Status.FLEEING && !runner.isDelivering() && !escorting) {
             setStatus(Status.FOLLOWING);
         }
         if (getStatus().problem && tickCount % 40 == 0 && level() instanceof ServerLevel server) {

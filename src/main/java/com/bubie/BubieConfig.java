@@ -18,6 +18,7 @@ public final class BubieConfig {
     public static final ModConfigSpec.IntValue SCAN_PER_TICK;
     public static final ModConfigSpec.BooleanValue STATION_LOADS_CHUNKS;
     public static final ModConfigSpec.BooleanValue TELEPORT_WHEN_STUCK;
+    public static final ModConfigSpec.BooleanValue ESCORT_MINING;
     public static final ModConfigSpec.IntValue HOME_RADIUS;
     public static final ModConfigSpec.BooleanValue ADVANCED_JOBS_NEED_CHIP;
 
@@ -47,6 +48,8 @@ public final class BubieConfig {
                 .define("stationLoadsChunks", false);
         TELEPORT_WHEN_STUCK = b.comment("A Bubie that cannot walk back to its chest or station (e.g. from the bottom of a sand pit) teleports there.")
                 .define("teleportWhenStuck", true);
+        ESCORT_MINING = b.comment("A Miner that follows its owner (no area) mines the ores it sees open to the air around them, and lights the dark with its torches.")
+                .define("escortMining", true);
         HOME_RADIUS = b.comment("Without a marked area, a new Bubie works this many blocks around its chest (or Station).",
                         "Each Bubie can change it in its menu.")
                 .defineInRange("homeRadius", 8, 2, 64);
