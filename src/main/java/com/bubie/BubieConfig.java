@@ -17,6 +17,7 @@ public final class BubieConfig {
     public static final ForgeConfigSpec.IntValue SCAN_PER_TICK;
     public static final ForgeConfigSpec.BooleanValue STATION_LOADS_CHUNKS;
     public static final ForgeConfigSpec.BooleanValue TELEPORT_WHEN_STUCK;
+    public static final ForgeConfigSpec.BooleanValue ESCORT_MINING;
     public static final ForgeConfigSpec.IntValue HOME_RADIUS;
     public static final ForgeConfigSpec.BooleanValue ADVANCED_JOBS_NEED_CHIP;
 
@@ -46,10 +47,13 @@ public final class BubieConfig {
                 .define("stationLoadsChunks", false);
         TELEPORT_WHEN_STUCK = b.comment("A Bubie that cannot walk back to its chest or station (e.g. from the bottom of a sand pit) teleports there.")
                 .define("teleportWhenStuck", true);
+        ESCORT_MINING = b.comment("The Miner follows its owner and mines the ores it sees on the way, lighting the dark with its torches.",
+                        "Turned off, a Miner only follows.")
+                .define("escortMining", true);
         HOME_RADIUS = b.comment("Without a marked area, a new Bubie works this many blocks around its chest (or Station).",
                         "Each Bubie can change it in its menu.")
                 .defineInRange("homeRadius", 8, 2, 64);
-        ADVANCED_JOBS_NEED_CHIP = b.comment("The Miner, Builder, Courier and Guard jobs need a Program Chip installed.",
+        ADVANCED_JOBS_NEED_CHIP = b.comment("The Builder, Courier and Guard jobs need a Program Chip installed.",
                         "Off: every job is open from the start. Packs can turn it on to pace progression.")
                 .define("advancedJobsNeedChip", false);
         SPEC = b.build();

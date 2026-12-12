@@ -11,7 +11,9 @@ public enum Status {
     NEEDS_PROGRAM(true), GUARDING(false), ON_GUARD(false),
     TOOL_NO_ENERGY(true),
     /** Working as a Dummy: standing still, waiting to be hit. */
-    TRAINING(false);
+    TRAINING(false),
+    /** A Miner in Follow mode, stopped for an ore it saw on the way. */
+    MINING_ON_THE_WAY(false);
 
     /** Problems the player must fix: the Bubie shows a 404 face and a balloon. */
     public final boolean problem;

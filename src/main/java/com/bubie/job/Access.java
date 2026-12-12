@@ -40,7 +40,8 @@ import java.util.PriorityQueue;
  * Only natural blocks are ever broken (stone, dirt, sand, gravel, ores, terracotta, natural leaves), never anything
  * with a block entity or that looks built. Fluids next to a block are plugged before it is opened. Blocks it had to
  * break that were not part of the job itself are remembered as scars, and once the job runs out of work it fills
- * them back in, farthest from the way out first, so it never closes the path behind it.
+ * them back in, farthest from the way out first, so it never closes the path behind it. The blocks it stacked under
+ * itself to climb are taken down first, from the top.
  */
 final class Access {
     /** Terrain changes it may make for one trip, however well it goes. */
@@ -51,6 +52,8 @@ final class Access {
     private final BubieEntity bubie;
     /** Blocks broken to get somewhere that the job would not have broken, and what they were. */
     private final Map<BlockPos, BlockState> scars = new LinkedHashMap<>();
+    /** Blocks it stacked under itself to climb, and what it put there: taken down again before the scars are filled. */
+    private final Map<BlockPos, BlockState> props = new LinkedHashMap<>();
     @Nullable
     private BlockPos stepsFor;
     private int steps, lastStep;
@@ -68,6 +71,13 @@ final class Access {
         plan = null;
         restoring = null;
         restoreTicks = 0;
+    }
+
+    /** Stops following the way it planned (the ground opened up for walking); what it changed is still put back. */
+    void dropPlan() {
+        stepsFor = null;
+        steps = 0;
+        plan = null;
     }
 
     private String failure = "none";
@@ -92,7 +102,7 @@ final class Access {
     }
 
     boolean hasScars() {
-        return !scars.isEmpty();
+        return !scars.isEmpty() || !props.isEmpty();
     }
 
     int scarCount() {
@@ -100,25 +110,34 @@ final class Access {
     }
 
     void saveScars(CompoundTag tag) {
-        if (scars.isEmpty()) return;
+        if (!scars.isEmpty()) tag.put("Scars", write(scars));
+        if (!props.isEmpty()) tag.put("Props", write(props));
+    }
+
+    private static ListTag write(Map<BlockPos, BlockState> blocks) {
         ListTag list = new ListTag();
-        scars.forEach((pos, state) -> {
+        blocks.forEach((pos, state) -> {
             CompoundTag entry = new CompoundTag();
             entry.putLong("Pos", pos.asLong());
             entry.put("State", NbtUtils.writeBlockState(state));
             list.add(entry);
         });
-        tag.put("Scars", list);
+        return list;
     }
 
     void loadScars(CompoundTag tag) {
-        scars.clear();
-        if (!tag.contains("Scars", Tag.TAG_LIST)) return;
-        ListTag list = tag.getList("Scars", Tag.TAG_COMPOUND);
+        read(tag, "Scars", scars);
+        read(tag, "Props", props);
+    }
+
+    private static void read(CompoundTag tag, String key, Map<BlockPos, BlockState> into) {
+        into.clear();
+        if (!tag.contains(key, Tag.TAG_LIST)) return;
+        ListTag list = tag.getList(key, Tag.TAG_COMPOUND);
         for (int i = 0; i < list.size(); i++) {
             CompoundTag entry = list.getCompound(i);
             BlockState state = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), entry.getCompound("State"));
-            if (!state.isAir()) scars.put(BlockPos.of(entry.getLong("Pos")), state);
+            if (!state.isAir()) into.put(BlockPos.of(entry.getLong("Pos")), state);
         }
     }
 
@@ -127,7 +146,7 @@ final class Access {
     /** Cells searched at most when planning a way (a box a few blocks around the Bubie and its goal). */
     private static final int MAX_NODES = 6000;
     /** Extra cost of a block to break, of a floor to fill, of a step up or down (walking a block costs 1). */
-    private static final double BREAK = 4, FILL = 6, CLIMB = 0.4;
+    private static final double BREAK = 4, FILL = 6, CLIMB = 0.4, PILLAR = 2;
 
     /** The cells its feet go through, from where it stood when planning to where it can do what it came for. */
     @Nullable
@@ -182,6 +201,7 @@ final class Access {
             replans++;
             return true;
         }
+        if (next.equals(feet.above()) && passable(level, next)) return pillar(level, feet);
         Prep prep = prepare(level, feet, next, job);
         if (prep == Prep.CHANGED) {
             steps++;
@@ -190,13 +210,37 @@ final class Access {
             bubie.spendEnergy(20);
             return true;
         }
-        if (prep == Prep.BLOCKED || ++stall > 6) {
+        if (prep == Prep.BLOCKED || ++stall > 12) { // 12 tries a quarter of a second apart
             failure = prep == Prep.BLOCKED ? "a block it could not open or fill at " + next.toShortString() : "could not step to " + next.toShortString();
             plan = null; // the world is not as planned (or it can't get there): plan again
             replans++;
             return true;
         }
         walk(next);
+        return true;
+    }
+
+    /**
+     * Up one block where it stands: a hop, and a block put down where its feet were (what a player does to climb out of
+     * a pit). The way is planned again if it has no block left or the block will not go there.
+     */
+    private boolean pillar(ServerLevel level, BlockPos feet) {
+        Vec3 was = bubie.position();
+        bubie.getNavigation().stop();
+        bubie.setPos(feet.getX() + 0.5, feet.getY() + 1.0, feet.getZ() + 0.5);
+        if (!fill(level, feet)) {
+            bubie.setPos(was.x, was.y, was.z);
+            failure = "could not put a block under itself at " + feet.toShortString() + (hasFiller() ? "" : " (no filler left)");
+            plan = null;
+            replans++;
+            return true;
+        }
+        props.put(feet.immutable(), level.getBlockState(feet));
+        bubie.setDeltaMovement(0, 0.1, 0);
+        bubie.swing(InteractionHand.MAIN_HAND);
+        bubie.spendEnergy(20);
+        steps++;
+        stall = 0;
         return true;
     }
 
@@ -256,6 +300,7 @@ final class Access {
                 for (int dy = -1; dy <= 1; dy++) moves.add(at.relative(dir).above(dy));
             }
             moves.add(at.below());
+            moves.add(at.above()); // straight up, a block put under itself (a ravine wall, a pit with no room for steps)
             for (BlockPos next : moves) {
                 if (next.getX() < minX || next.getX() > maxX || next.getY() < minY || next.getY() > maxY
                         || next.getZ() < minZ || next.getZ() > maxZ) continue;
@@ -281,6 +326,8 @@ final class Access {
             cost += BREAK;
         }
         if (down) return safeDrop(level, next) ? cost : -1;
+        // up on a block of its own: no digging, so cheaper than cutting a step, but only with a block to stand on
+        if (next.equals(at.above())) return filler ? cost + PILLAR : -1;
         BlockPos floor = next.below();
         if (sturdy(level, floor)) return cost;
         if (!filler || !level.getBlockState(floor).canBeReplaced()) return -1;
@@ -409,6 +456,7 @@ final class Access {
      * the scar farthest from it goes first, so the way out stays open until last. True while there is work left.
      */
     boolean restore(ServerLevel level, @Nullable BlockPos exit) {
+        if (takeDownProps(level)) return true;
         scars.keySet().removeIf(pos -> !passable(level, pos)); // filled by someone else
         if (scars.isEmpty()) {
             restoring = null;
@@ -447,6 +495,41 @@ final class Access {
             if (BlockBreaker.place(bubie, next, block)) {
                 bubie.swing(InteractionHand.MAIN_HAND);
                 scars.remove(next);
+                restoring = null;
+            }
+            return true;
+        }
+        if (restoreTicks % 10 == 1) head(level, next);
+        return true;
+    }
+
+    /**
+     * Takes down the blocks it stacked to climb, the highest first (it may be standing on the column: it drops a block
+     * at a time). A block someone changed since is left alone. True while it is at it.
+     */
+    private boolean takeDownProps(ServerLevel level) {
+        props.entrySet().removeIf(e -> level.getBlockState(e.getKey()) != e.getValue());
+        if (props.isEmpty()) return false;
+        Comparator<BlockPos> highest = Comparator.comparingInt(BlockPos::getY);
+        BlockPos next = props.keySet().stream()
+                .max(highest.thenComparingDouble(p -> -p.distToCenterSqr(bubie.position()))).orElseThrow();
+        if (!next.equals(restoring)) {
+            restoring = next;
+            restoreTicks = 0;
+        }
+        restoreTicks++;
+        if (restoreTicks > 400) {
+            props.remove(next); // can't get to it: that block stays
+            restoring = null;
+            return true;
+        }
+        if (bubie.canReach(next)) {
+            bubie.getNavigation().stop();
+            bubie.lookAtBlock(next);
+            if (restoreTicks % 8 != 0) return true;
+            JobRunner.equipBestTool(bubie, props.get(next));
+            if (BlockBreaker.breakBlock(bubie, next, bubie.getTool())) {
+                props.remove(next);
                 restoring = null;
             }
             return true;

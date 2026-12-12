@@ -87,9 +87,6 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
     private static final EntityDataAccessor<Optional<UUID>> DATA_OWNER = define(EntityDataSerializers.OPTIONAL_UUID);
     private static final EntityDataAccessor<Byte> DATA_MODE = define(EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Byte> DATA_JOB = define(EntityDataSerializers.BYTE);
-    private static final EntityDataAccessor<Byte> DATA_MINE_MODE = define(EntityDataSerializers.BYTE);
-    /** The way the Miner's tunnel goes (a Direction's 3D data value), or -1: along the area's long side. */
-    private static final EntityDataAccessor<Byte> DATA_TUNNEL_DIR = define(EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Byte> DATA_COURIER_MODE = define(EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Byte> DATA_FILTER = define(EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Byte> DATA_FACE = define(EntityDataSerializers.BYTE);
@@ -126,6 +123,8 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
 
     private final BubieInventory inventory = new BubieInventory(this);
     private final JobRunner runner = new JobRunner(this);
+    /** A following Miner is busy with an ore (see EscortMineGoal): it keeps its working look instead of FOLLOWING. */
+    public boolean escorting;
     /** What it was hit with while working as a Dummy (not saved: a fresh log after a reload). */
     private final DamageLog damageLog = new DamageLog();
     private final Dj dj = new Dj(this);
@@ -212,10 +211,8 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         entityData.define(DATA_OWNER, Optional.empty());
         entityData.define(DATA_MODE, (byte) Mode.FOLLOW.ordinal());
         entityData.define(DATA_JOB, (byte) JobType.NONE.ordinal());
-        entityData.define(DATA_MINE_MODE, (byte) MineMode.VEIN.ordinal());
-        entityData.define(DATA_TUNNEL_DIR, (byte) -1);
         entityData.define(DATA_COURIER_MODE, (byte) CourierMode.GATHER.ordinal());
-        entityData.define(DATA_FILTER, (byte) DigFilter.ALL);
+        entityData.define(DATA_FILTER, (byte) DigFilter.DEFAULT);
         entityData.define(DATA_FACE, (byte) Face.IDLE.ordinal());
         entityData.define(DATA_BOOTING, false);
         entityData.define(DATA_STATUS, (byte) Status.IDLE.ordinal());
@@ -251,6 +248,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         goalSelector.addGoal(2, new BubieFleeGoal(this));
         goalSelector.addGoal(3, new RestGoal(this));
         goalSelector.addGoal(4, new WorkGoal(this));
+        goalSelector.addGoal(4, new com.bubie.entity.ai.EscortMineGoal(this)); // a following Miner takes the ores it passes
         goalSelector.addGoal(5, new FollowOwnerGoal(this));
         // also flagless: a greeting or a glance, never in the way of work
         goalSelector.addGoal(6, new BubieSocialGoal(this));
@@ -350,35 +348,13 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
     }
 
     public void setJob(JobType job) {
+        if (job == JobType.DIGGER) job = JobType.QUARRY; // the Digger is the Quarry with its filters now
         if (job == getJob()) return;
         entityData.set(DATA_JOB, (byte) job.ordinal());
         updateCarriedPreview();
         runner.reset();
         // taking its job away while it works: it comes back to follow
         if (!job.works() && getMode() == Mode.WORK) setMode(Mode.FOLLOW);
-    }
-
-    public MineMode getMineMode() {
-        return MineMode.byId(entityData.get(DATA_MINE_MODE));
-    }
-
-    /** Which way the Miner's tunnel goes, as drawn in the 3D view; null: along the area's long side. */
-    @Nullable
-    public Direction getTunnelDir() {
-        int id = entityData.get(DATA_TUNNEL_DIR);
-        return id < 2 || id > 5 ? null : Direction.from3DDataValue(id);
-    }
-
-    public void setTunnelDir(@Nullable Direction dir) {
-        byte id = (byte) (dir == null || !dir.getAxis().isHorizontal() ? -1 : dir.get3DDataValue());
-        if (id == entityData.get(DATA_TUNNEL_DIR)) return;
-        entityData.set(DATA_TUNNEL_DIR, id);
-        runner.reset();
-    }
-
-    public void setMineMode(MineMode mode) {
-        entityData.set(DATA_MINE_MODE, (byte) mode.ordinal());
-        runner.reset();
     }
 
     public CourierMode getCourierMode() {
@@ -421,10 +397,19 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         else if (status.problem && !old.problem) playGesture(Gesture.SHRUG);
     }
 
+    /**
+     * The motion its swing shows: the job's, except that a Digger with a shovel in hand scoops like the old Digger did
+     * (with a pickaxe it swings like a Quarry). Both sides know the job and the tool.
+     */
+    public JobType motion() {
+        JobType job = getJob();
+        return job == JobType.QUARRY && getTool().getItem() instanceof net.minecraft.world.item.ShovelItem ? JobType.DIGGER : job;
+    }
+
     /** A tool swing long enough to read each job's motion (vanilla's is 6 ticks); both sides know the job. */
     /** How long a swing of its job's tool lasts (1.20.1 keeps LivingEntity's own private; used by the model). */
     public int getCurrentSwingDuration() {
-        return switch (getJob()) {
+        return switch (motion()) {
             case LUMBERJACK, FARMER, RANCHER -> 12;
             case DIGGER -> 10;
             case MINER, QUARRY -> 8;
@@ -541,7 +526,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
     /** The moment of each job's swing where something flies: wood chips off the axe, dirt off the shovel. */
     private void swingEffects() {
         if (!swinging) return;
-        JobType job = getJob();
+        JobType job = motion();
         int at = job == JobType.LUMBERJACK ? 6 : job == JobType.DIGGER ? 7 : -1;
         if (at < 0 || swingTime != at) return;
         Direction facing = getDirection();
@@ -621,11 +606,9 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         return min.isPresent() && max.isPresent() ? new WorkArea(min.get(), max.get()) : null;
     }
 
-    /** A new area forgets the tunnel's direction: the 3D view sets it again right after, the Clipboard doesn't. */
     public void setArea(@Nullable WorkArea area) {
         entityData.set(DATA_AREA_MIN, area == null ? Optional.empty() : Optional.of(area.min()));
         entityData.set(DATA_AREA_MAX, area == null ? Optional.empty() : Optional.of(area.max()));
-        entityData.set(DATA_TUNNEL_DIR, (byte) -1);
         runner.reset();
     }
 
@@ -753,7 +736,6 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
             case LUMBERJACK -> WorkArea.around(c, r, 3, 24);
             case MINER -> WorkArea.around(c, r, 24, 4);
             case QUARRY -> pitInFront(c, r, 16, 1);
-            case DIGGER -> pitInFront(c, r, 6, 4);
             default -> WorkArea.around(c, r, 3, 5);
         };
     }
@@ -1036,7 +1018,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         if (status == Status.NO_ENERGY || status == Status.CHARGING || status == Status.RESTING) return Face.SLEEP;
         if (status == Status.STUCK) return Face.LOST;
         if (status.problem) return Face.ERROR;
-        if (status == Status.WORKING) return Face.WORK;
+        if (status == Status.WORKING || status == Status.MINING_ON_THE_WAY) return Face.WORK;
         return Face.IDLE;
     }
 
@@ -1130,7 +1112,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
                 getNavigation().stop();
                 setStatus(Status.STAYING);
             }
-        } else if (getMode() == Mode.FOLLOW && getStatus() != Status.FLEEING && !runner.isDelivering()) {
+        } else if (getMode() == Mode.FOLLOW && getStatus() != Status.FLEEING && !runner.isDelivering() && !escorting) {
             setStatus(Status.FOLLOWING);
         }
         if (getStatus().problem && tickCount % 40 == 0 && level() instanceof ServerLevel server) {
@@ -1425,10 +1407,9 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         if (owner != null) tag.putUUID("Owner", owner);
         tag.putByte("Mode", (byte) getMode().ordinal());
         tag.putByte("Job", (byte) getJob().ordinal());
-        tag.putByte("MineMode", (byte) getMineMode().ordinal());
-        tag.putByte("TunnelDir", entityData.get(DATA_TUNNEL_DIR));
         tag.putByte("CourierMode", (byte) getCourierMode().ordinal());
         tag.putByte("DigFilter", (byte) getDigFilter());
+        tag.putBoolean("DigEverything", true); // the filter has its EVERYTHING bit: no Quarry/Digger conversion on load
         tag.putByte("Radius", entityData.get(DATA_RADIUS));
         tag.putInt("Energy", getEnergy());
         tag.put("Look", getSavedLook().save());
@@ -1456,10 +1437,22 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         setOwnerUUID(tag.hasUUID("Owner") ? tag.getUUID("Owner") : null);
         entityData.set(DATA_MODE, tag.getByte("Mode"));
         entityData.set(DATA_JOB, tag.getByte("Job"));
-        entityData.set(DATA_MINE_MODE, tag.getByte("MineMode"));
         // saves from before the Courier had two modes (and before the Sorter existed) are GATHER
         entityData.set(DATA_COURIER_MODE, tag.contains("CourierMode") ? tag.getByte("CourierMode") : (byte) 0);
-        entityData.set(DATA_FILTER, tag.contains("DigFilter") ? tag.getByte("DigFilter") : (byte) DigFilter.ALL);
+        int filter = tag.contains("DigFilter") ? tag.getByte("DigFilter") & DigFilter.ALL : DigFilter.MATERIALS;
+        if (!tag.getBoolean("DigEverything")) {
+            // saved before the Quarry and the Digger became one job: a Quarry digs everything, a Digger keeps its filters
+            if (getJob() == JobType.DIGGER) {
+                entityData.set(DATA_JOB, (byte) JobType.QUARRY.ordinal());
+                filter &= DigFilter.MATERIALS;
+                if (filter == 0) filter = DigFilter.MATERIALS; // never everything: an old Digger left stone alone
+            } else {
+                filter = DigFilter.EVERYTHING.bit() | (filter & DigFilter.MATERIALS);
+            }
+        }
+        entityData.set(DATA_FILTER, (byte) filter);
+        // a Miner saved working an area (the Vein and Tunnel modes are gone): it comes back to follow its owner
+        if (getMode() == Mode.WORK && !getJob().works()) entityData.set(DATA_MODE, (byte) Mode.FOLLOW.ordinal());
         entityData.set(DATA_RADIUS, tag.contains("Radius") ? tag.getByte("Radius")
                 : (byte) (BubieConfig.SPEC.isLoaded() ? BubieConfig.HOME_RADIUS.get() : 8));
         entityData.set(DATA_ENERGY, tag.getInt("Energy"));
@@ -1468,7 +1461,6 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         WorkArea area = tag.contains("Area") ? WorkArea.load(tag.getCompound("Area")) : null;
         entityData.set(DATA_AREA_MIN, area == null ? Optional.empty() : Optional.of(area.min()));
         entityData.set(DATA_AREA_MAX, area == null ? Optional.empty() : Optional.of(area.max()));
-        entityData.set(DATA_TUNNEL_DIR, tag.contains("TunnelDir") ? tag.getByte("TunnelDir") : (byte) -1);
         setChest(tag.contains("Chest") ? BlockPos.of(tag.getLong("Chest")) : null);
         setHome(tag.contains("Home") ? BlockPos.of(tag.getLong("Home")) : null,
                 tag.contains("HomeDim") ? tag.getString("HomeDim") : null);

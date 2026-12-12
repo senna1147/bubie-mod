@@ -57,7 +57,7 @@ public abstract class Job {
         return 0;
     }
 
-    /** Finished for good (the area dug out, the tunnel done, the base built). */
+    /** Finished for good (the area dug out, the base built). */
     public boolean isDone() {
         return false;
     }
@@ -84,7 +84,7 @@ public abstract class Job {
     }
 
     /**
-     * Next block to work on. Most jobs scan the area; the tunnel miner follows a plan.
+     * Next block to work on. Most jobs scan the area; some follow a plan of their own.
      * Returns null while still scanning, or {@link JobRunner#NOTHING} when there is nothing to do right now.
      */
     @Nullable

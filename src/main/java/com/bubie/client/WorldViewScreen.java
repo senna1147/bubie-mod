@@ -2,7 +2,6 @@ package com.bubie.client;
 
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.WorkArea;
-import com.bubie.job.TunnelPlan;
 import com.bubie.job.WorldTargets;
 import com.bubie.network.PickAreaPayload;
 import com.bubie.network.PickTargetPayload;
@@ -100,10 +99,7 @@ public class WorldViewScreen extends Screen {
         int tipColor = BubieUi.AMBER_LIGHT;
         WorkArea draft = AreaDraft.area();
         if (press == Press.AREA && draft != null) {
-            TunnelPlan plan = AreaDraft.plan();
-            if (plan != null) {
-                tip = Component.translatable("bubie.ui.view.drag_tunnel", tunnelLength(draft, plan), AreaDraft.value());
-            } else if (AreaDraft.editable()) {
+            if (AreaDraft.editable()) {
                 tip = Component.translatable("bubie.ui.view.drag", draft.sizeX(), draft.sizeZ(),
                         Component.translatable(AreaDraft.key()), AreaDraft.value());
             } else {
@@ -124,7 +120,6 @@ public class WorldViewScreen extends Screen {
 
         // bottom: how it works
         String hintKey = !AreaDraft.drawable(bubie.getJob()) ? "bubie.ui.view.hint"
-                : AreaDraft.isTunnel() ? "bubie.ui.view.hint_tunnel"
                 : AreaDraft.editable() ? "bubie.ui.view.hint_area" : "bubie.ui.view.hint_area_box";
         Component hint = Component.translatable(hintKey);
         List<FormattedCharSequence> rows = font.split(hint, Math.max(120, w - 2 * (M + ARM + 150)));
@@ -138,23 +133,17 @@ public class WorldViewScreen extends Screen {
     }
 
     /**
-     * Bottom right, once there is an area: its size, and what the wheel changes with − and + buttons. A pit's depth and
-     * a tunnel's height are the things a rectangle on the ground can't show, so they get their own control; a tunnel
-     * also says what ores are most common at its height.
+     * Bottom right, once there is an area: its size, and what the wheel changes with − and + buttons. A pit's depth is
+     * the thing a rectangle on the ground can't show, so it gets its own control.
      */
     private void drawAreaPanel(GuiGraphics g, int mouseX, int mouseY) {
         WorkArea draft = AreaDraft.area();
         if (draft == null) return;
-        TunnelPlan plan = AreaDraft.plan();
-        Component hint = minecraft != null && minecraft.level != null ? AreaDraft.oreHint(minecraft.level) : null;
         int pw = 140, ph = AreaDraft.editable() ? 42 : 22;
-        if (hint != null) ph += 12;
         int px = width - M - 8 - pw, py = height - M - 30 - ph;
         g.fill(px, py, px + pw, py + ph, 0xCC1B181E);
         g.fill(px, py, px + pw, py + 1, BubieUi.AMBER_DARK);
-        Component size = plan != null
-                ? Component.translatable("bubie.ui.view.tunnel_size", tunnelLength(draft, plan), branchLength(draft, plan))
-                : Component.translatable("bubie.ui.view.size", draft.sizeX() + "×" + draft.sizeY() + "×" + draft.sizeZ());
+        Component size = Component.translatable("bubie.ui.view.size", draft.sizeX() + "×" + draft.sizeY() + "×" + draft.sizeZ());
         g.drawString(font, font.plainSubstrByWidth(size.getString(), pw - 10), px + 6, py + 6, BubieUi.AMBER_LIGHT, false);
         if (!AreaDraft.editable() || AreaDraft.key() == null) return;
 
@@ -168,18 +157,6 @@ public class WorldViewScreen extends Screen {
         String value = String.valueOf(AreaDraft.value());
         int vx = minusX + BTN + (plusX - minusX - BTN - font.width(value)) / 2;
         g.drawString(font, value, vx, ry + 3, BubieUi.AMBER_LIGHT, false);
-        if (hint != null) g.drawString(font, font.plainSubstrByWidth(hint.getString(), pw - 10), px + 6, ry + 17, BubieUi.AMBER_DARK, false);
-    }
-
-    /** How long a tunnel's corridor is: the area's side along the way it goes. */
-    private static int tunnelLength(WorkArea area, TunnelPlan plan) {
-        return plan.forward().getAxis() == net.minecraft.core.Direction.Axis.X ? area.sizeX() : area.sizeZ();
-    }
-
-    /** How far its branches reach on each side (the wider one). */
-    private static int branchLength(WorkArea area, TunnelPlan plan) {
-        int width = plan.forward().getAxis() == net.minecraft.core.Direction.Axis.X ? area.sizeZ() : area.sizeX();
-        return width - 1 - (width - 1) / 2;
     }
 
     private void smallButton(GuiGraphics g, int x, int y, String label, int mouseX, int mouseY) {
@@ -295,9 +272,7 @@ public class WorldViewScreen extends Screen {
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BASS.value(), 0.6F));
             return;
         }
-        net.minecraft.core.Direction dir = AreaDraft.tunnelDir();
-        com.bubie.Bubie.CHANNEL.sendToServer(new PickAreaPayload(bubie.getId(), area.min(), area.max(),
-                (byte) (dir == null ? -1 : dir.get3DDataValue())));
+        com.bubie.Bubie.CHANNEL.sendToServer(new PickAreaPayload(bubie.getId(), area.min(), area.max()));
         minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
     }
 

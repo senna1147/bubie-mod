@@ -9,7 +9,6 @@ import com.bubie.entity.DigFilter;
 import com.bubie.entity.Dj;
 import com.bubie.entity.DamageLog;
 import com.bubie.entity.JobType;
-import com.bubie.entity.MineMode;
 import com.bubie.entity.Mode;
 import com.bubie.entity.Status;
 import com.bubie.entity.WorkArea;
@@ -28,6 +27,8 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
@@ -240,8 +241,9 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
             hits.add(new Hit(BubieMenu.GRID_X - 1, 5, font.width(bubie.getDisplayName()) + 13, 11, this::startRename,
                     Component.translatable("bubie.ui.rename.tip")));
         }
+        drawModes(g, bubie);
         drawTabs(g);
-        int cx = PANEL_X + 4, cy = PANEL_Y + 22;
+        int cx = PANEL_X + 4, cy = PANEL_Y + 38;
         switch (tab) {
             case JOB -> drawJob(g, bubie, cx, cy);
             case AREA -> drawArea(g, bubie, cx, cy);
@@ -329,6 +331,48 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
         if (y + font.split(help, PANEL_W - 8).size() * 10 <= PANEL_Y + PANEL_H - 2) paragraph(g, help, x, y, theme().dim());
     }
 
+    /** When a job was picked in this menu (the Work button lights up for a moment if it is not working yet). */
+    private long jobPickedAt;
+
+    /**
+     * Follow / Stay / Work on top of every tab: what the Bubie does is the first thing you reach for, whichever tab is
+     * open. Work is always there; without a job it is greyed out and a click opens the Job tab instead. The Miner works
+     * by following: its Work is greyed out too, and a click sets it to follow.
+     */
+    private void drawModes(GuiGraphics g, BubieEntity bubie) {
+        int x = PANEL_X + 3, w = PANEL_W - 6, y = PANEL_Y + 4;
+        JobType job = bubie.getJob();
+        boolean hasJob = job.works(), miner = job == JobType.MINER;
+        Mode[] modes = Mode.values();
+        int bw = (w - (modes.length - 1)) / modes.length;
+        // for a few seconds after a job is picked, the mode that puts it to work blinks
+        Mode toWork = hasJob ? Mode.WORK : miner ? Mode.FOLLOW : null;
+        boolean pulse = toWork != null && bubie.getMode() != toWork && Util.getMillis() - jobPickedAt < 4000
+                && (Util.getMillis() / 300) % 2 == 0;
+        for (int i = 0; i < modes.length; i++) {
+            Mode mode = modes[i];
+            int bx = x + i * (bw + 1), bwi = i == modes.length - 1 ? x + w - bx : bw;
+            if (mode == Mode.WORK && !hasJob) {
+                // greyed out: a click goes where a job is picked
+                g.fill(bx, y, bx + bwi, y + 13, 0x30FFFFFF);
+                Component label = Component.translatable(mode.key());
+                int tw = font.width(label);
+                float scale = tw > bwi - 4 ? (bwi - 4) / (float) tw : 1.0F;
+                g.pose().pushPose();
+                g.pose().translate(bx + bwi / 2.0F, y + (13 - 8 * scale) / 2.0F, 0.0F);
+                g.pose().scale(scale, scale, 1.0F);
+                g.drawString(font, label, -tw / 2, 0, theme().dim(), false);
+                g.pose().popPose();
+                if (miner) hits.add(new Hit(bx, y, bwi, 13, () -> send(BubieCommandPayload.SET_MODE, Mode.FOLLOW.ordinal()), tip("mode.work.miner")));
+                else hits.add(new Hit(bx, y, bwi, 13, () -> tab = Tab.JOB, tip("mode.work.no_job")));
+                continue;
+            }
+            fittedButton(g, bx, y, bwi, 13, Component.translatable(mode.key()),
+                    bubie.getMode() == mode || mode == toWork && pulse, () -> send(BubieCommandPayload.SET_MODE, mode.ordinal()),
+                    tip("mode." + mode.name().toLowerCase() + (mode == Mode.FOLLOW && minesWhileFollowing(bubie) ? ".miner" : "")));
+        }
+    }
+
     private void drawTabs(GuiGraphics g) {
         // Tabs as wide as their labels plus a little air. Four words are wider than the panel in some languages, so
         // the whole row is shrunk together instead of letting the labels touch: same padding everywhere.
@@ -348,12 +392,12 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
             Tab t = tabs[i];
             int w = i == n - 1 ? left : Math.max(12, Math.round((font.width(labels[i]) + pad * 2) * scale));
             left -= w;
-            fittedButton(g, x, PANEL_Y + 4, w, 13, labels[i], tab == t, () -> tab = t, null);
+            fittedButton(g, x, PANEL_Y + 20, w, 13, labels[i], tab == t, () -> tab = t, null);
             x += w + gap;
         }
     }
 
-    private static final int STAGE_H = 52, CELL_H = 20, COLS = 4;
+    private static final int STAGE_H = 40, CELL_H = 20, COLS = 4;
 
     /** The Bubie the Job tab shows, made on the client and never added to the world. */
     @Nullable
@@ -409,8 +453,9 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
         JobType job = bubie.getJob();
         // the Dummy's log needs the room, so it gets no 3D stage
         int stageH = job == JobType.DUMMY ? 0 : STAGE_H;
-        int nameY = y + (stageH > 0 ? stageH + 3 : 0);
-        int gridY = nameY + 13;
+        // the job's name sits on the floor of the stage, so the grid starts right under it
+        int nameY = stageH > 0 ? y + stageH - 11 : y;
+        int gridY = stageH > 0 ? y + stageH + 3 : y + 13;
         List<JobType> jobs = pickable();
         int cw = (w - (COLS - 1)) / COLS;
         JobType shown = job;
@@ -426,32 +471,35 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
             BubieUi.button(g, theme(), font, cx, cy, cw, CELL_H, Component.empty(), j == job, hover(cx, cy, cw, CELL_H));
             g.renderItem(JobIcons.of(j), cx + (cw - 16) / 2, cy + (CELL_H - 16) / 2);
             Component tip = Component.translatable(j.key()).append("\n").append(Component.translatable(j.descriptionKey()));
-            hits.add(new Hit(cx, cy, cw, CELL_H, () -> send(BubieCommandPayload.SET_JOB, j.ordinal()), tip));
+            hits.add(new Hit(cx, cy, cw, CELL_H, () -> {
+                send(BubieCommandPayload.SET_JOB, j.ordinal());
+                jobPickedAt = Util.getMillis();
+            }, tip));
         }
         y = gridY + ((jobs.size() + COLS - 1) / COLS) * (CELL_H + 1) + 3;
         if (job == JobType.DUMMY) {
             drawDummyLog(g, bubie, x, y, w);
             return;
         }
-        if (job == JobType.DIGGER) {
+        if (job == JobType.QUARRY) {
+            // Everything (the whole pit, with stairs) on its own row, or only the materials ticked below it
+            int mask = bubie.getDigFilter();
+            boolean all = (mask & DigFilter.EVERYTHING.bit()) != 0;
+            button(g, x, y, w, 13, Component.literal(all ? "✔ " : "  ").append(Component.translatable(DigFilter.EVERYTHING.key())), all,
+                    () -> send(BubieCommandPayload.TOGGLE_FILTER, DigFilter.EVERYTHING.ordinal()), tip("filter.everything"));
+            y += 15;
             int half = (w - 2) / 2;
-            DigFilter[] filters = DigFilter.values();
-            for (int i = 0; i < filters.length; i++) {
-                DigFilter f = filters[i];
-                boolean on = (bubie.getDigFilter() & f.bit()) != 0;
+            DigFilter[] materials = {DigFilter.SAND, DigFilter.GRAVEL, DigFilter.DIRT, DigFilter.CLAY};
+            for (int i = 0; i < materials.length; i++) {
+                DigFilter f = materials[i];
+                boolean on = !all && (mask & f.bit()) != 0;
                 button(g, x + (i % 2) * (half + 2), y + (i / 2) * 15, half, 13,
                         Component.literal(on ? "✔ " : "  ").append(Component.translatable(f.key())), on,
                         () -> send(BubieCommandPayload.TOGGLE_FILTER, f.ordinal()));
             }
-            y += (filters.length + 1) / 2 * 15;
-        } else if (job == JobType.MINER) {
-            for (MineMode m : MineMode.values()) {
-                button(g, x, y, w, 13, Component.translatable(m.key()), bubie.getMineMode() == m,
-                        () -> send(BubieCommandPayload.SET_MINE_MODE, m.ordinal()));
-                y += 15;
-            }
+            y += (materials.length + 1) / 2 * 15;
         } else if (job == JobType.COURIER) {
-            // Gather / Sort, side by side like the Digger's filters
+            // Gather / Sort, side by side like the Digger's materials
             int half = (w - 2) / 2;
             CourierMode[] modes = CourierMode.values();
             for (int i = 0; i < modes.length; i++) {
@@ -532,9 +580,13 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
         int w = PANEL_W - 8;
         WorkArea marked = bubie.getMarkedArea();
         WorkArea work = bubie.getWorkArea();
+        boolean miner = bubie.getJob() == JobType.MINER;
         label(g, Component.translatable("bubie.ui.area"), x, y);
         y += 10;
-        if (marked != null) {
+        if (miner) {
+            // it works where its owner goes: no area, no radius
+            y = paragraph(g, Component.translatable("bubie.ui.area.miner"), x, y, theme().dim()) + 4;
+        } else if (marked != null) {
             g.drawString(font, marked.describe(), x, y, theme().accent(), false);
             y += 10;
             g.drawString(font, Component.translatable("bubie.ui.area_max", maxAreaSide()), x, y, theme().dim(), false);
@@ -559,7 +611,7 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
             Component radius = Component.translatable("bubie.ui.radius", r);
             g.drawString(font, radius, x + (w - font.width(radius)) / 2, y + 3, theme().accentLight(), false);
             y += 16;
-            if (bubie.getJob() == JobType.QUARRY || bubie.getJob() == JobType.DIGGER) {
+            if (bubie.getJob() == JobType.QUARRY) {
                 y = paragraph(g, Component.translatable("bubie.ui.pit_in_front"), x, y, theme().dim());
                 y += 2;
             }
@@ -596,7 +648,12 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
         }
         y += 4;
         // the how-to, when it fits under the buttons (with an area, a chest and a home set, the player knows it already)
-        helpIfFits(g, Component.translatable("bubie.ui.area_help"), x, y);
+        if (!miner) helpIfFits(g, Component.translatable("bubie.ui.area_help"), x, y);
+    }
+
+    /** A Miner that will take the ores it sees when it follows (the Follow button says so). */
+    private static boolean minesWhileFollowing(BubieEntity bubie) {
+        return bubie.getJob() == JobType.MINER && BubieConfig.ESCORT_MINING.get();
     }
 
     private void drawStatus(GuiGraphics g, BubieEntity bubie, int x, int y) {
@@ -608,19 +665,8 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
         button(g, x, y, w, 13, Component.translatable("bubie.ui.edit_look"), false, () -> minecraft.setScreen(new LookScreen(this, bubie)));
         y += 17;
 
-        // Follow / Stay / Work in one row: the mode is the first thing you reach for. Without a job there is no Work.
-        boolean hasJob = bubie.getJob().works();
-        Mode[] modes = hasJob ? Mode.values() : new Mode[]{Mode.FOLLOW, Mode.STAY};
-        int bw = (w - (modes.length - 1)) / modes.length;
-        for (int i = 0; i < modes.length; i++) {
-            Mode mode = modes[i];
-            int bx = x + i * (bw + 1);
-            fittedButton(g, bx, y, i == modes.length - 1 ? x + w - bx : bw, 13, Component.translatable(mode.key()),
-                    bubie.getMode() == mode, () -> send(BubieCommandPayload.SET_MODE, mode.ordinal()),
-                    tip("mode." + mode.name().toLowerCase()));
-        }
-        y += 17;
-        if (!hasJob) y = paragraph(g, Component.translatable("bubie.ui.no_job"), x, y, theme().dim()) + 4;
+        readyMissing = false;
+        y = drawReady(g, bubie, x, y) + 4;
 
         // deliver what it carries to its Station, without leaving the home tab
         if (bubie.getMode() != Mode.WORK && bubie.getHome() != null) {
@@ -633,7 +679,8 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
         // with nothing to do, say what its job is looking for and where, instead of the plain "nothing to do"
         Component text = status == Status.NOTHING_TO_DO ? idleReason(bubie) : bubie.statusText();
         y = paragraph(g, text, x, y, status.problem ? BubieUi.RED : theme().accentLight());
-        if (status.problem) y = paragraph(g, Component.translatable(status.key() + ".help"), x, y, theme().dim());
+        // the how-to of a problem, unless the list above already points at the fix (a red line opens its tab)
+        if (status.problem && !readyMissing) y = paragraph(g, Component.translatable(status.key() + ".help"), x, y, theme().dim());
         if (bubie.getJob() == JobType.BUILDER && bubie.getBuildTotal() > 0) {
             int total = bubie.getBuildTotal(), placed = total - bubie.getBuildLeft();
             y += 6;
@@ -645,6 +692,7 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
         y += 6;
 
         // vitals: health here, and how long the battery still lasts (the bar itself is always on the right panel)
+        if (y + 28 > PANEL_Y + PANEL_H - 4) return;
         label(g, Component.translatable("bubie.ui.health"), x, y);
         y += 10;
         BubieUi.bar(g, theme(), x + 1, y, w - 2, 5, bubie.getHealth() / bubie.getMaxHealth(), BubieUi.GREEN);
@@ -669,13 +717,80 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
         if (!any) g.drawString(font, Component.translatable("bubie.ui.none"), x, y, theme().accentDark(), false);
     }
 
+    /**
+     * What the mode it is in takes, ticked off. To work: a job, the tool it cannot do without, and somewhere to work.
+     * Following: nothing but the owner, so only what a following Miner needs (a pickaxe, room for the ores) and how
+     * many torches it has to light the way. A missing one is red and a click opens the tab where it is fixed.
+     */
+    private int drawReady(GuiGraphics g, BubieEntity bubie, int x, int y) {
+        JobType job = bubie.getJob();
+        if (bubie.getMode() == Mode.FOLLOW) {
+            if (minesWhileFollowing(bubie)) {
+                y = readyRow(g, x, y, true, Component.translatable("bubie.ui.ready.escort"), Tab.JOB);
+                boolean tool = !bubie.getTool().isEmpty();
+                y = readyRow(g, x, y, tool, Component.translatable(tool ? "bubie.ui.ready.tool" : "bubie.ui.ready.no_tool"), null);
+                if (!hasRoom()) y = readyRow(g, x, y, false, Component.translatable("bubie.ui.ready.full"), null);
+            }
+            int torches = torches();
+            Component light = torches > 0 ? Component.translatable("bubie.ui.ready.torches", torches)
+                    : Component.translatable("bubie.ui.ready.no_torches");
+            g.drawString(font, Component.literal(torches > 0 ? "✔ " : "– ").append(light), x, y, torches > 0 ? theme().accent() : theme().dim(), false);
+            tipArea(x, y - 1, PANEL_W - 8, 10, Component.translatable("bubie.ui.ready.torches.tip"));
+            return y + 10;
+        }
+        // a Miner left to stay: it only mines while it follows
+        if (job == JobType.MINER) return readyRow(g, x, y, false, Component.translatable("bubie.ui.ready.miner_follow"), null);
+        if (!job.works()) return readyRow(g, x, y, false, Component.translatable("bubie.ui.ready.no_job"), Tab.JOB);
+        y = readyRow(g, x, y, true, Component.translatable(job.key()), Tab.JOB);
+        if (job == JobType.QUARRY) {
+            boolean tool = !bubie.getTool().isEmpty();
+            y = readyRow(g, x, y, tool, Component.translatable(tool ? "bubie.ui.ready.tool" : "bubie.ui.ready.no_tool"), null);
+        }
+        String place = bubie.getMarkedArea() != null ? "area" : bubie.getChest() != null ? "chest" : bubie.getHome() != null ? "home" : null;
+        return readyRow(g, x, y, place != null, Component.translatable(place != null ? "bubie.ui.ready.place." + place : "bubie.ui.ready.no_place"), Tab.AREA);
+    }
+
+    /** Torches in its storage, as the menu shows it. */
+    private int torches() {
+        int n = 0;
+        for (int i = 0; i < menu.openSlots(); i++) {
+            ItemStack stack = menu.getSlot(i).getItem();
+            if (stack.is(Items.TORCH)) n += stack.getCount();
+        }
+        return n;
+    }
+
+    /** An empty slot left in its storage. */
+    private boolean hasRoom() {
+        for (int i = 0; i < menu.openSlots(); i++) {
+            if (menu.getSlot(i).getItem().isEmpty()) return true;
+        }
+        return false;
+    }
+
+    /** A line of the list above was red this frame. */
+    private boolean readyMissing;
+
+    private int readyRow(GuiGraphics g, int x, int y, boolean ok, Component text, @Nullable Tab fix) {
+        if (!ok) readyMissing = true;
+        Component row = Component.literal(ok ? "✔ " : "✖ ").append(text);
+        int w = font.width(row);
+        boolean hover = fix != null && hover(x, y - 1, w, 10);
+        g.drawString(font, row, x, y, ok ? (hover ? theme().accentLight() : theme().accent()) : (hover ? 0xFFFF8080 : BubieUi.RED), false);
+        if (fix != null) hits.add(new Hit(x, y - 1, w, 10, () -> tab = fix, null));
+        return y + 10;
+    }
+
     /** Why a Bubie with nothing to do is waiting: what its job looks for, and where. */
     private static Component idleReason(BubieEntity bubie) {
         Component where;
         if (bubie.getMarkedArea() != null) where = Component.translatable("bubie.status.where.area");
         else if (bubie.getChest() != null) where = Component.translatable("bubie.status.where.chest", bubie.getWorkRadius());
         else where = Component.translatable("bubie.status.where.home", bubie.getWorkRadius());
-        return Component.translatable("bubie.status.nothing_to_do." + bubie.getJob().name().toLowerCase(), where);
+        // a Digger on some materials only says it is out of those
+        String job = bubie.getJob() == JobType.QUARRY && (bubie.getDigFilter() & DigFilter.EVERYTHING.bit()) == 0
+                ? "digger" : bubie.getJob().name().toLowerCase();
+        return Component.translatable("bubie.status.nothing_to_do." + job, where);
     }
 
     private void drawDj(GuiGraphics g, BubieEntity bubie, int x, int y) {

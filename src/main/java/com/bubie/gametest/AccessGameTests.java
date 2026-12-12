@@ -184,4 +184,55 @@ public class AccessGameTests {
             }
         });
     }
+
+    /**
+     * A one-block pit high on a stone wall, out of reach from the floor: the Quarry cuts steps up the wall to it (or
+     * stacks a block under itself) instead of standing under it.
+     */
+    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 800)
+    public static void quarryClimbsToABlockHighOnAWall(GameTestHelper helper) {
+        BubieGameTests.floor(helper, Blocks.STONE);
+        fill(helper, 10, 1, 1, 15, 9, 14, Blocks.STONE);
+        BlockPos ore = new BlockPos(10, 7, 7);
+        helper.setBlock(ore, Blocks.IRON_ORE);
+        BubieEntity bubie = BubieGameTests.bubie(helper, new BlockPos(5, 1, 7), JobType.QUARRY, new ItemStack(Items.IRON_PICKAXE),
+                ore, ore);
+        helper.succeedWhen(() -> helper.assertTrue(helper.getBlockState(ore).isAir(), "the block up the wall is dug; "
+                + bubie.getStatus() + " at " + helper.relativePos(bubie.blockPosition())));
+    }
+
+    /**
+     * A block in a ceiling over open ground, out of reach and with no wall to cut steps in: it climbs on blocks of its
+     * own, and takes the column down again once the job is done.
+     */
+    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 1200)
+    public static void quarryStacksBlocksToReachTheCeiling(GameTestHelper helper) {
+        BubieGameTests.floor(helper, Blocks.STONE);
+        fill(helper, 6, 8, 4, 14, 8, 10, Blocks.STONE); // a ceiling seven blocks over the floor
+        BlockPos ore = new BlockPos(10, 8, 7);
+        helper.setBlock(ore, Blocks.IRON_ORE);
+        BubieEntity bubie = BubieGameTests.bubie(helper, new BlockPos(5, 1, 7), JobType.QUARRY, new ItemStack(Items.IRON_PICKAXE),
+                ore, ore);
+        bubie.insert(new ItemStack(Items.COBBLESTONE, 16));
+        boolean[] climbed = {false};
+        helper.onEachTick(() -> {
+            if (!climbed[0]) climbed[0] = cobblestone(helper) > 0;
+        });
+        helper.succeedWhen(() -> {
+            helper.assertTrue(helper.getBlockState(ore).isAir(), "the block in the ceiling is dug; "
+                    + bubie.getStatus() + " at " + helper.relativePos(bubie.blockPosition()));
+            helper.assertTrue(climbed[0], "it climbed on blocks of its own");
+            int left = cobblestone(helper);
+            helper.assertTrue(left == 0, left + " blocks of its column still standing; " + bubie.getStatus() + " at "
+                    + helper.relativePos(bubie.blockPosition()));
+        });
+    }
+
+    private static int cobblestone(GameTestHelper helper) {
+        int n = 0;
+        for (int x = 0; x <= 15; x++) for (int y = 1; y <= 7; y++) for (int z = 0; z <= 15; z++) {
+            if (helper.getBlockState(new BlockPos(x, y, z)).is(Blocks.COBBLESTONE)) n++;
+        }
+        return n;
+    }
 }
