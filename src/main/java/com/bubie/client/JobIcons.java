@@ -23,8 +23,7 @@ public final class JobIcons {
         return switch (job) {
             case NONE -> Items.LEAD;
             case LUMBERJACK -> Items.IRON_AXE;
-            case DIGGER -> Items.IRON_SHOVEL;
-            case QUARRY -> Items.TNT;
+            case DIGGER, QUARRY -> Items.IRON_SHOVEL;
             case FARMER -> Items.IRON_HOE;
             case MINER -> Items.IRON_PICKAXE;
             case COLLECTOR -> Items.HOPPER;

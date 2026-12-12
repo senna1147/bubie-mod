@@ -8,7 +8,6 @@ import com.bubie.entity.DigFilter;
 import com.bubie.entity.Face;
 import com.bubie.entity.JobType;
 import com.bubie.entity.Look;
-import com.bubie.entity.MineMode;
 import com.bubie.entity.Mode;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -20,7 +19,8 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** A button in the Bubie's menu, sent to the server. */
 public record BubieCommandPayload(int entityId, int command, int value) implements CustomPacketPayload {
-    public static final int SET_MODE = 0, SET_JOB = 1, TOGGLE_FILTER = 2, SET_MINE_MODE = 3,
+    // 3 was the Miner's Vein/Tunnel mode, gone with its Work mode
+    public static final int SET_MODE = 0, SET_JOB = 1, TOGGLE_FILTER = 2,
             CLEAR_AREA = 4, CLEAR_CHEST = 5, CLEAR_HOME = 6, SET_LOOK = 7,
             DJ_TOGGLE = 8, DJ_VOLUME = 11, SET_RADIUS = 14, SET_COURIER_MODE = 15, DELIVER_HOME = 16,
             CLEAR_DUMMY_LOG = 17;
@@ -52,11 +52,15 @@ public record BubieCommandPayload(int entityId, int command, int value) implemen
                         job = job.step(bubie.getJob().step(1) == JobType.BUILDER ? 1 : -1);
                     }
                     bubie.setJob(job);
+                    // a staying Bubie given a job with somewhere to do it starts at once; a following one keeps following
+                    if (bubie.getMode() == Mode.STAY && job.works()
+                            && (bubie.getMarkedArea() != null || bubie.getChest() != null || bubie.getHome() != null)) {
+                        bubie.setMode(Mode.WORK);
+                    }
                 }
                 case TOGGLE_FILTER -> {
-                    if (v >= 0 && v < DigFilter.values().length) bubie.setDigFilter(bubie.getDigFilter() ^ DigFilter.values()[v].bit());
+                    if (v >= 0 && v < DigFilter.values().length) bubie.setDigFilter(DigFilter.click(bubie.getDigFilter(), DigFilter.values()[v]));
                 }
-                case SET_MINE_MODE -> bubie.setMineMode(MineMode.byId(v));
                 case SET_COURIER_MODE -> bubie.setCourierMode(CourierMode.byId(v));
                 case DELIVER_HOME -> bubie.deliverLootHome(player);
                 case CLEAR_AREA -> bubie.setArea(null);

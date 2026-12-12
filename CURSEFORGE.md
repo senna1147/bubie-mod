@@ -25,9 +25,8 @@ Several Bubies in the same area split the work, so they don't fight over the sam
 | Lumberjack | Fells whole trees (leaves log cabins alone), picks up the canopy drops and replants the same sapling. |
 | Courier | Gather: empties nearby chests, hoppers and furnace outputs into its home chest, or feeds a Builder what it still needs. Sort: files items into framed chests, then matching stacks, then empty chests, like a Copper Golem. |
 | Farmer | Harvests and replants crops (modded ones too), sugar cane, cactus, bamboo, pumpkins, melons, cocoa, nether wart and sweet berries. |
-| Quarry | Digs out the marked area with a staircase on the walls, and plugs water and lava with cobblestone first. |
-| Digger | Clears sand, gravel, dirt and clay layer by layer, with filters in the menu. |
-| Miner | Mines exposed ore veins (anything tagged `c:ores`) or digs a branch tunnel with torches. |
+| Digger | Digs out its area layer by layer. Everything empties it all and leaves a staircase on the walls; or tick only sand, gravel, dirt or clay. Plugs water and lava with cobblestone first. |
+| Miner | Follows you and mines the ores it sees on the way (anything tagged `c:ores`), lighting dark places with its torches. |
 | Collector | Picks up every dropped item in the area. |
 | Guard | Patrols the area, fights monsters with the weapon you give it (leaves creepers alone) and keeps watch at night. |
 | Rancher | Shears sheep, milks cows and mooshrooms, feeds pairs so they breed (up to 12 animals nearby) and brings the wool, eggs and milk to the chest. |
@@ -38,7 +37,7 @@ Several Bubies in the same area split the work, so they don't fight over the sam
 
 ## Show in world
 
-Open the Area tab and press Show in world: the camera flies out and orbits your Bubie in 3D. Click a chest or a Station to make it the home, Shift + drag on the ground to draw the work area, and use the mouse wheel to set how deep a Quarry or Digger goes. Miners get their branch tunnel drawn the same way.
+Open the Area tab and press Show in world: the camera flies out and orbits your Bubie in 3D. Click a chest or a Station to make it the home, Shift + drag on the ground to draw the work area, and use the mouse wheel to set how deep a Digger goes.
 
 ![Show in world](https://media.forgecdn.net/attachments/2376/701/bubie_world-gif.gif)
 
@@ -100,7 +99,7 @@ Crie o Bubie e clique no chão. Com a Prancheta, Shift + clique num baú ou Esta
 
 Em Mostrar no mundo a câmera voa em volta dele em 3D e você desenha a área de trabalho. A Câmera do Bubie deixa você ver pelos olhos dele, ao vivo. Ele nunca morre (desliga e vira item sem perder nada), abre portas, desvia de lava e tapa os buracos que cava. Para ver tudo, use `/bubie demo` (precisa de cheats) e depois `/bubie demo confirm`.
 
-Tarefas: Lenhador, Entregador, Fazendeiro, Pedreira, Escavador, Minerador, Coletor, Guarda, Pecuarista, Boneco e Construtor (opcional, com Base Blueprint). Tem também Bubie DJ: coloque um disco na aba DJ e a tela vira um equalizador.
+Tarefas: Lenhador, Entregador, Fazendeiro, Escavador, Minerador, Coletor, Guarda, Pecuarista, Boneco e Construtor (opcional, com Base Blueprint). Tem também Bubie DJ: coloque um disco na aba DJ e a tela vira um equalizador.
 
 ## Español
 
@@ -110,4 +109,4 @@ Crea el Bubie y haz clic en el suelo. Con el Portapapeles, Shift + clic en un co
 
 Mostrar en el mundo hace volar la cámara alrededor del Bubie en 3D para dibujar su área. La Cámara del Bubie te deja mirar a través de sus ojos, en directo. Nunca muere (se apaga como ítem sin perder nada), abre puertas, esquiva la lava y rellena los huecos que cava. Para verlo todo, usa `/bubie demo` (necesita cheats) y luego `/bubie demo confirm`.
 
-Trabajos: Leñador, Mensajero, Granjero, Cantera, Excavador, Minero, Recolector, Guardia, Ganadero, Muñeco y Constructor (opcional, con Base Blueprint). También hay Bubie DJ: pon un disco en la pestaña DJ y su pantalla se vuelve un ecualizador.
+Trabajos: Leñador, Mensajero, Granjero, Excavador, Minero, Recolector, Guardia, Ganadero, Muñeco y Constructor (opcional, con Base Blueprint). También hay Bubie DJ: pon un disco en la pestaña DJ y su pantalla se vuelve un ecualizador.

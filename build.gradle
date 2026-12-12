@@ -44,6 +44,8 @@ neoForge {
         shots {
             client()
             systemProperty 'bubie.shots', 'true'
+            // -PmenuShots: only the Bubie's menu tabs (a Miner and a Bubie with no job)
+            if (project.hasProperty('menuShots')) systemProperty 'bubie.menushots', project.property('menuShots').toString()
             // -PdjShots: only the DJ scene (face, menu tab)
             if (project.hasProperty('djShots')) systemProperty 'bubie.djshots', project.property('djShots').toString()
             // -PhatShots: only the profession hats and the Dummy's log

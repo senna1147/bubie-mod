@@ -211,8 +211,8 @@ public class PackCompatGameTests {
         if (skip(helper, "alltheores")) return;
         floor(helper, Blocks.STONE);
         helper.setBlock(new BlockPos(7, 1, 7), block("alltheores:tin_ore"));
-        BubieGameTests.bubie(helper, new BlockPos(4, 1, 7), JobType.MINER, new ItemStack(Items.STONE_PICKAXE),
-                new BlockPos(5, 0, 5), new BlockPos(9, 2, 9));
+        BubieGameTests.bubie(helper, new BlockPos(4, 1, 7), JobType.QUARRY, new ItemStack(Items.STONE_PICKAXE),
+                new BlockPos(5, 1, 5), new BlockPos(9, 2, 9));
         helper.succeedWhen(() -> helper.assertTrue(BubieGameTests.inChest(helper, item("alltheores:raw_tin")) >= 1, "raw tin in the chest"));
     }
 
@@ -221,8 +221,8 @@ public class PackCompatGameTests {
         if (skip(helper, "mekanismtools")) return;
         floor(helper, Blocks.STONE);
         helper.setBlock(new BlockPos(7, 1, 7), Blocks.DIAMOND_ORE);
-        BubieGameTests.bubie(helper, new BlockPos(4, 1, 7), JobType.MINER, new ItemStack(item("mekanismtools:osmium_pickaxe")),
-                new BlockPos(5, 0, 5), new BlockPos(9, 2, 9));
+        BubieGameTests.bubie(helper, new BlockPos(4, 1, 7), JobType.QUARRY, new ItemStack(item("mekanismtools:osmium_pickaxe")),
+                new BlockPos(5, 1, 5), new BlockPos(9, 2, 9));
         helper.succeedWhen(() -> helper.assertTrue(BubieGameTests.inChest(helper, Items.DIAMOND) >= 1, "a diamond in the chest"));
     }
 

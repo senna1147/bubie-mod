@@ -14,18 +14,30 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 
 /**
- * A Miner that follows its owner (no area needed) takes the ores it sees open to the air around them, lights the dark
- * with the torches it carries (the same rule as following), and goes back to following. Ores only, and only the ones
- * its pickaxe can harvest, so it can never dig up a base. The job runner is not involved: this is a short walk, a few
- * ticks of mining and a return.
+ * A Miner that follows its owner (no area needed) takes the ores it sees around them, lights the dark with the torches
+ * it carries (the same rule as following), and goes back to following. Ores only, and only the ones its pickaxe can
+ * harvest, so it can never dig up a base. "Sees" is meant: an ore is only taken when a line from the Bubie's eyes
+ * reaches one of its open faces, so an ore that only touches a hidden pocket of air inside the wall is left alone.
+ * Once it starts on a vein it finishes it: the ores the last one uncovered come next, nearest first, before it looks
+ * anywhere else, and it goes from one to the next without stopping (one stretch of work, not a trip per ore). The job
+ * runner is not involved.
  */
 public class EscortMineGoal extends Goal {
     /** How far around the Bubie it looks for an ore, and how far from the owner an ore may be. */
@@ -39,6 +51,10 @@ public class EscortMineGoal extends Goal {
     private float progress;
     private int ticks, torchCooldown, searchCooldown;
     private int lastStage = -1;
+    /** The ores the ones it mined uncovered: the rest of the vein it is on, taken before anything else. */
+    private final Set<BlockPos> vein = new LinkedHashSet<>();
+    /** Where its owner stands (an ore must be near it); a test sets it, having no owner. */
+    private BlockPos anchor = BlockPos.ZERO;
 
     public EscortMineGoal(BubieEntity bubie) {
         this.bubie = bubie;
@@ -53,7 +69,9 @@ public class EscortMineGoal extends Goal {
         LivingEntity owner = bubie.getOwner();
         if (owner == null || !owner.isAlive() || owner.level() != bubie.level()
                 || bubie.distanceToSqr(owner) > OWNER_FAR * OWNER_FAR) return false;
-        target = find(bubie, owner.blockPosition());
+        anchor = owner.blockPosition();
+        vein.clear();
+        target = find(bubie, anchor);
         return target != null;
     }
 
@@ -75,6 +93,7 @@ public class EscortMineGoal extends Goal {
     public void stop() {
         clearCrack();
         target = null;
+        vein.clear();
         bubie.getNavigation().stop();
         bubie.escorting = false;
     }
@@ -87,8 +106,11 @@ public class EscortMineGoal extends Goal {
     @Override
     public void tick() {
         if (target == null) return;
+        LivingEntity owner = bubie.getOwner();
+        if (owner != null) anchor = owner.blockPosition();
         ticks++;
         bubie.escorting = true;
+        bubie.setStatus(Status.MINING_ON_THE_WAY);
         if (bubie.canReach(target)) {
             bubie.getNavigation().stop();
             mine(bubie, target);
@@ -99,7 +121,6 @@ public class EscortMineGoal extends Goal {
 
     /** One tick of the work: a torch if it is dark here, else the next bit of mining. Static so a game test can drive it. */
     private void mine(BubieEntity b, BlockPos pos) {
-        bubie.setStatus(Status.WORKING);
         if (torchCooldown > 0) torchCooldown--;
         else torchCooldown = FollowOwnerGoal.placeTorch(b, null) ? 60 : 40;
         ServerLevel level = (ServerLevel) b.level();
@@ -126,15 +147,42 @@ public class EscortMineGoal extends Goal {
         if (progress < 1.0F) return;
         clearCrack();
         BlockBreaker.breakBlock(b, pos, tool);
-        target = null; // the next ore (often the one the last one uncovered) is looked for at once
-        searchCooldown = 0;
+        // what this ore was hiding is the rest of its vein: straight on to the next one, without a pause
+        for (Direction dir : Direction.values()) {
+            BlockPos next = pos.relative(dir);
+            if (isMinable(b, next)) vein.add(next.immutable());
+        }
+        target = next();
+        ticks = 0;
+        searchCooldown = 20;
+    }
+
+    /** The nearest ore left of the vein it is on, or else the nearest one it can see; null when there is none. */
+    @Nullable
+    private BlockPos next() {
+        BlockPos from = bubie.blockPosition();
+        vein.removeIf(p -> !isMinable(bubie, p) || p.distSqr(anchor) > LEASH * LEASH);
+        BlockPos best = null;
+        for (BlockPos p : vein) {
+            if (best == null || p.distSqr(from) < best.distSqr(from)) best = p;
+        }
+        if (best != null) {
+            vein.remove(best);
+            return best;
+        }
+        return find(bubie, anchor);
     }
 
     private void walk() {
-        if (ticks % 10 != 1) return;
+        // a new path at once when the last one ended short, else twice a second while it walks
+        if (ticks % 10 != 1 && !bubie.getNavigation().isDone()) return;
         Path path = bubie.getNavigation().createPath(target, 1);
-        if (path != null) bubie.getNavigation().moveTo(path, 1.2);
-        else target = null;
+        if (path != null && !(path.isDone() || path.getNodeCount() <= 1 && !path.canReach())) {
+            bubie.getNavigation().moveTo(path, 1.2);
+        } else {
+            target = next(); // out of reach from here: the next one
+            ticks = 0;
+        }
     }
 
     private void clearCrack() {
@@ -147,34 +195,54 @@ public class EscortMineGoal extends Goal {
 
     // ------------------------------------------------------------------ what it takes
 
-    /** A Miner that follows: the only thing this goal does. */
+    /** A Miner that follows, with room for what it mines (a full one would leave the ores on the ground). */
     public static boolean applies(BubieEntity bubie) {
-        return BubieConfig.ESCORT_MINING.get() && bubie.getJob() == JobType.MINER && bubie.getMode() == Mode.FOLLOW
-                && bubie.hasEnergy() && !bubie.runner().isDelivering() && bubie.getStatus() != Status.FLEEING;
+        return BubieConfig.ESCORT_MINING.get() && bubie.getJob() == JobType.MINER
+                && bubie.getMode() == Mode.FOLLOW && bubie.hasEnergy() && bubie.hasFreeSlot() && !bubie.runner().isDelivering() && bubie.getStatus() != Status.FLEEING;
     }
 
-    /** The nearest ore open to the air near the Bubie and the anchor (the owner), that its pickaxe can harvest. */
+    /**
+     * The nearest ore near the Bubie and the anchor (the owner) that its pickaxe can harvest and that it can see. The
+     * box holds a handful of ores at most, so the sight lines (one per open face, nearest ore first, stopping at the
+     * first one in view) cost next to nothing, and the search runs once a second.
+     */
     @Nullable
     public static BlockPos find(BubieEntity bubie, BlockPos anchor) {
-        ServerLevel level = (ServerLevel) bubie.level();
         BlockPos from = bubie.blockPosition();
-        BlockPos best = null;
-        double bestDistance = Double.MAX_VALUE;
+        List<BlockPos> ores = new ArrayList<>();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int dx = -SIDE; dx <= SIDE; dx++) {
             for (int dz = -SIDE; dz <= SIDE; dz++) {
                 for (int dy = -DOWN; dy <= UP; dy++) {
                     m.set(from.getX() + dx, from.getY() + dy, from.getZ() + dz);
                     if (m.distSqr(anchor) > LEASH * LEASH || !isMinable(bubie, m)) continue;
-                    double d = m.distSqr(from);
-                    if (d < bestDistance) {
-                        bestDistance = d;
-                        best = m.immutable();
-                    }
+                    ores.add(m.immutable());
                 }
             }
         }
-        return best;
+        ores.sort(Comparator.comparingDouble(p -> p.distSqr(from)));
+        for (BlockPos ore : ores) {
+            if (canSee(bubie, ore)) return ore;
+        }
+        return null;
+    }
+
+    /** Whether a line from the Bubie's eyes reaches one of the ore's open faces without a block in between. */
+    public static boolean canSee(BubieEntity bubie, BlockPos pos) {
+        ServerLevel level = (ServerLevel) bubie.level();
+        Vec3 eye = bubie.getEyePosition();
+        Vec3 center = Vec3.atCenterOf(pos);
+        for (Direction dir : Direction.values()) {
+            BlockState side = level.getBlockState(pos.relative(dir));
+            if (!side.isAir() && side.getFluidState().isEmpty()) continue;
+            // the middle of that face, a hair inside the ore, so the line ends on the ore itself
+            Vec3 face = center.add(dir.getStepX() * 0.45, dir.getStepY() * 0.45, dir.getStepZ() * 0.45);
+            // a face turned away from the Bubie cannot be seen from where it stands
+            if (eye.subtract(face).dot(Vec3.atLowerCornerOf(dir.getNormal())) <= 0) continue;
+            BlockHitResult hit = level.clip(new ClipContext(eye, face, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, bubie));
+            if (hit.getType() == HitResult.Type.MISS || hit.getBlockPos().equals(pos)) return true;
+        }
+        return false;
     }
 
     /** An ore with air or fluid beside it, not claimed by another Bubie, that the Bubie's tool can break and harvest. */
@@ -199,5 +267,22 @@ public class EscortMineGoal extends Goal {
         else {
             bubie.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.2);
         }
+    }
+
+    /** For the game test: a tick of the goal as it runs, around {@code owner} (a test world has no player to follow). */
+    public void tickForTest(BlockPos owner) {
+        anchor = owner;
+        if (target == null) target = find(bubie, owner);
+        if (target != null && !isMinable(bubie, target)) target = next();
+        if (target == null) return;
+        ticks++;
+        if (bubie.canReach(target)) mine(bubie, target);
+        else walk();
+    }
+
+    /** For the game test: the ore it is on now. */
+    @Nullable
+    public BlockPos targetForTest() {
+        return target;
     }
 }

@@ -41,6 +41,8 @@ import java.util.function.Consumer;
 public final class ShotDirector {
     private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
     private static final boolean LOGOS = Boolean.getBoolean("bubie.logos");
+    /** -PmenuShots: only the Bubie's menu, every tab, for a Miner and for a Bubie with no job. */
+    private static final boolean MENU_ONLY = Boolean.getBoolean("bubie.menushots");
     private static final boolean ON = Boolean.getBoolean("bubie.shots") || LOGOS;
     private static int cx = 3000, cz = 3000, g;
 
@@ -253,7 +255,7 @@ public final class ShotDirector {
     /** -PhatShots: the profession hats and the Dummy's log only. */
     private static final boolean HATS_ONLY = System.getProperty("bubie.hatshots") != null;
     private static final JobType[] HAT_JOBS = {JobType.FARMER, JobType.RANCHER, JobType.MINER, JobType.BUILDER,
-            JobType.LUMBERJACK, JobType.COURIER, JobType.GUARD, JobType.DIGGER};
+            JobType.LUMBERJACK, JobType.COURIER, JobType.GUARD, JobType.QUARRY};
 
     private static void hatScene(ServerPlayer p) {
         for (int i = 0; i < HAT_JOBS.length; i++) {
@@ -500,8 +502,65 @@ public final class ShotDirector {
         add(20, () -> Minecraft.getInstance().stop());
     }
 
+    private static void menuOnly(Minecraft mc) {
+        BubieEntity[] made = new BubieEntity[3];
+        add(1, () -> server(p -> {
+            for (String c : List.of("gamerule doDaylightCycle false", "time set noon", "gamerule doMobSpawning false")) cmd(p, c);
+            p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            BlockPos at = p.blockPosition();
+            BubieEntity miner = Bubie.BUBIE_ENTITY.get().create(p.serverLevel());
+            miner.moveTo(at.getX() + 2.5, at.getY(), at.getZ() + 0.5);
+            miner.setOwnerUUID(p.getUUID());
+            miner.setEnergy(40000);
+            miner.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_PICKAXE));
+            miner.setJob(JobType.MINER);
+            miner.insert(new ItemStack(Items.TORCH, 23));
+            p.serverLevel().addFreshEntity(miner);
+            BubieEntity idle = Bubie.BUBIE_ENTITY.get().create(p.serverLevel());
+            idle.moveTo(at.getX() - 2.5, at.getY(), at.getZ() + 0.5);
+            idle.setOwnerUUID(p.getUUID());
+            idle.setEnergy(40000);
+            p.serverLevel().addFreshEntity(idle);
+            BubieEntity digger = Bubie.BUBIE_ENTITY.get().create(p.serverLevel());
+            digger.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 3.5);
+            digger.setOwnerUUID(p.getUUID());
+            digger.setEnergy(40000);
+            digger.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SHOVEL));
+            digger.setJob(JobType.QUARRY);
+            digger.setMode(com.bubie.entity.Mode.STAY);
+            p.serverLevel().addFreshEntity(digger);
+            made[0] = miner;
+            made[1] = idle;
+            made[2] = digger;
+        }));
+        String[] names = {"miner", "nojob", "digger"};
+        for (int k = 0; k < 3; k++) {
+            int i = k;
+            add(20, () -> server(p -> made[i].interact(p, InteractionHand.MAIN_HAND)));
+            for (int t = 0; t < 3; t++) {
+                int tab = t;
+                add(5, () -> BubieScreen.selectTab(tab));
+                add(15, () -> shot("ux_" + names[i] + "_" + new String[]{"status", "job", "area"}[tab]));
+            }
+            add(5, () -> mc.setScreen(null));
+        }
+        // the Miner left to stay: it only mines while it follows, and the list says so
+        add(20, () -> server(p -> made[0].setMode(com.bubie.entity.Mode.STAY)));
+        add(5, () -> server(p -> made[0].interact(p, InteractionHand.MAIN_HAND)));
+        add(60, () -> {
+        });
+        add(5, () -> BubieScreen.selectTab(0));
+        add(15, () -> shot("ux_miner_stay_status"));
+        add(5, () -> mc.setScreen(null));
+        add(20, () -> Minecraft.getInstance().stop());
+    }
+
     private static void build() {
         Minecraft mc = Minecraft.getInstance();
+        if (MENU_ONLY) {
+            menuOnly(mc);
+            return;
+        }
         if (LOGOS) {
             add(20, () -> mc.options.hideGui = true);
             add(10, () -> mc.setScreen(new LogoScreen(LogoScreen.Kind.MOD)));

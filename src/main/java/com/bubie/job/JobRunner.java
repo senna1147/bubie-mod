@@ -6,7 +6,6 @@ import com.bubie.entity.BubieEntity;
 import com.bubie.entity.CourierMode;
 import com.bubie.entity.Face;
 import com.bubie.entity.JobType;
-import com.bubie.entity.MineMode;
 import com.bubie.entity.Status;
 import com.bubie.entity.WorkArea;
 import com.bubie.item.ChipType;
@@ -55,12 +54,13 @@ public class JobRunner {
 
     private final BubieEntity bubie;
     private State state = State.SEEK;
+    /** Ticks between two moves along a way it makes (a block dug, filled or walked): about the time a block's walk takes. */
+    private static final int STEP_TICKS = 5;
     @Nullable
     private Job job;
     @Nullable
     private WorkArea jobArea;
     private JobType jobType;
-    private MineMode jobMineMode;
     private CourierMode jobCourierMode;
     private int jobFilter;
 
@@ -220,17 +220,15 @@ public class JobRunner {
     private Job buildJob(WorkArea area) {
         return switch (bubie.getJob()) {
             case LUMBERJACK -> new LumberJob(bubie, area);
-            case DIGGER -> new DigJob(bubie, area, bubie.getDigFilter());
-            case QUARRY -> new QuarryJob(bubie, area);
+            case QUARRY -> new QuarryJob(bubie, area, bubie.getDigFilter());
             case FARMER -> new FarmJob(bubie, area);
-            case MINER -> new MinerJob(bubie, area, bubie.getMineMode());
             case COLLECTOR -> new CollectJob(bubie, area);
             case BUILDER -> new BuilderJob(bubie, area);
             case COURIER -> new CourierJob(bubie, area);
             case GUARD -> new GuardJob(bubie, area);
             case RANCHER -> new RancherJob(bubie, area);
-            // never built: a Dummy stands still before any job is made (see tick), and no job never works
-            case DUMMY, NONE -> new Job(bubie, area) {
+            // never built: a Dummy stands still before any job is made (see tick); no job, the Miner and the old Digger never work
+            case MINER, DIGGER, DUMMY, NONE -> new Job(bubie, area) {
                 @Override
                 public boolean isTarget(ServerLevel level, BlockPos pos, BlockState state) {
                     return false;
@@ -272,13 +270,12 @@ public class JobRunner {
             idle(Status.AREA_TOO_BIG);
             return;
         }
-        if (job == null || !area.equals(jobArea) || jobType != bubie.getJob() || jobMineMode != bubie.getMineMode()
+        if (job == null || !area.equals(jobArea) || jobType != bubie.getJob()
                 || jobFilter != bubie.getDigFilter() || jobCourierMode != bubie.getCourierMode()) {
             reset();
             job = buildJob(area);
             jobArea = area;
             jobType = bubie.getJob();
-            jobMineMode = bubie.getMineMode();
             jobCourierMode = bubie.getCourierMode();
             jobFilter = bubie.getDigFilter();
             scanner.start(area);
@@ -700,8 +697,8 @@ public class JobRunner {
             return;
         }
         if (access.following(target)) {
-            // on a way it is making: a move every half second, no pathfinding in between
-            if (stateTicks % 10 == 0 && !access.step(level(), target, job, 4.3, true)) fail(target, 1200);
+            // on a way it is making: a move every quarter of a second (about what a block's walk takes), no pathfinding in between
+            if (stateTicks % STEP_TICKS == 0 && !access.step(level(), target, job, 4.3, true)) fail(target, 1200);
             if (stateTicks > 400 + access.stepsTaken(target) * 40) fail(target, 1200);
             return;
         }
@@ -811,7 +808,7 @@ public class JobRunner {
                 if (tryFetchTool(state, why)) return;
                 fail(target, 600);
                 // Jobs that must dig everything wait for a tool; the others skip this block.
-                if (job.layered() || job instanceof MinerJob) rest(why, 100);
+                if (job.layered()) rest(why, 100);
                 else bubie.setStatus(why);
                 return;
             }
@@ -823,7 +820,7 @@ public class JobRunner {
             // the tool does nothing here although the block can be broken: an electric tool with an empty battery
             // (Atomic Disassembler, Powah or Flux tools...). Say so instead of "working" while skipping every block.
             Status why = BlockBreaker.outOfEnergy(tool) ? Status.TOOL_NO_ENERGY : Status.NO_TOOL;
-            if (job.layered() || job instanceof MinerJob) rest(why, 100);
+            if (job.layered()) rest(why, 100);
             else bubie.setStatus(why);
             return;
         }
@@ -980,35 +977,47 @@ public class JobRunner {
             nextPathTick = 0;
         }
         if (now < nextPathTick) return;
-        if (access.following(pos)) {
-            // already on a way it planned: keep to it
-            if (access.step(level(), pos, job, 2.5, false)) {
+        boolean onWay = access.following(pos);
+        // still walking the path it took there: let it finish (asked again now, the navigation hands back that same path,
+        // which by its end looks like a dead end; the navigation drops a path it is stuck on by itself)
+        if (!onWay && !bubie.getNavigation().isDone()) {
+            nextPathTick = now + 10;
+            return;
+        }
+        // a way it planned goes a block every half second: once a second, see whether it can simply walk instead
+        if (!onWay || now >= nextWalkCheck) {
+            nextWalkCheck = now + 20;
+            Path path = bubie.getNavigation().createPath(pos, 1);
+            if (path != null && (path.canReach() || !endsHere(path) && path.getEndNode() != null
+                    && (path.getEndNode().asBlockPos().distSqr(pos) <= 4 || getsCloser(path, pos)))) {
+                // all the way, or part of it (a long trip out of a pit or a cave): walk that, then see again
+                if (onWay) access.dropPlan();
+                bubie.getNavigation().moveTo(path, 1.1);
                 wayFails = 0;
                 pathInterval = 10;
                 nextPathTick = now + pathInterval;
-            } else {
-                wayFails++;
-                backOff(now);
+                return;
             }
-            return;
-        }
-        Path path = bubie.getNavigation().createPath(pos, 1);
-        if (path != null && (path.canReach() || !endsHere(path) && path.getEndNode() != null
-                && path.getEndNode().asBlockPos().distSqr(pos) <= 4)) {
-            bubie.getNavigation().moveTo(path, 1.1);
-            wayFails = 0;
-            pathInterval = 10;
-            nextPathTick = now + pathInterval;
-            return;
         }
         if (access.step(level(), pos, job, 2.5, false)) {
             wayFails = 0;
             pathInterval = 10;
-            nextPathTick = now + pathInterval;
+            nextPathTick = now + STEP_TICKS;
         } else {
             wayFails++;
             backOff(now);
         }
+    }
+
+    /** When it may next try plain walking while it follows a way it planned. */
+    private long nextWalkCheck;
+
+    /** The path ends at least two blocks nearer the goal than the Bubie stands: worth walking even if it stops short. */
+    private boolean getsCloser(Path path, BlockPos goal) {
+        Node end = path.getEndNode();
+        if (end == null) return false;
+        double from = Math.sqrt(bubie.blockPosition().distSqr(goal)), to = Math.sqrt(end.asBlockPos().distSqr(goal));
+        return to <= from - 2.0;
     }
 
     /**

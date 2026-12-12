@@ -157,12 +157,12 @@ public class PickupGameTests {
         expectTaken(helper, bubie, drop, "the falling diamond");
     }
 
-    /** A drop that appears while the Miner is busy digging is taken once the block is done. */
+    /** A drop that appears while the Quarry is busy digging is taken once the block is done. */
     @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 900)
     public static void dropWhileBusyDiggingIsTaken(GameTestHelper helper) {
         BubieGameTests.floor(helper, Blocks.STONE);
         for (int y = 1; y <= 2; y++) helper.setBlock(new BlockPos(6, y, 4), Blocks.STONE);
-        BubieEntity bubie = BubieGameTests.bubie(helper, START, JobType.MINER, new ItemStack(Items.IRON_PICKAXE),
+        BubieEntity bubie = BubieGameTests.bubie(helper, START, JobType.QUARRY, new ItemStack(Items.IRON_PICKAXE),
                 new BlockPos(1, 1, 1), new BlockPos(12, 3, 12));
         ItemEntity drop = dropAt(helper, 9.5, 1.0, 9.5);
         expectTaken(helper, bubie, drop, "the diamond that dropped while it dug");

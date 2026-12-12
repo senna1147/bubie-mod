@@ -48,12 +48,13 @@ public final class BubieConfig {
                 .define("stationLoadsChunks", false);
         TELEPORT_WHEN_STUCK = b.comment("A Bubie that cannot walk back to its chest or station (e.g. from the bottom of a sand pit) teleports there.")
                 .define("teleportWhenStuck", true);
-        ESCORT_MINING = b.comment("A Miner that follows its owner (no area) mines the ores it sees open to the air around them, and lights the dark with its torches.")
+        ESCORT_MINING = b.comment("The Miner follows its owner and mines the ores it sees on the way, lighting the dark with its torches.",
+                        "Turned off, a Miner only follows.")
                 .define("escortMining", true);
         HOME_RADIUS = b.comment("Without a marked area, a new Bubie works this many blocks around its chest (or Station).",
                         "Each Bubie can change it in its menu.")
                 .defineInRange("homeRadius", 8, 2, 64);
-        ADVANCED_JOBS_NEED_CHIP = b.comment("The Miner, Builder, Courier and Guard jobs need a Program Chip installed.",
+        ADVANCED_JOBS_NEED_CHIP = b.comment("The Builder, Courier and Guard jobs need a Program Chip installed.",
                         "Off: every job is open from the start. Packs can turn it on to pace progression.")
                 .define("advancedJobsNeedChip", false);
         SPEC = b.build();

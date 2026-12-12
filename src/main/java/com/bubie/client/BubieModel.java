@@ -131,7 +131,7 @@ public class BubieModel extends HierarchicalModel<BubieEntity> implements ArmedM
         }
 
         if (attackTime > 0.0F) {
-            jobSwing(bubie.getJob(), attackTime);
+            jobSwing(bubie.motion(), attackTime);
         } else if (!bubie.getMainHandItem().isEmpty() && limbSwingAmount < 0.1F && bubie.getMode() != Mode.STAY) {
             rightArm.xRot = -0.35F; // holding the tool out a little
         }
