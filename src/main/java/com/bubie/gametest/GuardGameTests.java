@@ -39,12 +39,12 @@ public class GuardGameTests {
         BubieConfig.ADVANCED_JOBS_NEED_CHIP.set(true);
         try {
             BubieGameTests.floor(helper, Blocks.STONE);
-            BubieEntity miner = BubieGameTests.bubie(helper, new BlockPos(4, 1, 4), JobType.MINER, new ItemStack(Items.IRON_PICKAXE),
+            BubieEntity miner = BubieGameTests.bubie(helper, new BlockPos(4, 1, 4), JobType.COURIER, ItemStack.EMPTY,
                     new BlockPos(6, 1, 6), new BlockPos(10, 2, 10));
             BubieEntity lumber = BubieGameTests.bubie(helper, new BlockPos(2, 1, 8), JobType.LUMBERJACK, new ItemStack(Items.IRON_AXE),
                     new BlockPos(6, 1, 6), new BlockPos(10, 2, 10));
             helper.runAfterDelay(10, () -> {
-                helper.assertTrue(miner.getStatus() == Status.NEEDS_PROGRAM, "the miner waits for the chip, is " + miner.getStatus());
+                helper.assertTrue(miner.getStatus() == Status.NEEDS_PROGRAM, "the courier waits for the chip, is " + miner.getStatus());
                 helper.assertTrue(lumber.getStatus() != Status.NEEDS_PROGRAM, "the lumberjack needs no chip");
                 miner.extra().setItem(1, new ItemStack(Bubie.CHIPS.get(ChipType.PROGRAM).get()));
             });

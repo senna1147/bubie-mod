@@ -6,12 +6,10 @@ import com.bubie.entity.Face;
 import com.bubie.entity.Mode;
 import com.bubie.entity.WorkArea;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.Level;
 
-import javax.annotation.Nullable;
 
 /**
  * Picking a Bubie's chest, home or work area in the 3D "Show in world" view. The same rules as the Clipboard
@@ -55,11 +53,6 @@ public final class WorldTargets {
      * fit the Bubie's largest side (Range Chips raise it), and the Bubie starts working there.
      */
     public static Result applyArea(ServerPlayer player, BubieEntity bubie, BlockPos a, BlockPos b) {
-        return applyArea(player, bubie, a, b, null);
-    }
-
-    /** The same, with the way a Miner's tunnel goes (the direction of the drag), or null. */
-    public static Result applyArea(ServerPlayer player, BubieEntity bubie, BlockPos a, BlockPos b, @Nullable Direction tunnel) {
         if (!bubie.canCommand(player) || bubie.distanceToSqr(player) > 12 * 12) return Result.NOT_ALLOWED;
         Level level = bubie.level();
         if (player.level() != level) return Result.OTHER_DIMENSION;
@@ -69,7 +62,6 @@ public final class WorldTargets {
         if (!level.isLoaded(area.min()) || !level.isLoaded(area.max())
                 || area.center().distToCenterSqr(bubie.position()) > (double) reach * reach) return Result.TOO_FAR;
         bubie.setArea(area);
-        bubie.setTunnelDir(tunnel);
         if (bubie.getJob().works()) bubie.setMode(Mode.WORK);
         cheer(bubie);
         return Result.AREA_SET;

@@ -21,6 +21,8 @@ public class BubieRenderState extends ArmedEntityRenderState {
     public Mode mode = Mode.FOLLOW;
     /** Its job, for the profession hat. */
     public JobType job = JobType.LUMBERJACK;
+    /** The motion its swing shows (BubieEntity#motion): a Digger with a shovel scoops like the old Digger. */
+    public JobType motion = JobType.LUMBERJACK;
     /** The glowing face texture for this frame (blinking and the music animation already picked). */
     @Nullable
     public Identifier faceTexture;

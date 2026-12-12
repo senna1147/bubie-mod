@@ -133,7 +133,7 @@ public class BubieModel extends EntityModel<BubieRenderState> implements ArmedMo
         }
 
         if (attackTime > 0.0F) {
-            jobSwing(state.job, attackTime);
+            jobSwing(state.motion, attackTime);
         } else if (!state.rightHandItemStack.isEmpty() && limbSwingAmount < 0.1F && state.mode != Mode.STAY) {
             rightArm.xRot = -0.35F; // holding the tool out a little
         }

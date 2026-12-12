@@ -2,6 +2,10 @@ package com.bubie.entity;
 
 /** The job a Bubie does in WORK mode, or {@link #NONE} for a Bubie that only follows or stays. */
 public enum JobType {
+    /**
+     * DIGGER is gone: the Quarry took its filters (shown as the Digger). It stays in the list only because saves keep
+     * the job by its position; an old Digger loads as a Quarry with its filters (BubieEntity).
+     */
     LUMBERJACK, DIGGER, QUARRY, FARMER, MINER, COLLECTOR,
     /** Builds a Base Blueprint plan block by block (needs the Base Blueprint mod). */
     BUILDER,
@@ -19,19 +23,22 @@ public enum JobType {
      */
     NONE;
 
-    /** The order of the menu's arrows: no job first, then the jobs as they were always listed. */
+    /** The order of the menu's arrows: no job first, then the jobs as they were always listed (the old Digger left out). */
     private static final JobType[] MENU_ORDER;
 
     static {
-        JobType[] all = values();
-        MENU_ORDER = new JobType[all.length];
-        MENU_ORDER[0] = NONE;
-        System.arraycopy(all, 0, MENU_ORDER, 1, all.length - 1);
+        java.util.List<JobType> order = new java.util.ArrayList<>();
+        order.add(NONE);
+        for (JobType job : values()) if (job != NONE && job != DIGGER) order.add(job);
+        MENU_ORDER = order.toArray(new JobType[0]);
     }
 
-    /** Whether a Bubie with this job can be set to work. */
+    /**
+     * Whether a Bubie with this job can be set to work in an area. The Miner can't: it works while it follows its owner,
+     * mining the ores it sees on the way (EscortMineGoal), and has no area of its own.
+     */
     public boolean works() {
-        return this != NONE;
+        return this != NONE && this != MINER && this != DIGGER;
     }
 
     /** The job {@code dir} steps away from this one in the menu's order, going round at the ends. */
@@ -42,9 +49,9 @@ public enum JobType {
         return this;
     }
 
-    /** Jobs that need a Program Chip when the server turns on advancedJobsNeedChip. */
+    /** Jobs that need a Program Chip when the server turns on advancedJobsNeedChip (the Miner only follows: it needs none). */
     public boolean advanced() {
-        return this == MINER || this == BUILDER || this == COURIER || this == GUARD;
+        return this == BUILDER || this == COURIER || this == GUARD;
     }
 
     public static JobType byId(int id) {

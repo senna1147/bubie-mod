@@ -4,7 +4,6 @@ import com.bubie.Bubie;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.WorkArea;
 import com.bubie.item.ClipboardItem;
-import com.bubie.job.TunnelPlan;
 import com.bubie.job.WorldTargets;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -81,30 +80,17 @@ public final class AreaPreview {
             float a = kind >= 0 ? 1.0F : 0.6F;
             Gizmos.cuboid(new AABB(hovered).inflate(0.04), GizmoStyle.stroke(ARGB.colorFromFloat(a, r, g, b), 4.0F));
         }
-        // the area being drawn in the 3D view, in the Clipboard's amber; a Miner's tunnel as the tunnel itself
+        // the area being drawn in the 3D view, in the Clipboard's amber
         WorkArea draft = OrbitCamera.isActive() ? AreaDraft.area() : null;
-        TunnelPlan tunnel = OrbitCamera.isActive() ? AreaDraft.plan() : null;
-        if (tunnel != null) {
-            for (AABB segment : tunnel.segments()) box(segment.inflate(0.02), 0.96F, 0.75F, 0.41F, 1.0F);
-            if (!tunnel.floors().isEmpty()) {
-                // the way in, brighter
-                box(new AABB(tunnel.floors().get(0)).expandTowards(0, 1, 0).inflate(0.08), 1.0F, 0.98F, 0.93F, 1.0F);
-            }
-        } else if (draft != null) {
-            box(draft.box().inflate(0.02), 0.96F, 0.75F, 0.41F, 1.0F);
-        }
+        if (draft != null) box(draft.box().inflate(0.02), 0.96F, 0.75F, 0.41F, 1.0F);
 
-        // in the 3D view the area also shows through the ground, so the bottom of a pit, or a tunnel, can be seen
+        // in the 3D view the area also shows through the ground, so the bottom of a pit can be seen
         if (OrbitCamera.isActive()) {
             BubieEntity shown = OrbitCamera.bubie();
-            if (tunnel != null) {
-                for (AABB segment : tunnel.segments()) through(segment.inflate(0.02), 0.96F, 0.75F, 0.41F, 0.45F);
-            } else {
-                WorkArea area = draft != null ? draft : shown != null ? shown.getWorkArea() : null;
-                if (area != null) {
-                    float r = draft != null ? 0.96F : 0.95F, g = draft != null ? 0.75F : 0.91F, b = draft != null ? 0.41F : 0.84F;
-                    through(area.box().inflate(0.02), r, g, b, 0.35F);
-                }
+            WorkArea area = draft != null ? draft : shown != null ? shown.getWorkArea() : null;
+            if (area != null) {
+                float r = draft != null ? 0.96F : 0.95F, g = draft != null ? 0.75F : 0.91F, b = draft != null ? 0.41F : 0.84F;
+                through(area.box().inflate(0.02), r, g, b, 0.35F);
             }
         }
     }

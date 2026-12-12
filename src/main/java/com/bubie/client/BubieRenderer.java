@@ -61,6 +61,7 @@ public class BubieRenderer extends MobRenderer<BubieEntity, BubieRenderState, Bu
         state.look = bubie.getLook();
         state.mode = bubie.getMode();
         state.job = bubie.getJob();
+        state.motion = bubie.motion();
         state.face = bubie.getFace();
 
         boolean editing = bubie.previewLook != null;

@@ -6,7 +6,6 @@ import com.bubie.compat.BlueprintDemo;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.CourierMode;
 import com.bubie.entity.JobType;
-import com.bubie.entity.MineMode;
 import com.bubie.entity.Mode;
 import com.bubie.entity.WorkArea;
 import net.minecraft.core.BlockPos;
@@ -38,11 +37,11 @@ import net.minecraft.world.phys.AABB;
  * meant to be done, and Bubies working together:
  * <ul>
  *   <li>two Lumberjacks share a forest (never the same trunk) and a Collector picks up what falls there;</li>
- *   <li>two Quarries dig the same pit; a Farmer, a Digger and two Miners (a branch tunnel and an ore-covered rock);</li>
+ *   <li>two Diggers dig out the same pit, a third takes only the sand of a dune; a Farmer; a rock with ores showing, for the Miner to come to;</li>
  *   <li>a Rancher looks after a pen while a Guard keeps monsters away from it, next to a Dummy to hit;</li>
  *   <li>every one of them delivers to a chest by the plaza, and a Courier gathers all of them into the warehouse;</li>
  *   <li>a Builder raises a base while a second Courier brings it only the planks its plan still needs;</li>
- *   <li>without a job: one follows the player, one lives at its Station.</li>
+ *   <li>a Miner follows the player (and mines the ores it sees on the way); one without a job lives at its Station.</li>
  * </ul>
  * It rebuilds an 89×89 area (sets day and clear weather), so the command asks for {@code confirm} first.
  */
@@ -80,7 +79,6 @@ public final class DemoScene {
         scene.ranch();
         scene.quarry();
         scene.dune();
-        scene.tunnel();
         scene.rock();
         boolean builder = scene.builder();
         scene.plaza();
@@ -250,7 +248,7 @@ public final class DemoScene {
         label(-27, 4, 25, "bubie.demo.ranch");
     }
 
-    /** North-east: two Quarries dig the same pit, each its own blocks, and light it with torches. */
+    /** North-east: two Diggers (set to Everything) dig the same pit, each its own blocks, and light it with torches. */
     private void quarry() {
         WorkArea pit = area(18, -9, -30, 26, 0, -22);
         BlockPos chest = chest(10, -10);
@@ -261,7 +259,7 @@ public final class DemoScene {
         label(22, 4, -26, "bubie.demo.quarry");
     }
 
-    /** East: a dune of sand, gravel and clay for the Digger and its shovel. */
+    /** East: a dune of sand, gravel and clay for a Digger with its shovel, set to take only those (not "Everything"). */
     private void dune() {
         for (int x = 18; x <= 28; x++) {
             for (int z = -6; z <= 6; z++) {
@@ -269,26 +267,12 @@ public final class DemoScene {
                 for (int y = 0; y < Math.max(1, h); y++) set(x, y, z, y == 0 ? Blocks.CLAY : y == 1 ? Blocks.GRAVEL : Blocks.SAND);
             }
         }
-        worker(16, 0, JobType.DIGGER, new ItemStack(Items.IRON_SHOVEL), area(18, -2, -6, 28, 3, 6), chest(12, 0), "");
+        BubieEntity digger = worker(16, 0, JobType.QUARRY, new ItemStack(Items.IRON_SHOVEL), area(18, -2, -6, 28, 3, 6), chest(12, 0), " 3");
+        digger.setDigFilter(com.bubie.entity.DigFilter.MATERIALS);
         label(23, 5, 0, "bubie.demo.dune");
     }
 
-    /** South-east, underground: a branch tunnel dug westward from its east end, with ores along the walls. */
-    private void tunnel() {
-        // corridor at y -7 (floor) and -6, along z = 20 from x = 32 to 18; branches every 4 blocks reach z 16..24
-        Block[] ores = {Blocks.COAL_ORE, Blocks.IRON_ORE, Blocks.COPPER_ORE, Blocks.DIAMOND_ORE, Blocks.REDSTONE_ORE,
-                Blocks.LAPIS_ORE, Blocks.GOLD_ORE};
-        int[][] spots = {{30, -6, 21}, {29, -5, 20}, {26, -7, 19}, {25, -6, 22}, {22, -6, 19}, {21, -7, 17}, {19, -5, 20}};
-        for (int i = 0; i < spots.length; i++) set(spots[i][0], spots[i][1], spots[i][2], ores[i]);
-        BlockPos chest = chest(10, 10);
-        BubieEntity miner = worker(34, 20, JobType.MINER, new ItemStack(Items.IRON_PICKAXE), area(18, -7, 16, 32, -6, 24), chest, "");
-        miner.setMineMode(MineMode.TUNNEL);
-        miner.setTunnelDir(Direction.WEST);
-        miner.insert(new ItemStack(Items.TORCH, 32));
-        label(34, 4, 20, "bubie.demo.tunnel");
-    }
-
-    /** South-east, above ground: a rock with ores showing; the Vein Miner takes them, each one opening the next. */
+    /** South-east: a rock with ores showing. Bring the Miner that follows the player here and it takes them, vein by vein. */
     private void rock() {
         Block[] ores = {Blocks.COAL_ORE, Blocks.IRON_ORE, Blocks.COPPER_ORE, Blocks.GOLD_ORE, Blocks.LAPIS_ORE, Blocks.EMERALD_ORE};
         for (int layer = 0; layer < 5; layer++) {
@@ -302,7 +286,6 @@ public final class DemoScene {
                 }
             }
         }
-        worker(14, 30, JobType.MINER, new ItemStack(Items.IRON_PICKAXE), area(16, 0, 26, 30, 5, 40), chest(10, 10), " 2");
         label(23, 7, 33, "bubie.demo.rock");
     }
 
@@ -331,7 +314,7 @@ public final class DemoScene {
 
     /**
      * The plaza: every worker's chest stands around it, and a Courier gathers them all into the warehouse in the middle.
-     * Next to it, a Bubie without a job follows the player, another lives at its Station, and a Dummy waits to be hit.
+     * Next to it, a Miner follows the player, a Bubie without a job lives at its Station, and a Dummy waits to be hit.
      */
     private void plaza() {
         BlockPos warehouse = chest(0, -2);
@@ -351,8 +334,9 @@ public final class DemoScene {
         dummy.setMode(Mode.WORK);
         label(4, 3, 22, "bubie.demo.dummy");
 
-        BubieEntity buddy = bubie(1, 9, JobType.NONE, ItemStack.EMPTY, "");
+        BubieEntity buddy = bubie(1, 9, JobType.MINER, new ItemStack(Items.IRON_PICKAXE), "");
         buddy.setCustomName(Component.translatable("bubie.demo.name.buddy"));
+        buddy.insert(new ItemStack(Items.TORCH, 32));
         buddy.setMode(Mode.FOLLOW);
     }
 }

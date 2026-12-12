@@ -35,7 +35,8 @@ public class PerfGameTests {
             bubie.setEnergy(40000);
             bubie.profiled = true;
             bubie.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.DIAMOND_SHOVEL));
-            bubie.setJob(JobType.DIGGER);
+            bubie.setJob(JobType.QUARRY);
+            bubie.setDigFilter(com.bubie.entity.DigFilter.MATERIALS); // the old Digger: sand, gravel, dirt and clay
             bubie.setArea(area);
             bubie.setChest(helper.absolutePos(BubieGameTests.CHEST));
             bubie.setMode(Mode.WORK);

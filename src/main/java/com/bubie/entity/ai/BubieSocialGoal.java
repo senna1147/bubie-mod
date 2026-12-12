@@ -105,7 +105,8 @@ public class BubieSocialGoal extends Goal {
     private void lookAtOtherBubie() {
         AABB around = bubie.getBoundingBox().inflate(OTHER_RANGE);
         BubieEntity other = bubie.level().getEntitiesOfClass(BubieEntity.class, around,
-                        b -> b != bubie && b.getStatus() != Status.WORKING && b.getStatus() != Status.COLLECTING)
+                        b -> b != bubie && b.getStatus() != Status.WORKING && b.getStatus() != Status.MINING_ON_THE_WAY
+                                && b.getStatus() != Status.COLLECTING)
                 .stream().min(java.util.Comparator.comparingDouble(bubie::distanceToSqr)).orElse(null);
         if (other == null) return;
         lookEntity = other;

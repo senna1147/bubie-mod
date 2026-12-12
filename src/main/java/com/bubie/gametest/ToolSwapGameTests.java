@@ -84,7 +84,7 @@ public class ToolSwapGameTests {
 
     /** A worn pickaxe in hand swaps straight to a spare in storage without needing a chest. */
     @BubieTest(template = BubieGameTests.FIELD, timeoutTicks = 600)
-    public static void minerSwapsWornPickaxeForSpareInStorage(GameTestHelper helper) {
+    public static void quarrySwapsWornPickaxeForSpareInStorage(GameTestHelper helper) {
         BubieGameTests.floor(helper, Blocks.STONE);
         BlockPos ore = new BlockPos(7, 1, 7);
         helper.setBlock(ore, Blocks.IRON_ORE);
@@ -95,7 +95,7 @@ public class ToolSwapGameTests {
         worn.setDamageValue(worn.getMaxDamage() - 2);
         bubie.setItemSlot(EquipmentSlot.MAINHAND, worn);
         bubie.insert(new ItemStack(Items.IRON_PICKAXE));
-        bubie.setJob(JobType.MINER);
+        bubie.setJob(JobType.QUARRY);
         bubie.setArea(WorkArea.of(helper.absolutePos(new BlockPos(6, 1, 6)), helper.absolutePos(new BlockPos(8, 2, 8))));
         bubie.setMode(Mode.WORK);
 

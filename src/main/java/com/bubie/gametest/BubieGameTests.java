@@ -3,7 +3,6 @@ package com.bubie.gametest;
 import com.bubie.Bubie;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.JobType;
-import com.bubie.entity.MineMode;
 import com.bubie.entity.Mode;
 import com.bubie.entity.Status;
 import com.bubie.entity.WorkArea;
@@ -42,6 +41,24 @@ public class BubieGameTests {
         bubie.setChest(helper.absolutePos(CHEST));
         bubie.setMode(Mode.WORK);
         return bubie;
+    }
+
+    /** The Bubie's save, as a tag (without its UUID, so it can be read into another Bubie). */
+    static net.minecraft.nbt.CompoundTag save(GameTestHelper helper, BubieEntity bubie) {
+        var out = net.minecraft.world.level.storage.TagValueOutput.createWithContext(
+                net.minecraft.util.ProblemReporter.DISCARDING, helper.getLevel().registryAccess());
+        bubie.saveWithoutId(out);
+        net.minecraft.nbt.CompoundTag tag = out.buildResult();
+        tag.remove("UUID");
+        return tag;
+    }
+
+    /** Reads a save back into a Bubie, where it stands. */
+    static void load(GameTestHelper helper, BubieEntity bubie, net.minecraft.nbt.CompoundTag tag) {
+        net.minecraft.world.phys.Vec3 at = bubie.position();
+        bubie.load(net.minecraft.world.level.storage.TagValueInput.create(
+                net.minecraft.util.ProblemReporter.DISCARDING, helper.getLevel().registryAccess(), tag));
+        bubie.snapTo(at.x, at.y, at.z, bubie.getYRot(), bubie.getXRot());
     }
 
     static int inChest(GameTestHelper helper, Item item) {
@@ -101,15 +118,64 @@ public class BubieGameTests {
         });
     }
 
+    /** A Digger set to sand only (not Everything) takes the sand layer by layer and leaves the gravel among it. */
     @BubieTest(template = FIELD, timeoutTicks = 1200)
-    public static void diggerTakesSandLayerByLayer(GameTestHelper helper) {
+    public static void diggerOnSandOnlyLeavesTheRest(GameTestHelper helper) {
         floor(helper, Blocks.STONE);
         for (int x = 6; x <= 8; x++) for (int z = 6; z <= 8; z++) for (int y = 1; y <= 2; y++) {
             helper.setBlock(new BlockPos(x, y, z), Blocks.SAND);
         }
-        bubie(helper, new BlockPos(4, 1, 7), JobType.DIGGER, new ItemStack(Items.IRON_SHOVEL),
+        BlockPos gravel = new BlockPos(6, 1, 6);
+        helper.setBlock(gravel, Blocks.GRAVEL);
+        BubieEntity bubie = bubie(helper, new BlockPos(4, 1, 7), JobType.QUARRY, new ItemStack(Items.IRON_SHOVEL),
                 new BlockPos(6, 1, 6), new BlockPos(8, 2, 8));
-        helper.succeedWhen(() -> helper.assertTrue(inChest(helper, Items.SAND) == 18, "18 sand in the chest"));
+        bubie.setDigFilter(com.bubie.entity.DigFilter.SAND.bit());
+        helper.succeedWhen(() -> {
+            helper.assertTrue(inChest(helper, Items.SAND) == 17, "17 sand in the chest, " + inChest(helper, Items.SAND));
+            helper.assertBlockPresent(Blocks.GRAVEL, gravel);
+        });
+    }
+
+    /**
+     * The Quarry and the Digger are one job: an old Quarry loads digging Everything, an old Digger keeps its materials,
+     * and clicks on the filters go between the two the way the menu shows.
+     */
+    @BubieTest(template = FIELD, timeoutTicks = 20)
+    public static void oldQuarriesAndDiggersLoadAsTheDigger(GameTestHelper helper) {
+        floor(helper, Blocks.STONE);
+        int sand = com.bubie.entity.DigFilter.SAND.bit(), all = com.bubie.entity.DigFilter.EVERYTHING.bit();
+        BubieEntity fresh = helper.spawn(Bubie.BUBIE_ENTITY.get(), new BlockPos(9, 1, 3));
+        net.minecraft.nbt.CompoundTag base = save(helper, fresh);
+        base.remove("DigEverything"); // as saved before the two jobs became one
+        net.minecraft.nbt.CompoundTag digger = base.copy();
+        digger.putByte("Job", (byte) JobType.DIGGER.ordinal());
+        digger.putByte("Mode", (byte) Mode.WORK.ordinal());
+        digger.putByte("DigFilter", (byte) sand);
+        BubieEntity a = helper.spawn(Bubie.BUBIE_ENTITY.get(), new BlockPos(3, 1, 3));
+        load(helper, a, digger);
+        helper.assertTrue(a.getJob() == JobType.QUARRY, "an old Digger is the Digger job, is " + a.getJob());
+        helper.assertTrue(a.getDigFilter() == sand, "with its sand only, mask " + a.getDigFilter());
+        helper.assertTrue(a.getMode() == Mode.WORK, "and still at work, is " + a.getMode());
+
+        net.minecraft.nbt.CompoundTag quarry = base.copy();
+        quarry.putByte("Job", (byte) JobType.QUARRY.ordinal());
+        quarry.putByte("DigFilter", (byte) com.bubie.entity.DigFilter.MATERIALS);
+        BubieEntity b = helper.spawn(Bubie.BUBIE_ENTITY.get(), new BlockPos(5, 1, 3));
+        load(helper, b, quarry);
+        helper.assertTrue((b.getDigFilter() & all) != 0, "an old Quarry digs everything, mask " + b.getDigFilter());
+
+        // a new save is read back as it was, Everything off included
+        b.setDigFilter(sand);
+        net.minecraft.nbt.CompoundTag saved = save(helper, b);
+        BubieEntity c = helper.spawn(Bubie.BUBIE_ENTITY.get(), new BlockPos(7, 1, 3));
+        load(helper, c, saved);
+        helper.assertTrue(c.getDigFilter() == sand, "a sand-only Digger stays sand-only, mask " + c.getDigFilter());
+
+        int m = com.bubie.entity.DigFilter.click(com.bubie.entity.DigFilter.DEFAULT, com.bubie.entity.DigFilter.GRAVEL);
+        helper.assertTrue(m == com.bubie.entity.DigFilter.GRAVEL.bit(), "a material picked from Everything is the only one, " + m);
+        m = com.bubie.entity.DigFilter.click(m, com.bubie.entity.DigFilter.GRAVEL);
+        helper.assertTrue((m & all) != 0, "the last material off goes back to Everything, " + m);
+        helper.succeed();
     }
 
     @BubieTest(template = FIELD, timeoutTicks = 1600)
@@ -140,52 +206,16 @@ public class BubieGameTests {
         });
     }
 
-    @BubieTest(template = FIELD, timeoutTicks = 800)
-    public static void minerTakesExposedOre(GameTestHelper helper) {
-        floor(helper, Blocks.STONE);
-        helper.setBlock(new BlockPos(7, 1, 7), Blocks.IRON_ORE);
-        bubie(helper, new BlockPos(4, 1, 7), JobType.MINER, new ItemStack(Items.STONE_PICKAXE),
-                new BlockPos(5, 0, 5), new BlockPos(9, 2, 9));
-        helper.succeedWhen(() -> {
-            helper.assertBlockNotPresent(Blocks.IRON_ORE, new BlockPos(7, 1, 7));
-            helper.assertTrue(inChest(helper, Items.RAW_IRON) >= 1, "raw iron in the chest");
-        });
-    }
-
+    /** Iron ore in its pit and only a wooden pickaxe: it waits for a better one instead of skipping the ore. */
     @BubieTest(template = FIELD, timeoutTicks = 400)
-    public static void minerWaitsForABetterPickaxe(GameTestHelper helper) {
+    public static void quarryWaitsForABetterPickaxe(GameTestHelper helper) {
         floor(helper, Blocks.STONE);
         helper.setBlock(new BlockPos(7, 1, 7), Blocks.IRON_ORE);
-        BubieEntity bubie = bubie(helper, new BlockPos(4, 1, 7), JobType.MINER, new ItemStack(Items.WOODEN_PICKAXE),
-                new BlockPos(5, 0, 5), new BlockPos(9, 2, 9));
+        BubieEntity bubie = bubie(helper, new BlockPos(4, 1, 7), JobType.QUARRY, new ItemStack(Items.WOODEN_PICKAXE),
+                new BlockPos(5, 1, 5), new BlockPos(9, 2, 9));
         helper.succeedWhen(() -> {
             helper.assertTrue(bubie.getStatus() == Status.NO_TOOL, "status should be NO_TOOL, is " + bubie.getStatus());
             helper.assertBlockPresent(Blocks.IRON_ORE, new BlockPos(7, 1, 7));
-        });
-    }
-
-    @BubieTest(template = FIELD, timeoutTicks = 1600)
-    public static void tunnelMinerDigsBranchesAndTakesOre(GameTestHelper helper) {
-        floor(helper, Blocks.STONE);
-        for (int x = 3; x <= 13; x++) for (int z = 4; z <= 10; z++) for (int y = 1; y <= 3; y++) {
-            helper.setBlock(new BlockPos(x, y, z), Blocks.STONE);
-        }
-        helper.setBlock(new BlockPos(3, 1, 7), Blocks.AIR); // the way in
-        helper.setBlock(new BlockPos(3, 2, 7), Blocks.AIR);
-        helper.setBlock(new BlockPos(9, 3, 7), Blocks.COAL_ORE); // right above the tunnel
-        BubieEntity bubie = bubie(helper, new BlockPos(2, 1, 7), JobType.MINER, new ItemStack(Items.IRON_PICKAXE),
-                new BlockPos(4, 1, 5), new BlockPos(12, 2, 9));
-        bubie.setMineMode(MineMode.TUNNEL);
-        helper.succeedWhen(() -> {
-            for (int x = 4; x <= 12; x++) {
-                helper.assertBlockNotPresent(Blocks.STONE, new BlockPos(x, 1, 7));
-                helper.assertBlockNotPresent(Blocks.STONE, new BlockPos(x, 2, 7));
-            }
-            // a branch at the 5th block (x = 8) both ways
-            helper.assertBlockNotPresent(Blocks.STONE, new BlockPos(8, 1, 5));
-            helper.assertBlockNotPresent(Blocks.STONE, new BlockPos(8, 1, 9));
-            helper.assertBlockNotPresent(Blocks.COAL_ORE, new BlockPos(9, 3, 7));
-            helper.assertTrue(bubie.getStatus() == Status.DONE, "tunnel done, is " + bubie.getStatus());
         });
     }
 
@@ -211,7 +241,7 @@ public class BubieGameTests {
     }
 
 
-    /** A Miner whose pickaxe is nearly broken takes the new one from its chest and finishes the ore. */
+    /** A Quarry whose pickaxe is nearly broken takes the new one from its chest and finishes the ore. */
     @BubieTest(template = FIELD, timeoutTicks = 2400)
     public static void bubieFetchesReplacementToolFromChest(GameTestHelper helper) {
         floor(helper, Blocks.STONE);
@@ -219,8 +249,8 @@ public class BubieGameTests {
         helper.setBlock(ore, Blocks.IRON_ORE);
         ItemStack worn = new ItemStack(Items.STONE_PICKAXE);
         worn.setDamageValue(worn.getMaxDamage() - 2); // two hits left
-        BubieEntity bubie = bubie(helper, new BlockPos(4, 1, 7), JobType.MINER, worn,
-                new BlockPos(5, 0, 5), new BlockPos(9, 2, 9));
+        BubieEntity bubie = bubie(helper, new BlockPos(4, 1, 7), JobType.QUARRY, worn,
+                new BlockPos(5, 1, 5), new BlockPos(9, 2, 9));
         helper.getBlockEntity(CHEST, ChestBlockEntity.class).setItem(0, new ItemStack(Items.IRON_PICKAXE));
         helper.succeedWhen(() -> {
             helper.assertBlockNotPresent(Blocks.IRON_ORE, ore);
@@ -261,7 +291,7 @@ public class BubieGameTests {
         BlockPos station = new BlockPos(11, 1, 11);
         helper.setBlock(station, Bubie.STATION.get());
         BubieEntity bubie = helper.spawn(Bubie.BUBIE_ENTITY.get(), new BlockPos(3, 1, 3));
-        bubie.setJob(JobType.MINER);
+        bubie.setJob(JobType.QUARRY);
         bubie.setHome(helper.absolutePos(station));
         bubie.setMode(Mode.WORK);
         com.bubie.entity.ai.RestGoal rest = new com.bubie.entity.ai.RestGoal(bubie);
@@ -329,6 +359,36 @@ public class BubieGameTests {
             helper.assertTrue(interval > 10, "the path retries back off, the interval is " + interval + "; "
                     + bubie.getStatus() + " at " + helper.relativePos(bubie.blockPosition()));
             helper.assertTrue(interval <= 80, "and they stop at the cap, got " + interval);
+        });
+    }
+
+    /**
+     * A chest farther than its path search reaches (as from deep in a tunnel): it walks the part of the way it can see
+     * and looks again, at walking speed, instead of making a way a block every half second the whole trip.
+     */
+    @BubieTest(template = FIELD, timeoutTicks = 400)
+    public static void aFarChestIsReachedAtWalkingSpeed(GameTestHelper helper) {
+        floor(helper, Blocks.STONE);
+        BlockPos chest = new BlockPos(1, 1, 1);
+        helper.setBlock(chest, Blocks.CHEST);
+        BubieEntity bubie = helper.spawn(Bubie.BUBIE_ENTITY.get(), new BlockPos(14, 1, 14));
+        // a short search range stands in for a long trip: no path it finds reaches the chest
+        bubie.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE).setBaseValue(10.0);
+        bubie.setEnergy(40000);
+        bubie.setJob(JobType.COLLECTOR);
+        bubie.setChest(helper.absolutePos(chest));
+        bubie.insert(new ItemStack(Items.RAW_IRON, 8));
+        bubie.setMode(Mode.WORK);
+        long[] left = {-1};
+        helper.onEachTick(() -> {
+            if (left[0] < 0 && bubie.getStatus() == Status.DEPOSITING) left[0] = helper.getTick();
+        });
+        helper.succeedWhen(() -> {
+            helper.assertTrue(inChestAt(helper, chest, Items.RAW_IRON) == 8, "the raw iron reaches the chest; "
+                    + bubie.getStatus() + " at " + helper.relativePos(bubie.blockPosition()));
+            long took = helper.getTick() - left[0];
+            // about 18 blocks: walking takes a few seconds, a block every half second would take 9 at the very least
+            helper.assertTrue(left[0] >= 0 && took <= 130, "it walked there, in " + took + " ticks");
         });
     }
 

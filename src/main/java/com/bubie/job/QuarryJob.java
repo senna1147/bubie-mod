@@ -1,25 +1,40 @@
 package com.bubie.job;
 
 import com.bubie.entity.BubieEntity;
+import com.bubie.entity.DigFilter;
 import com.bubie.entity.WorkArea;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BrushableBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.Tags;
 
 /**
- * Quarry: digs out everything natural in the area, layer by layer, leaving a staircase that winds down the walls so
- * the Bubie (and you) can walk out. Water and lava next to a block are plugged first with cobblestone it keeps.
+ * The Digger (QUARRY in saves), layer by layer from the top. With "Everything" it digs out every natural block in the
+ * area, leaving a staircase that winds down the walls so the Bubie (and you) can walk out; otherwise only the
+ * materials turned on in its menu (sand, gravel, dirt, clay). Water and lava next to a block are plugged first with
+ * cobblestone it keeps.
  */
 public class QuarryJob extends Job {
+    private final int filter;
+    private final boolean everything;
     private final boolean stairs;
     private final int perimeter;
 
-    public QuarryJob(BubieEntity bubie, WorkArea area) {
+    public QuarryJob(BubieEntity bubie, WorkArea area, int filter) {
         super(bubie, area);
-        stairs = area.sizeX() >= 3 && area.sizeZ() >= 3 && area.sizeY() >= 2;
+        this.filter = filter;
+        everything = on(DigFilter.EVERYTHING);
+        stairs = everything && area.sizeX() >= 3 && area.sizeZ() >= 3 && area.sizeY() >= 2;
         perimeter = 2 * (area.sizeX() + area.sizeZ()) - 4;
+    }
+
+    private boolean on(DigFilter f) {
+        return (filter & f.bit()) != 0;
     }
 
     @Override
@@ -31,7 +46,12 @@ public class QuarryJob extends Job {
     public boolean isTarget(ServerLevel level, BlockPos pos, BlockState state) {
         if (state.isAir() || !state.getFluidState().isEmpty()) return false;
         if (state.hasBlockEntity() || state.getDestroySpeed(level, pos) < 0) return false;
-        return !isProtected(pos);
+        if (everything) return !isProtected(pos);
+        if (state.getBlock() instanceof BrushableBlock) return false; // suspicious sand/gravel: archaeology
+        if (on(DigFilter.SAND) && (state.is(BlockTags.SAND) || state.is(Tags.Blocks.SANDS))) return true;
+        if (on(DigFilter.GRAVEL) && (state.is(Blocks.GRAVEL) || state.is(Tags.Blocks.GRAVELS))) return true;
+        if (on(DigFilter.DIRT) && (state.is(BlockTags.DIRT) || state.is(Blocks.DIRT_PATH))) return true;
+        return on(DigFilter.CLAY) && state.is(Blocks.CLAY);
     }
 
     /** One step per layer, each next to the one above it, walking round the edge of the area. */

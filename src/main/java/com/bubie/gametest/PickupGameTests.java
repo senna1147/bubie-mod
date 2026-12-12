@@ -78,4 +78,88 @@ public class PickupGameTests {
                         "the Bubie never went back for the diamond it gave up on (" + bubie.getStatus() + ")"))
                 .thenSucceed();
     }
+
+    // ------------------------------------------------------------------ 2.6.x: drops that are not on flat floor
+
+    private static ItemEntity dropAt(GameTestHelper helper, double x, double y, double z) {
+        Vec3 at = helper.absoluteVec(new Vec3(x, y, z));
+        ItemEntity drop = new ItemEntity(helper.getLevel(), at.x, at.y, at.z, new ItemStack(Items.DIAMOND));
+        drop.setDeltaMovement(Vec3.ZERO);
+        drop.setNoPickUpDelay();
+        helper.getLevel().addFreshEntity(drop);
+        return drop;
+    }
+
+    private static void expectTaken(GameTestHelper helper, BubieEntity bubie, ItemEntity drop, String what) {
+        helper.succeedWhen(() -> helper.assertTrue(!drop.isAlive() && taken(helper, bubie) == 1,
+                what + " was left on the ground (" + bubie.getStatus() + ", drop at " + drop.position() + ")"));
+    }
+
+    /** A drop lying on a bottom slab sits half a block above the floor line. */
+    @BubieTest(template = BubieGameTests.FIELD, timeoutTicks = 600)
+    public static void dropOnSlabIsTaken(GameTestHelper helper) {
+        BubieEntity bubie = collector(helper);
+        helper.setBlock(new BlockPos(8, 1, 4), Blocks.STONE_SLAB);
+        ItemEntity drop = dropAt(helper, 8.5, 1.5, 4.5);
+        expectTaken(helper, bubie, drop, "the diamond on the slab");
+    }
+
+    /** A drop floating in a pond one block deep, sunk into the floor. */
+    @BubieTest(template = BubieGameTests.FIELD, timeoutTicks = 600)
+    public static void dropInShallowWaterIsTaken(GameTestHelper helper) {
+        BubieEntity bubie = collector(helper);
+        helper.setBlock(new BlockPos(8, 0, 4), Blocks.WATER);
+        helper.setBlock(new BlockPos(8, -1, 4), Blocks.STONE);
+        ItemEntity drop = dropAt(helper, 8.5, 0.8, 4.5);
+        expectTaken(helper, bubie, drop, "the diamond in the shallow pond");
+    }
+
+    /** A drop floating at the top of a pond three blocks deep: nothing solid within two blocks below it. */
+    @BubieTest(template = BubieGameTests.FIELD, timeoutTicks = 600)
+    public static void dropInDeepWaterIsTaken(GameTestHelper helper) {
+        BubieEntity bubie = collector(helper);
+        for (int y = -3; y <= 0; y++) {
+            helper.setBlock(new BlockPos(8, y, 4), y == -3 ? Blocks.STONE : Blocks.WATER);
+        }
+        ItemEntity drop = dropAt(helper, 8.5, 0.8, 4.5);
+        expectTaken(helper, bubie, drop, "the diamond in the deep pond");
+    }
+
+    /** A drop on top of a block one above the Bubie's floor. */
+    @BubieTest(template = BubieGameTests.FIELD, timeoutTicks = 600)
+    public static void dropOneBlockAboveIsTaken(GameTestHelper helper) {
+        BubieEntity bubie = collector(helper);
+        helper.setBlock(new BlockPos(8, 1, 4), Blocks.STONE);
+        ItemEntity drop = dropAt(helper, 8.5, 2.0, 4.5);
+        expectTaken(helper, bubie, drop, "the diamond on the block above");
+    }
+
+    /** A drop in a one-block hole in the floor. */
+    @BubieTest(template = BubieGameTests.FIELD, timeoutTicks = 600)
+    public static void dropOneBlockBelowIsTaken(GameTestHelper helper) {
+        BubieEntity bubie = collector(helper);
+        helper.setBlock(new BlockPos(8, 0, 4), Blocks.AIR);
+        helper.setBlock(new BlockPos(8, -1, 4), Blocks.STONE);
+        ItemEntity drop = dropAt(helper, 8.5, 0.0, 4.5);
+        expectTaken(helper, bubie, drop, "the diamond in the hole");
+    }
+
+    /** A drop that is still falling when the Bubie looks for work lands and is taken afterwards. */
+    @BubieTest(template = BubieGameTests.FIELD, timeoutTicks = 600)
+    public static void fallingDropIsTakenAfterLanding(GameTestHelper helper) {
+        BubieEntity bubie = collector(helper);
+        ItemEntity drop = dropAt(helper, 8.5, 6.0, 4.5);
+        expectTaken(helper, bubie, drop, "the falling diamond");
+    }
+
+    /** A drop that appears while the Quarry is busy digging is taken once the block is done. */
+    @BubieTest(template = BubieGameTests.FIELD, timeoutTicks = 900)
+    public static void dropWhileBusyDiggingIsTaken(GameTestHelper helper) {
+        BubieGameTests.floor(helper, Blocks.STONE);
+        for (int y = 1; y <= 2; y++) helper.setBlock(new BlockPos(6, y, 4), Blocks.STONE);
+        BubieEntity bubie = BubieGameTests.bubie(helper, START, JobType.QUARRY, new ItemStack(Items.IRON_PICKAXE),
+                new BlockPos(1, 1, 1), new BlockPos(12, 3, 12));
+        ItemEntity drop = dropAt(helper, 9.5, 1.0, 9.5);
+        expectTaken(helper, bubie, drop, "the diamond that dropped while it dug");
+    }
 }

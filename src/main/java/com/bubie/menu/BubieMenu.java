@@ -33,7 +33,7 @@ public class BubieMenu extends AbstractContainerMenu {
     public static final int DRIVE_X = 48;
     public static final int DISC = CHIPS + BubieEntity.CHIP_SLOTS, PLAYER = DISC + 1, END = PLAYER + 36;
     /** The disc slot sits in the DJ tab of the panel and only shows (on the client) while that tab is open. */
-    public static final int DISC_X = 12, DISC_Y = 101;
+    public static final int DISC_X = 12, DISC_Y = 117; // under the volume bar, below the mode row and the tabs
     public static boolean djTabOpen;
     /** Slot layout, shared with the screen. */
     public static final int RIGHT = 122, GRID_X = RIGHT + 6, GRID_Y = 18, EQUIP_Y = 102, INV_Y = 146;
