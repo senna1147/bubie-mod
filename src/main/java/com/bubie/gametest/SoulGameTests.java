@@ -255,4 +255,131 @@ public class SoulGameTests {
                 "restored Bubie should preserve outfit, firmware, and energy");
         helper.succeed();
     }
+
+    /** Shy backpack Bubie gently heals 0.5 hearts even when the player is starving, spending battery. */
+    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    public static void backpackShySubtleRegenWorksEvenWhenHungry(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        BubieEntity bubie = ownedBubie(helper, player);
+        bubie.setPersonality(Personality.SHY);
+        bubie.setEnergy(2000);
+        CompoundTag tag = new CompoundTag();
+        bubie.writeBubieData(tag);
+        player.setData(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
+        player.getFoodData().setFoodLevel(0);
+        player.setHealth(10.0F);
+
+        boolean healed = com.bubie.entity.BubieBackpack.trySubtleRegen(player, helper.getLevel().getGameTime() + 500L);
+        helper.assertTrue(healed, "Shy backpack should trigger subtle regen when hurt");
+        helper.assertTrue(player.getHealth() == 11.0F, "Shy backpack should heal +1 HP (got " + player.getHealth() + ")");
+        helper.assertTrue(player.getData(com.bubie.entity.BubieBackpack.ATTACHMENT).getInt("Energy") < 2000,
+                "Shy regen should consume a small amount of Bubie energy");
+        com.bubie.entity.BubieBackpack.clearPlayerState(player);
+        helper.succeed();
+    }
+
+    /** Energetic backpack speed scales with installed Speed Chips and turns off cleanly at 0 energy. */
+    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    public static void backpackEnergeticSpeedScalesWithSpeedChips(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        BubieEntity bubie = ownedBubie(helper, player);
+        bubie.setPersonality(Personality.ENERGETIC);
+        bubie.setEnergy(5000);
+
+        CompoundTag t0 = new CompoundTag();
+        bubie.writeBubieData(t0);
+        helper.assertTrue(Math.abs(com.bubie.entity.BubieBackpack.energeticSpeedBonus(t0, player.registryAccess()) - 0.08) < 1e-4,
+                "Energetic base speed bonus should be +8%");
+
+        bubie.extra().setItem(1, new ItemStack(Bubie.CHIPS.get(com.bubie.item.ChipType.SPEED).get()));
+        CompoundTag t1 = new CompoundTag();
+        bubie.writeBubieData(t1);
+        helper.assertTrue(Math.abs(com.bubie.entity.BubieBackpack.energeticSpeedBonus(t1, player.registryAccess()) - 0.10) < 1e-4,
+                "Energetic + 1 Speed Chip should be +10%");
+
+        t1.putInt("Energy", 0);
+        helper.assertTrue(com.bubie.entity.BubieBackpack.energeticSpeedBonus(t1, player.registryAccess()) == 0.0,
+                "Energetic speed bonus must disable at 0 energy");
+        helper.succeed();
+    }
+
+    /** Emergency SOS shield activates below 2 hearts, grants Absorption, and Efficiency Chip cuts its drain. */
+    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    public static void backpackEmergencySosGrantsAbsorptionBelowTwoHearts(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        BubieEntity bubie = ownedBubie(helper, player);
+        bubie.setEnergy(40000);
+        bubie.extra().setItem(1, new ItemStack(Bubie.CHIPS.get(com.bubie.item.ChipType.EFFICIENCY).get()));
+        CompoundTag tag = new CompoundTag();
+        bubie.writeBubieData(tag);
+        player.setData(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
+        player.setHealth(3.0F);
+
+        boolean triggered = com.bubie.entity.BubieBackpack.tryEmergencySos(player);
+        helper.assertTrue(triggered, "Emergency SOS should trigger at 1.5 hearts");
+        helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.ABSORPTION),
+                "Emergency SOS should grant Absorption shield");
+        int energyAfter = player.getData(com.bubie.entity.BubieBackpack.ATTACHMENT).getInt("Energy");
+        helper.assertTrue(energyAfter > 30000 && energyAfter < 40000,
+                "Efficiency Chip should reduce SOS drain (energyAfter=" + energyAfter + ")");
+        com.bubie.entity.BubieBackpack.clearPlayerState(player);
+        helper.succeed();
+    }
+
+    /** Cozy backpack places a torch in darkness using a torch stored in the Bubie's inventory. */
+    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    public static void backpackCozyPlacesTorchInDarknessFromStorage(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        BubieEntity bubie = ownedBubie(helper, player);
+        bubie.setPersonality(Personality.COZY);
+        bubie.setEnergy(5000);
+        bubie.insert(new ItemStack(Items.TORCH, 4));
+        CompoundTag tag = new CompoundTag();
+        bubie.writeBubieData(tag);
+        player.setData(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
+
+        BlockPos spot = SPOT.east(3);
+        BlockPos abs = helper.absolutePos(spot);
+        player.setPos(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5);
+        player.setOnGround(true);
+
+        boolean placed = com.bubie.entity.BubieBackpack.tryAutoTorch(player);
+        helper.assertTrue(placed, "Cozy backpack should place a torch in darkness");
+        helper.assertBlockPresent(Blocks.TORCH, spot);
+        com.bubie.entity.BubieBackpack.clearPlayerState(player);
+        helper.succeed();
+    }
+
+    /** When player inventory is full, overflow pickup stores ground items into the carried Bubie's Drive. */
+    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    public static void backpackOverflowStoresItemsWhenPlayerFull(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        BubieEntity bubie = ownedBubie(helper, player);
+        bubie.setEnergy(5000);
+        CompoundTag tag = new CompoundTag();
+        bubie.writeBubieData(tag);
+        player.setData(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
+
+        // Fill every main inventory slot so the player has zero room
+        for (int i = 0; i < player.getInventory().items.size(); i++) {
+            player.getInventory().items.set(i, new ItemStack(Items.COBBLESTONE, 64));
+        }
+
+        BlockPos abs = helper.absolutePos(SPOT);
+        net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(
+                helper.getLevel(), abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5, new ItemStack(Items.DIAMOND, 5));
+        drop.setNoPickUpDelay();
+        helper.getLevel().addFreshEntity(drop);
+
+        boolean stored = com.bubie.entity.BubieBackpack.tryStoreOverflow(player, drop);
+        helper.assertTrue(stored, "Overflow pickup should store items into Bubie storage when player inventory is full");
+        helper.assertTrue(!drop.isAlive(), "Ground diamond stack should be completely consumed");
+
+        BubieEntity restored = Bubie.BUBIE_ENTITY.get().create(helper.getLevel());
+        restored.readBubieData(player.getData(com.bubie.entity.BubieBackpack.ATTACHMENT));
+        helper.assertTrue(restored.count(Items.DIAMOND) == 5,
+                "Restored Bubie should hold the 5 overflow diamonds (got " + restored.count(Items.DIAMOND) + ")");
+        com.bubie.entity.BubieBackpack.clearPlayerState(player);
+        helper.succeed();
+    }
 }
