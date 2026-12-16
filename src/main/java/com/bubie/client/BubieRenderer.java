@@ -6,6 +6,7 @@ import com.bubie.entity.Status;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -16,7 +17,9 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
@@ -26,7 +29,8 @@ public class BubieRenderer extends MobRenderer<BubieEntity, BubieModel> {
     public BubieRenderer(EntityRendererProvider.Context context) {
         super(context, new BubieModel(context.bakeLayer(BubieModel.LAYER)), 0.35F);
         addLayer(new OutfitLayer(this, new BubieOutfitModel(context.bakeLayer(BubieOutfitModel.LAYER)),
-                new BubieJobHatModel(context.bakeLayer(BubieJobHatModel.LAYER))));
+                new BubieJobHatModel(context.bakeLayer(BubieJobHatModel.LAYER)),
+                new BubieHeadphonesModel(context.bakeLayer(BubieHeadphonesModel.LAYER))));
         addLayer(new FaceLayer(this));
         addLayer(new ToolLayer(this, context.getItemInHandRenderer()));
     }
@@ -88,13 +92,54 @@ public class BubieRenderer extends MobRenderer<BubieEntity, BubieModel> {
                 return;
             }
             Face face = editing ? Face.IDLE : bubie.getFace();
-            // blink every few seconds
-            boolean blink = !editing && face == Face.IDLE && (bubie.tickCount + bubie.getId() * 7) % 90 < 3;
-            ResourceLocation texture = face == Face.MUSIC
-                    ? LookTextures.music(bubie.getLook(), (bubie.tickCount + bubie.getId()) / 3)
-                    : LookTextures.face(bubie.getLook(), face, blink);
+            ResourceLocation texture;
+            if (!editing && (bubie.hurtTime >= 5 || bubie.isStartleGlitch())) {
+                texture = LookTextures.glitch(bubie.getLook(), bubie.tickCount);
+            } else if (!editing && face == Face.MUSIC) {
+                texture = LookTextures.music(bubie.getLook(), (bubie.tickCount + bubie.getId()) / 3);
+            } else if (!editing && bubie.getStatus() == Status.CHARGING) {
+                texture = LookTextures.charging(bubie.getLook(), Math.round(bubie.energyFraction() * 100),
+                        (bubie.tickCount + bubie.getId()) / 8);
+            } else if (!editing && bubie.isScreensaverActive()) {
+                texture = LookTextures.screensaver(bubie.getLook(), (bubie.tickCount + bubie.getId() * 5) / 3);
+            } else {
+                int cycle = (bubie.tickCount + bubie.getId() * 13) % 110;
+                boolean doubleBlink = ((bubie.tickCount + bubie.getId() * 13) / 110) % 3 == 0;
+                boolean blink = !editing && face == Face.IDLE && (cycle < 3 || (doubleBlink && cycle >= 6 && cycle < 9));
+                int gazeX = 0, gazeY = 0;
+                if (!editing && !blink && (face == Face.IDLE || face == Face.WORK)) {
+                    int[] gaze = computeGaze(bubie, netHeadYaw, headPitch);
+                    gazeX = gaze[0];
+                    gazeY = gaze[1];
+                }
+                texture = LookTextures.face(bubie.getLook(), face, blink, gazeX, gazeY);
+            }
             getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(texture)), 0xF00000,
                     OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        }
+
+        private static int[] computeGaze(BubieEntity bubie, float netHeadYaw, float headPitch) {
+            float yawDeg = netHeadYaw;
+            float pitchDeg = headPitch;
+            Player viewer = Minecraft.getInstance().player;
+            if (viewer != null && viewer.level() == bubie.level() && !viewer.isSpectator()) {
+                double dx = viewer.getX() - bubie.getX();
+                double dz = viewer.getZ() - bubie.getZ();
+                double distSq = dx * dx + dz * dz;
+                if (distSq > 0.16 && distSq < 64.0) {
+                    float toPlayerYaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+                    float relYaw = Mth.wrapDegrees(toPlayerYaw - bubie.yHeadRot);
+                    if (Math.abs(relYaw) < 60.0F) {
+                        double dy = viewer.getEyeY() - (bubie.getY() + 0.72);
+                        float relPitch = (float) (-Mth.atan2(dy, Math.sqrt(distSq)) * Mth.RAD_TO_DEG) - bubie.getXRot() * 0.5F;
+                        yawDeg = relYaw * 1.4F;
+                        pitchDeg = relPitch;
+                    }
+                }
+            }
+            int gx = Math.round(Mth.clamp(-yawDeg / 18.0F, -2.0F, 2.0F));
+            int gy = Math.round(Mth.clamp(pitchDeg / 22.0F, -1.0F, 1.0F));
+            return new int[]{gx, gy};
         }
     }
 

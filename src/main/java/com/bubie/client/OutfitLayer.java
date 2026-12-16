@@ -25,13 +25,17 @@ import net.minecraft.resources.ResourceLocation;
 public class OutfitLayer extends RenderLayer<BubieEntity, BubieModel> {
     /** Every profession hat lives in this one atlas (tools/gen_textures.py). */
     private static final ResourceLocation JOB_HATS = Bubie.id("textures/entity/outfit/job_hats.png");
+    private static final ResourceLocation DJ_HEADPHONES = Bubie.id("textures/entity/outfit/dj_headphones.png");
     private final BubieOutfitModel model;
     private final BubieJobHatModel hats;
+    private final BubieHeadphonesModel headphones;
 
-    public OutfitLayer(RenderLayerParent<BubieEntity, BubieModel> parent, BubieOutfitModel model, BubieJobHatModel hats) {
+    public OutfitLayer(RenderLayerParent<BubieEntity, BubieModel> parent, BubieOutfitModel model,
+                       BubieJobHatModel hats, BubieHeadphonesModel headphones) {
         super(parent);
         this.model = model;
         this.hats = hats;
+        this.headphones = headphones;
     }
 
     @Override
@@ -41,20 +45,29 @@ public class OutfitLayer extends RenderLayer<BubieEntity, BubieModel> {
         Look look = bubie.getLook();
         Outfit outfit = look.outfitType();
         JobType job = bubie.getJob();
-        // a job without a hat never leaves the head bare: the outfit keeps its own hat then
-        boolean jobHat = look.showsJobHat() && BubieJobHatModel.hasHat(job);
+        boolean djPlaying = !bubie.getDjTrack().isNone();
+        boolean jobHat = !djPlaying && look.showsJobHat() && BubieJobHatModel.hasHat(job);
         if (outfit != Outfit.NONE) {
-            model.setup(bubie, limbSwingAmount, ageInTicks, jobHat);
+            model.setup(bubie, limbSwingAmount, ageInTicks, jobHat || djPlaying);
             model.head().copyFrom(getParentModel().head());
             model.torso().copyFrom(getParentModel().torso());
             model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(outfit.texture3d())),
                     light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         }
+        int overlay = LivingEntityRenderer.getOverlayCoords(bubie, 0.0F);
+        if (djPlaying) {
+            headphones.showAll();
+            headphones.head().copyFrom(getParentModel().head());
+            headphones.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(DJ_HEADPHONES)),
+                    light, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
+            headphones.glowOnly();
+            headphones.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(DJ_HEADPHONES)),
+                    LightTexture.FULL_BRIGHT, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
+            return;
+        }
         if (!jobHat) return;
         hats.setup(job);
         hats.head().copyFrom(getParentModel().head());
-        // the hat flashes red with the Bubie when it is hit (a Dummy is hit a lot)
-        int overlay = LivingEntityRenderer.getOverlayCoords(bubie, 0.0F);
         hats.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(JOB_HATS)), light, overlay, 1.0F, 1.0F, 1.0F, 1.0F);
         if (job == JobType.MINER) {
             // the head lamp is lit: drawn again at full brightness, so it shines in a dark tunnel

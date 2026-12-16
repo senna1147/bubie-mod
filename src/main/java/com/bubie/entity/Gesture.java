@@ -17,7 +17,17 @@ public enum Gesture {
     /** Fully charged at its Station: arms up over the head. */
     STRETCH(34),
     /** Idle: looks left and right. */
-    LOOK_AROUND(42);
+    LOOK_AROUND(42),
+    /** Owner crouched rapidly (greeting) or gave it a new look: a cheerful hop and wave. */
+    WAVE_BACK(26),
+    /** Hand-fed redstone: a quick power-up bounce with both arms up. */
+    SNACK(22),
+    /** Petted by its owner: cozy head lean and happy shoulder wiggle. */
+    PETTED(28),
+    /** Startled by nearby lightning: quick hop with arms flung wide. */
+    STARTLE(18),
+    /** Chatting with another Bubie: expressive nod and little hand gesture. */
+    CHAT_NOD(22);
 
     /** Entity event ids from here on (vanilla uses well under 100). */
     public static final int EVENT_BASE = 100;

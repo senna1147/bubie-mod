@@ -1,11 +1,16 @@
 package com.bubie.network;
 
 import com.bubie.Bubie;
+import com.bubie.BubieSounds;
+import com.bubie.BubieTriggers;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.DigFilter;
+import com.bubie.entity.Face;
+import com.bubie.entity.Gesture;
 import com.bubie.entity.JobType;
 import com.bubie.entity.MineMode;
 import com.bubie.entity.Mode;
+import com.bubie.entity.Personality;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.network.NetworkEvent;
@@ -17,7 +22,7 @@ public record BubieCommandPayload(int entityId, int command, int value) {
     public static final int SET_MODE = 0, SET_JOB = 1, TOGGLE_FILTER = 2, SET_MINE_MODE = 3,
             CLEAR_AREA = 4, CLEAR_CHEST = 5, CLEAR_HOME = 6, SET_LOOK = 7,
             DJ_TOGGLE = 8, DJ_VOLUME = 11, SET_RADIUS = 14, SET_COURIER_MODE = 15, DELIVER_HOME = 16,
-            CLEAR_DUMMY_LOG = 17;
+            CLEAR_DUMMY_LOG = 17, SET_PERSONALITY = 18;
 
     public void write(FriendlyByteBuf buf) {
         buf.writeVarInt(entityId);
@@ -63,13 +68,25 @@ public record BubieCommandPayload(int entityId, int command, int value) {
                 case CLEAR_DUMMY_LOG -> bubie.damageLog().clear();
                 case SET_LOOK -> {
                     bubie.setLook(com.bubie.entity.Look.unpack(v));
-                    bubie.showMood(com.bubie.entity.Face.HAPPY, 60);
-                    bubie.playSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_CHIME.value(), 0.8F, 1.6F);
+                    bubie.playGesture(Gesture.WAVE_BACK);
+                    bubie.showMood(Face.HAPPY, 60);
+                    bubie.playSound(BubieSounds.CHIRP_HAPPY.get(), 0.75F, 1.05F);
                 }
                 case SET_RADIUS -> bubie.setWorkRadius(v);
                 case DELIVER_HOME -> bubie.deliverLootHome(player);
-                case DJ_TOGGLE -> bubie.dj().toggle();
+                case DJ_TOGGLE -> {
+                    bubie.dj().toggle();
+                    if (!bubie.getDjTrack().isNone() && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+                        BubieTriggers.grant(sp, "dj");
+                    }
+                }
                 case DJ_VOLUME -> bubie.setDjVolume(v);
+                case SET_PERSONALITY -> {
+                    Personality p = Personality.byIndex(v);
+                    bubie.setPersonality(p);
+                    bubie.showMood(Face.HAPPY, 35);
+                    bubie.playSound(BubieSounds.CHIRP_HAPPY.get(), 0.7F, p.pitch);
+                }
                 default -> {
                 }
             }

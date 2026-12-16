@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "bubie:bubie"
+    },
+    "title": {
+      "translate": "advancements.bubie.backpack_buddy.title"
+    },
+    "description": {
+      "translate": "advancements.bubie.backpack_buddy.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "backpack": {
+      "trigger": "bubie:action",
+      "conditions": {
+        "action": "backpack"
+      }
+    }
+  },
+  "parent": "bubie:good_boy"
+}

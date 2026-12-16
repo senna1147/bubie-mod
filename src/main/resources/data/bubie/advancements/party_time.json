@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:music_disc_cat"
+    },
+    "title": {
+      "translate": "advancements.bubie.party_time.title"
+    },
+    "description": {
+      "translate": "advancements.bubie.party_time.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dj": {
+      "trigger": "bubie:action",
+      "conditions": {
+        "action": "dj"
+      }
+    }
+  },
+  "parent": "bubie:root"
+}

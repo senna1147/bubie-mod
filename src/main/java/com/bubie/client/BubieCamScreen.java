@@ -1,6 +1,10 @@
 package com.bubie.client;
 
 import com.bubie.entity.BubieEntity;
+import com.bubie.entity.Face;
+import com.bubie.entity.Look;
+import com.bubie.entity.Mode;
+import com.bubie.entity.Status;
 import com.bubie.item.WirelessStationItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -8,6 +12,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 
@@ -82,19 +87,50 @@ public class BubieCamScreen extends Screen {
         g.fill(w - M - ARM, h - M - T, w - M, h - M, BubieUi.AMBER);
         g.fill(w - M - T, h - M - ARM, w - M, h - M, BubieUi.AMBER);
 
-        // Top-left CRT telemetry tag: LIVE badge + Bubie name + battery %
+        // Top-left CRT telemetry tag: live mini Bubie avatar + LIVE badge + name + status + battery %
         boolean blink = (ticks / 12) % 2 == 0;
-        int lx = M + 24, ly = M + 5;
-        g.fill(lx - 4, ly - 2, lx + 124, ly + 22, 0x881B181E);
-        g.drawString(font, Component.translatable("bubie.ui.cam.live"), lx, ly,
-                blink ? BubieUi.RED : BubieUi.AMBER, false);
         BubieEntity bubie = BubieCam.watching();
+        int lx = M + 24, ly = M + 5;
+        int cardW = 166, cardH = 34;
+        g.fill(lx - 4, ly - 3, lx + cardW, ly + cardH, 0x991B181E);
+        g.fill(lx - 4, ly - 3, lx + cardW, ly - 2, BubieUi.SCREEN_LINE);
+        g.fill(lx - 4, ly + cardH - 1, lx + cardW, ly + cardH, BubieUi.SCREEN_LINE);
+
+        int tx = lx;
         if (bubie != null) {
-            String name = font.plainSubstrByWidth(bubie.getDisplayName().getString(), 88);
-            g.drawString(font, name, lx, ly + 10, BubieUi.AMBER_LIGHT, false);
+            Look look = bubie.getLook();
+            BubieUi.Theme theme = BubieUi.Theme.of(look);
+            int ax = lx, ay = ly + 5;
+            g.fill(ax - 2, ay - 2, ax + LookTextures.SCREEN_W + 2, ay + LookTextures.SCREEN_H + 2, theme.casing());
+            g.fill(ax - 2, ay - 2, ax + LookTextures.SCREEN_W + 2, ay - 1, theme.casingHi());
+            g.fill(ax - 2, ay + LookTextures.SCREEN_H + 1, ax + LookTextures.SCREEN_W + 2, ay + LookTextures.SCREEN_H + 2, theme.casingDeep());
+            g.fill(ax - 1, ay - 1, ax + LookTextures.SCREEN_W + 1, ay + LookTextures.SCREEN_H + 1, BubieUi.SCREEN_DEEP);
+            g.fill(ax, ay, ax + LookTextures.SCREEN_W, ay + LookTextures.SCREEN_H, BubieUi.SCREEN);
+            ResourceLocation faceTex = liveFaceTexture(bubie);
+            g.blit(faceTex, ax, ay, LookTextures.SCREEN_W, LookTextures.SCREEN_H,
+                    LookTextures.SCREEN_X, LookTextures.SCREEN_Y,
+                    LookTextures.SCREEN_W, LookTextures.SCREEN_H,
+                    LookTextures.FACE_SIZE, LookTextures.FACE_SIZE);
+            tx = ax + LookTextures.SCREEN_W + 7;
+        }
+
+        int rightEdge = lx + cardW - 4;
+        g.drawString(font, Component.translatable("bubie.ui.cam.live"), tx, ly,
+                blink ? BubieUi.RED : BubieUi.AMBER, false);
+        if (bubie != null) {
             String pct = Math.round(bubie.energyFraction() * 100) + "%";
-            g.drawString(font, pct, lx + 120 - font.width(pct), ly + 10,
+            g.drawString(font, pct, rightEdge - font.width(pct), ly,
                     bubie.energyFraction() < 0.1F ? BubieUi.RED : BubieUi.GREEN, false);
+
+            int textW = rightEdge - tx;
+            String name = font.plainSubstrByWidth(bubie.getDisplayName().getString(), textW);
+            g.drawString(font, name, tx, ly + 11, BubieUi.AMBER_LIGHT, false);
+
+            Status st = bubie.getStatus();
+            String statusLine = statusSummary(bubie, st);
+            statusLine = font.plainSubstrByWidth(statusLine, textW);
+            int statusColor = st.problem ? BubieUi.AMBER : 0xFFCFC8BD;
+            g.drawString(font, statusLine, tx, ly + 22, statusColor, false);
         }
 
         // Top-right close camera button
@@ -146,6 +182,33 @@ public class BubieCamScreen extends Screen {
     @Override
     public void onClose() {
         leave();
+    }
+
+    private ResourceLocation liveFaceTexture(BubieEntity bubie) {
+        Look look = bubie.getLook();
+        if (bubie.hurtTime >= 5 || bubie.isStartleGlitch()) {
+            return LookTextures.glitch(look, ticks);
+        }
+        Face face = bubie.getFace();
+        if (face == Face.MUSIC) {
+            return LookTextures.music(look, ticks / 3);
+        }
+        if (bubie.getStatus() == Status.CHARGING) {
+            return LookTextures.charging(look, Math.round(bubie.energyFraction() * 100), ticks / 8);
+        }
+        if (bubie.isScreensaverActive()) {
+            return LookTextures.screensaver(look, ticks / 3);
+        }
+        boolean faceBlink = face == Face.IDLE && (ticks % 110) < 3;
+        return LookTextures.face(look, face, faceBlink);
+    }
+
+    private static String statusSummary(BubieEntity bubie, Status status) {
+        String st = (status.problem ? "⚠ " : "") + bubie.statusText().getString();
+        if (bubie.getMode() == Mode.WORK && bubie.getJob().works()) {
+            return Component.translatable(bubie.getJob().key()).getString() + " · " + st;
+        }
+        return st;
     }
 
     @Override

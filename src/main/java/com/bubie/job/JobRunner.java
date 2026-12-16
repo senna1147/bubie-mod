@@ -1,6 +1,7 @@
 package com.bubie.job;
 
 import com.bubie.BubieConfig;
+import com.bubie.BubieSounds;
 import com.bubie.compat.BlueprintCompat;
 import com.bubie.compat.Caps;
 import com.bubie.entity.BubieEntity;
@@ -502,7 +503,7 @@ public class JobRunner {
                 if (!finishedAnnounced) {
                     finishedAnnounced = true;
                     bubie.showMood(Face.HAPPY, 60);
-                    bubie.playSound(SoundEvents.NOTE_BLOCK_CHIME.value(), 0.8F, 1.4F);
+                    bubie.playSound(BubieSounds.CHIRP_HAPPY.get(), 0.75F, 1.0F);
                 }
                 rest(Status.DONE, 200);
             } else {

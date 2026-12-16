@@ -2,6 +2,7 @@ package com.bubie.entity.ai;
 
 import com.bubie.Bubie;
 import com.bubie.BubieConfig;
+import com.bubie.BubieSounds;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.Mode;
 import com.bubie.entity.Status;
@@ -84,6 +85,7 @@ public class RestGoal extends Goal {
         if (home != null && bubie.energyFraction() >= CHARGED
                 && bubie.distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) <= 3 * 3) {
             bubie.playGesture(com.bubie.entity.Gesture.STRETCH);
+            bubie.playSound(BubieSounds.CHARGE.get(), 0.6F, 1.0F);
         }
     }
 
@@ -91,7 +93,7 @@ public class RestGoal extends Goal {
     public void tick() {
         ticks++;
         double dist = bubie.distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
-        if (dist > 2.6 * 2.6) {
+        if (dist > 1.85 * 1.85) {
             bubie.setStatus(Status.GOING_HOME);
             if (ticks % 20 == 1) bubie.getNavigation().moveTo(bubie.getNavigation().createPath(home, 1), 1.0);
             if (ticks > 400 && BubieConfig.TELEPORT_WHEN_STUCK.get()) {

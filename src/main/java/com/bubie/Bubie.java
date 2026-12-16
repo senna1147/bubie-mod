@@ -150,6 +150,7 @@ public class Bubie {
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
         TABS.register(modBus);
+        BubieSounds.SOUNDS.register(modBus);
 
         modBus.addListener((RegisterEvent event) -> {
             if (event.getRegistryKey().equals(ForgeRegistries.Keys.RECIPE_SERIALIZERS)) {
@@ -158,7 +159,10 @@ public class Bubie {
         });
         modBus.addListener((EntityAttributeCreationEvent event) ->
                 event.put(BUBIE_ENTITY.get(), BubieEntity.createAttributes().build()));
-        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(StationChunks::register));
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(() -> {
+            StationChunks.register();
+            BubieTriggers.register();
+        }));
         CHANNEL.registerMessage(0, BubieCommandPayload.class, BubieCommandPayload::write, BubieCommandPayload::read,
                 BubieCommandPayload::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(2, StationBubiesPayload.class, StationBubiesPayload::write, StationBubiesPayload::read,
@@ -182,7 +186,23 @@ public class Bubie {
         CHANNEL.registerMessage(10, com.bubie.network.PickAreaPayload.class, com.bubie.network.PickAreaPayload::write,
                 com.bubie.network.PickAreaPayload::read, com.bubie.network.PickAreaPayload::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(11, com.bubie.network.PetBubiePayload.class, com.bubie.network.PetBubiePayload::write,
+                com.bubie.network.PetBubiePayload::read, com.bubie.network.PetBubiePayload::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(12, com.bubie.network.CarryBubiePayload.class, com.bubie.network.CarryBubiePayload::write,
+                com.bubie.network.CarryBubiePayload::read, com.bubie.network.CarryBubiePayload::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(13, com.bubie.network.BackpackSyncPayload.class, com.bubie.network.BackpackSyncPayload::write,
+                com.bubie.network.BackpackSyncPayload::read, com.bubie.network.BackpackSyncPayload::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         MinecraftForge.EVENT_BUS.addListener(WirelessChunks::onLogout);
+        MinecraftForge.EVENT_BUS.addListener(BubieEvents::onEntityJoin);
+        MinecraftForge.EVENT_BUS.addListener(BubieEvents::onPlayerTick);
+        MinecraftForge.EVENT_BUS.addListener(BubieEvents::onPlayerClone);
+        MinecraftForge.EVENT_BUS.addListener(BubieEvents::onStartTracking);
+        MinecraftForge.EVENT_BUS.addListener(BubieEvents::onPlayerLogin);
+        MinecraftForge.EVENT_BUS.addListener(BubieEvents::onPlayerRespawn);
+        MinecraftForge.EVENT_BUS.addListener(BubieEvents::onPlayerChangeDim);
         // Base Blueprint 1.3.0+: a blueprint asks for a helper ("Built by: Bubie" in its menu)
         if (BlueprintCompat.loaded() && classExists("com.baseblueprint.api.HelperBuildEvent")) {
             BlueprintHelper.register();
