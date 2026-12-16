@@ -93,9 +93,9 @@ For a full modpack built around Bubie, see [Bubie Pack](https://www.curseforge.c
 
 | Minecraft | Loader | Bubie |
 |---|---|---|
-| 1.21.1 | NeoForge | 3.0.0 |
-| 26.3 | NeoForge | 3.0.0 |
-| 1.20.1 | Forge | 3.0.0 |
+| 1.21.1 | NeoForge | 3.1.0 |
+| 26.3 | NeoForge | 3.1.0 |
+| 1.20.1 | Forge | 3.1.0 |
 
 Found a bug or have an idea? Open an issue on [GitHub](https://github.com/yay99857/bubie-mod/issues).
 
