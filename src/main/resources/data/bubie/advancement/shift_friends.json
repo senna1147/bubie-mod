@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:poppy"
+    },
+    "title": {
+      "translate": "advancements.bubie.shift_friends.title"
+    },
+    "description": {
+      "translate": "advancements.bubie.shift_friends.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wave_back": {
+      "trigger": "bubie:action",
+      "conditions": {
+        "action": "wave_back"
+      }
+    }
+  },
+  "parent": "bubie:good_boy"
+}

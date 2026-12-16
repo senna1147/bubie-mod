@@ -1,6 +1,7 @@
 package com.bubie.item;
 
 import com.bubie.Bubie;
+import com.bubie.BubieSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -83,7 +84,7 @@ public class WirelessStationItem extends Item {
             link(context.getItemInHand(), level, pos);
             player.displayClientMessage(Component.translatable("bubie.wireless.linked", pos.getX(), pos.getY(), pos.getZ())
                     .withStyle(ChatFormatting.GREEN), true);
-            level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.PLAYERS, 0.7F, 1.6F);
+            level.playSound(null, pos, BubieSounds.CHIP_INSTALL.get(), SoundSource.PLAYERS, 0.65F, 1.05F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

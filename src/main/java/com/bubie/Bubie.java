@@ -5,6 +5,7 @@ import com.bubie.block.StationBlockEntity;
 import com.bubie.block.StationChunks;
 import com.bubie.compat.BlueprintCompat;
 import com.bubie.compat.BlueprintHelper;
+import com.bubie.entity.BubieBackpack;
 import com.bubie.entity.BubieEntity;
 import com.bubie.item.BubieItem;
 import com.bubie.item.ChipItem;
@@ -139,6 +140,9 @@ public class Bubie {
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
         TABS.register(modBus);
+        BubieSounds.SOUNDS.register(modBus);
+        BubieBackpack.ATTACHMENTS.register(modBus);
+        BubieTriggers.TRIGGERS.register(modBus);
 
         modBus.addListener((EntityAttributeCreationEvent event) ->
                 event.put(BUBIE_ENTITY.get(), BubieEntity.createAttributes().build()));
@@ -156,13 +160,25 @@ public class Bubie {
                         com.bubie.network.PickTargetPayload::handle)
                 .playToServer(com.bubie.network.PickAreaPayload.TYPE, com.bubie.network.PickAreaPayload.STREAM_CODEC,
                         com.bubie.network.PickAreaPayload::handle)
+                .playToServer(com.bubie.network.PetBubiePayload.TYPE, com.bubie.network.PetBubiePayload.STREAM_CODEC,
+                        com.bubie.network.PetBubiePayload::handle)
+                .playToServer(com.bubie.network.CarryBubiePayload.TYPE, com.bubie.network.CarryBubiePayload.STREAM_CODEC,
+                        com.bubie.network.CarryBubiePayload::handle)
                 .playToClient(StationBubiesPayload.TYPE, StationBubiesPayload.STREAM_CODEC, StationBubiesPayload::handle)
                 .playToClient(BubieInfoPayload.TYPE, BubieInfoPayload.STREAM_CODEC, BubieInfoPayload::handle)
                 .playToClient(com.bubie.network.DummyLogPayload.TYPE, com.bubie.network.DummyLogPayload.STREAM_CODEC,
-                        com.bubie.network.DummyLogPayload::handle));
+                        com.bubie.network.DummyLogPayload::handle)
+                .playToClient(com.bubie.network.BackpackSyncPayload.TYPE, com.bubie.network.BackpackSyncPayload.STREAM_CODEC,
+                        com.bubie.network.BackpackSyncPayload::handle));
         modBus.addListener(StationChunks::register);
         modBus.addListener(WirelessChunks::register);
         NeoForge.EVENT_BUS.addListener(WirelessChunks::onLogout);
+        NeoForge.EVENT_BUS.addListener(BubieEvents::onEntityJoin);
+        NeoForge.EVENT_BUS.addListener(BubieEvents::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(BubieEvents::onStartTracking);
+        NeoForge.EVENT_BUS.addListener(BubieEvents::onPlayerLogin);
+        NeoForge.EVENT_BUS.addListener(BubieEvents::onPlayerRespawn);
+        NeoForge.EVENT_BUS.addListener(BubieEvents::onPlayerChangeDim);
         // Base Blueprint 1.3.0+: a blueprint asks for a helper ("Built by: Bubie" in its menu)
         if (BlueprintCompat.loaded() && classExists("com.baseblueprint.api.HelperBuildEvent")) {
             BlueprintHelper.register();

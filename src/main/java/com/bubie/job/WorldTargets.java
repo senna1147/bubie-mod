@@ -1,6 +1,7 @@
 package com.bubie.job;
 
 import com.bubie.Bubie;
+import com.bubie.BubieSounds;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.Face;
 import com.bubie.entity.Mode;
@@ -78,6 +79,6 @@ public final class WorldTargets {
 
     private static void cheer(BubieEntity bubie) {
         bubie.showMood(Face.HAPPY, 40);
-        bubie.playSound(SoundEvents.NOTE_BLOCK_BIT.value(), 0.8F, 1.8F);
+        bubie.playSound(BubieSounds.CHIRP_HAPPY.get(), 0.7F, 1.0F);
     }
 }

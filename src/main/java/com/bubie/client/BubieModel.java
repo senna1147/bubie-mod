@@ -81,9 +81,16 @@ public class BubieModel extends HierarchicalModel<BubieEntity> implements ArmedM
         hood.visible = !bubie.getLook().outfitType().hidesHood();
         Face face = bubie.getFace();
 
-        // a heavy head: turns fully, nods only halfway
+        // a heavy head: turns fully, nods only halfway, with damped secondary inertia from movement and turns
+        float partial = Mth.clamp(ageInTicks - bubie.tickCount, 0.0F, 1.0F);
+        float lagX = Mth.lerp(partial, bubie.prevHeadLagX, bubie.headLagX);
+        float lagZ = Mth.lerp(partial, bubie.prevHeadLagZ, bubie.headLagZ);
+        float squash = Mth.lerp(partial, bubie.prevLandSquash, bubie.landSquash);
+
         head.yRot = netHeadYaw * Mth.DEG_TO_RAD;
-        head.xRot = headPitch * Mth.DEG_TO_RAD * 0.5F;
+        head.xRot = headPitch * Mth.DEG_TO_RAD * 0.5F + lagX;
+        head.zRot = lagZ;
+        torso.zRot = lagZ * 0.25F;
         head.y += (Mth.sin(ageInTicks * 0.08F) + 1.0F) * 0.15F; // idle bob, down only: a rising head opens a gap
 
         float walk = limbSwing * 0.9F;
@@ -95,7 +102,8 @@ public class BubieModel extends HierarchicalModel<BubieEntity> implements ArmedM
         rightArm.zRot = 0.08F;
         leftArm.zRot = -0.08F;
 
-        if (bubie.getMode() == Mode.STAY) {
+        boolean seated = bubie.getMode() == Mode.STAY || (bubie.isDockedAtStation() && limbSwingAmount < 0.08F);
+        if (seated) {
             // sitting: everything drops by a leg's length, legs stick out in front
             for (ModelPart part : new ModelPart[]{head, torso, rightArm, leftArm, rightLeg, leftLeg}) part.y += 3.0F;
             rightLeg.xRot = -Mth.HALF_PI;
@@ -104,30 +112,69 @@ public class BubieModel extends HierarchicalModel<BubieEntity> implements ArmedM
             leftLeg.yRot = -0.15F;
             rightArm.xRot = -0.35F;
             leftArm.xRot = -0.35F;
+            // occasional cozy foot-dangling while sitting awake (not while docked and charging)
+            if (bubie.getMode() == Mode.STAY && !bubie.isScreensaverActive() && face != Face.SLEEP && face != Face.MUSIC) {
+                float cycle = (ageInTicks + bubie.getId() * 19.0F) % 150.0F;
+                if (cycle < 36.0F) {
+                    float kick = Mth.sin(cycle * 0.35F) * Mth.sin(cycle / 36.0F * Mth.PI) * 0.24F;
+                    rightLeg.xRot += kick;
+                    leftLeg.xRot -= kick;
+                }
+            }
         }
 
         boolean gesturing = false;
         for (Gesture g : Gesture.values()) gesturing |= bubie.gestureState(g).isStarted();
         if (gesturing) {
             // the gesture poses the body; the face alone follows its mood (no wave or droop on top)
-        } else if (face == Face.SLEEP) {
-            head.xRot = 0.3F;
-            head.y += 0.4F;
+        } else if (face == Face.SLEEP || bubie.isScreensaverActive()) {
+            // dozing / screensaver: heavy CRT monitor gently droops with a slow breathing sway
+            head.xRot += 0.26F + Mth.sin(ageInTicks * 0.045F) * 0.04F;
+            head.y += 0.45F;
+        } else if (face == Face.ALERT && attackTime <= 0.0F) {
+            // spotting a Creeper: stiffens up and points toward the danger
+            rightArm.xRot = -1.45F;
+            rightArm.zRot = 0.1F;
+            leftArm.zRot = -0.42F;
+            head.xRot -= 0.08F;
+        } else if (bubie.isExposedToRain() && attackTime <= 0.0F) {
+            // shielding the CRT screen from rain with both little arms
+            rightArm.xRot = -2.35F;
+            leftArm.xRot = -2.35F;
+            rightArm.zRot = 0.55F;
+            leftArm.zRot = -0.55F;
+            head.xRot += 0.16F;
+            head.y += 0.45F;
+        } else if (bubie.isWarmingHands() && attackTime <= 0.0F) {
+            // warming hands gently toward a campfire or lit furnace
+            float rub = Mth.sin(ageInTicks * 0.22F) * 0.14F;
+            rightArm.xRot = -1.15F + rub;
+            leftArm.xRot = -1.15F - rub;
+            rightArm.zRot = -0.18F;
+            leftArm.zRot = 0.18F;
+            torso.xRot = 0.10F;
         } else if (face == Face.HAPPY) {
             leftArm.zRot = -2.5F + Mth.sin(ageInTicks * 0.6F) * 0.35F; // wave
             leftArm.xRot = 0.0F;
         } else if (face == Face.MUSIC) {
             // dancing to the beat (about 120 bpm): head nods and sways, arms pump; walking still moves the legs
             float beat = ageInTicks * Mth.PI / 5.0F;
-            head.zRot = Mth.sin(beat * 0.5F) * 0.12F;
+            head.zRot += Mth.sin(beat * 0.5F) * 0.12F;
             head.y += Math.abs(Mth.sin(beat)) * 0.6F; // nods down on the beat (up would lift it off the hoodie)
-            torso.zRot = Mth.sin(beat * 0.5F) * 0.05F;
+            torso.zRot += Mth.sin(beat * 0.5F) * 0.05F;
             if (limbSwingAmount < 0.1F && attackTime <= 0.0F) {
                 rightArm.zRot = 0.5F + Mth.sin(beat) * 0.35F;
                 leftArm.zRot = -0.5F - Mth.sin(beat) * 0.35F;
                 rightArm.xRot = -0.4F;
                 leftArm.xRot = -0.4F;
             }
+        }
+
+        // elastic landing squash: upper body sinks slightly into the legs, arms flare out
+        if (squash > 0.01F && !seated) {
+            for (ModelPart part : new ModelPart[]{head, torso, rightArm, leftArm}) part.y += 1.15F * squash;
+            rightArm.zRot += 0.22F * squash;
+            leftArm.zRot -= 0.22F * squash;
         }
 
         if (attackTime > 0.0F) {

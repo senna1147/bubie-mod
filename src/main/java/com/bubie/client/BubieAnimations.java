@@ -102,6 +102,78 @@ public final class BubieAnimations {
                     k(1.8F, 0, -10, 0), k(2.1F, 0, 0, 0)));
             ALL.put(Gesture.LOOK_AROUND, b.build());
         }
+        // ------------------------------------------------------------ WAVE_BACK: happy hop + enthusiastic wave
+        {
+            var b = AnimationDefinition.Builder.withLength(1.3F);
+            for (String bone : BODY) {
+                boolean leg = bone.endsWith("_leg");
+                float crouch = leg ? 0 : -1.1F, squash = leg ? 0 : -0.7F;
+                b.addAnimation(bone, pos(lin(0, 0, 0, 0), lin(0.1F, 0, crouch, 0), lin(0.26F, 0, 2.8F, 0),
+                        lin(0.42F, 0, 0, 0), lin(0.5F, 0, squash, 0), lin(0.62F, 0, 0, 0), lin(1.3F, 0, 0, 0)));
+            }
+            b.addAnimation("left_arm", rot(k(0, 0, 0, 0), k(0.18F, -15, 0, -140), k(0.38F, -15, 0, -110),
+                    k(0.58F, -15, 0, -145), k(0.78F, -15, 0, -110), k(0.98F, -15, 0, -140), k(1.3F, 0, 0, 0)));
+            b.addAnimation("right_arm", rot(k(0, 0, 0, 0), k(0.2F, 8, 0, 28), k(0.85F, 8, 0, 22), k(1.3F, 0, 0, 0)));
+            b.addAnimation("head", rot(k(0, 0, 0, 0), k(0.22F, -10, 0, -10), k(0.65F, -8, 0, 10),
+                    k(1.0F, -5, 0, -6), k(1.3F, 0, 0, 0)));
+            ALL.put(Gesture.WAVE_BACK, b.build());
+        }
+        // ------------------------------------------------------------ SNACK: energized little power-up hop
+        {
+            var b = AnimationDefinition.Builder.withLength(1.1F);
+            for (String bone : BODY) {
+                boolean leg = bone.endsWith("_leg");
+                float crouch = leg ? 0 : -1.2F, squash = leg ? 0 : -0.8F;
+                b.addAnimation(bone, pos(lin(0, 0, 0, 0), lin(0.12F, 0, crouch, 0), lin(0.28F, 0, 3.0F, 0),
+                        lin(0.46F, 0, 0, 0), lin(0.54F, 0, squash, 0), lin(0.68F, 0, 0, 0), lin(1.1F, 0, 0, 0)));
+            }
+            b.addAnimation("head", rot(k(0, 0, 0, 0), k(0.12F, 12, 0, 0), k(0.32F, -16, 0, 0),
+                    k(0.6F, 4, 0, 8), k(0.85F, 0, 0, -6), k(1.1F, 0, 0, 0)));
+            b.addAnimation("right_arm", rot(k(0, 0, 0, 0), k(0.12F, -25, 0, 15), k(0.32F, -35, 0, 105),
+                    k(0.7F, -15, 0, 45), k(1.1F, 0, 0, 0)));
+            b.addAnimation("left_arm", rot(k(0, 0, 0, 0), k(0.12F, -25, 0, -15), k(0.32F, -35, 0, -105),
+                    k(0.7F, -15, 0, -45), k(1.1F, 0, 0, 0)));
+            ALL.put(Gesture.SNACK, b.build());
+        }
+        // ------------------------------------------------------------ PETTED: cozy head tilt and delighted wiggle
+        {
+            var b = AnimationDefinition.Builder.withLength(1.4F);
+            b.addAnimation("head", pos(k(0, 0, 0, 0), k(0.25F, 0, -0.8F, 0), k(1.0F, 0, -0.8F, 0), k(1.4F, 0, 0, 0)));
+            b.addAnimation("head", rot(k(0, 0, 0, 0), k(0.25F, -8, 0, 14), k(0.6F, -6, 0, -12),
+                    k(0.95F, -8, 0, 12), k(1.4F, 0, 0, 0)));
+            b.addAnimation("torso", rot(k(0, 0, 0, 0), k(0.3F, 0, 0, 6), k(0.65F, 0, 0, -6),
+                    k(1.0F, 0, 0, 5), k(1.4F, 0, 0, 0)));
+            b.addAnimation("right_arm", rot(k(0, 0, 0, 0), k(0.25F, -28, 0, 32), k(0.6F, -18, 0, 46),
+                    k(0.95F, -28, 0, 32), k(1.4F, 0, 0, 0)));
+            b.addAnimation("left_arm", rot(k(0, 0, 0, 0), k(0.25F, -28, 0, -32), k(0.6F, -18, 0, -46),
+                    k(0.95F, -28, 0, -32), k(1.4F, 0, 0, 0)));
+            ALL.put(Gesture.PETTED, b.build());
+        }
+        // ------------------------------------------------------------ STARTLE: surprised vertical hop on thunder
+        {
+            var b = AnimationDefinition.Builder.withLength(0.9F);
+            for (String bone : BODY) {
+                boolean leg = bone.endsWith("_leg");
+                float squash = leg ? 0 : -1.0F;
+                b.addAnimation(bone, pos(lin(0, 0, 0, 0), lin(0.14F, 0, 3.2F, 0), lin(0.34F, 0, 0, 0),
+                        lin(0.44F, 0, squash, 0), lin(0.62F, 0, 0, 0), lin(0.9F, 0, 0, 0)));
+            }
+            b.addAnimation("head", rot(k(0, 0, 0, 0), k(0.14F, -14, 12, -8), k(0.3F, -6, -12, 8),
+                    k(0.5F, 6, 8, -4), k(0.9F, 0, 0, 0)));
+            b.addAnimation("right_arm", rot(k(0, 0, 0, 0), k(0.14F, -25, 0, 110), k(0.45F, -15, 0, 65), k(0.9F, 0, 0, 0)));
+            b.addAnimation("left_arm", rot(k(0, 0, 0, 0), k(0.14F, -25, 0, -110), k(0.45F, -15, 0, -65), k(0.9F, 0, 0, 0)));
+            ALL.put(Gesture.STARTLE, b.build());
+        }
+        // ------------------------------------------------------------ CHAT_NOD: expressive conversational bob & gesture
+        {
+            var b = AnimationDefinition.Builder.withLength(1.1F);
+            b.addAnimation("head", rot(k(0, 0, 0, 0), k(0.18F, 14, 0, 8), k(0.38F, -8, 0, -6),
+                    k(0.62F, 12, 0, 6), k(0.85F, -4, 0, -4), k(1.1F, 0, 0, 0)));
+            b.addAnimation("right_arm", rot(k(0, 0, 0, 0), k(0.2F, -42, 0, 22), k(0.55F, -26, 0, 36),
+                    k(0.8F, -36, 0, 18), k(1.1F, 0, 0, 0)));
+            b.addAnimation("left_arm", rot(k(0, 0, 0, 0), k(0.35F, -18, 0, -16), k(0.75F, -14, 0, -24), k(1.1F, 0, 0, 0)));
+            ALL.put(Gesture.CHAT_NOD, b.build());
+        }
     }
 
     // ---------------------------------------------------------------- tiny builders

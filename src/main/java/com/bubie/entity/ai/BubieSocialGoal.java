@@ -1,41 +1,55 @@
 package com.bubie.entity.ai;
 
+import com.bubie.BubieSounds;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.Face;
 import com.bubie.entity.Mode;
 import com.bubie.entity.Status;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.entity.animal.Parrot;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.phys.AABB;
 
+import java.util.Comparator;
+
 /**
- * Little gestures when there is nothing to do: a greeting when its owner comes close, a look at another idle Bubie,
- * a glance at its Station. It takes no control flags, so it never interrupts a working goal (the goal system only
- * blocks goals that share a flag), and it looks around at most once a second: no cost worth measuring.
+ * Little gestures when there is nothing to do: a greeting when its owner comes close, a two-turn beep chat with
+ * another idle Bubie, alerting on nearby Creepers, admiring nearby cats/parrots, or glancing at its Station.
+ * It takes no control flags, so it never interrupts a working goal, and checks rarely so server cost stays negligible.
  */
 public class BubieSocialGoal extends Goal {
     /** How often it considers doing something, in ticks. */
-    private static final int CHECK_EVERY = 60;
-    /** A greeting is not repeated for this long. */
+    private static final int CHECK_EVERY = 40;
     private static final int GREET_COOLDOWN = 400;
+    private static final int CHAT_COOLDOWN = 500;
+    private static final int ALERT_COOLDOWN = 120;
+    private static final int ADORE_COOLDOWN = 260;
     private static final double OWNER_RANGE = 5.0;
     private static final double OTHER_RANGE = 6.0;
     private static final double STATION_RANGE = 6.0;
-    /** How long it holds a look at another Bubie. */
-    private static final int LOOK_TICKS = 40;
+    private static final double CREEPER_RANGE = 7.0;
+    private static final double CUTE_PET_RANGE = 5.0;
+    private static final int LOOK_TICKS = 45;
 
     private final BubieEntity bubie;
     private int lookTicks;
+    private long nextCheckTick;
     private long lastGreetTick = -GREET_COOLDOWN;
+    private long lastChatTick = -CHAT_COOLDOWN;
+    private long lastAlertTick = -ALERT_COOLDOWN;
+    private long lastAdoreTick = -ADORE_COOLDOWN;
     private LivingEntity lookEntity;
     private BlockPos lookBlock;
 
     public BubieSocialGoal(BubieEntity bubie) {
         this.bubie = bubie;
-        // no flags on purpose: see the class comment
+        // no flags on purpose: never blocks work or follow goals
     }
 
     /** Standing still with nothing to do: Stay mode, or a worker between jobs. */
@@ -45,14 +59,24 @@ public class BubieSocialGoal extends Goal {
         return status == Status.DONE || status == Status.NOTHING_TO_DO || status == Status.RESTING;
     }
 
+    /** Allowed to react to nearby mobs (idle or casually following owner, never while working/fleeing). */
+    private boolean canWatchMobs() {
+        if (idle()) return true;
+        return bubie.getMode() == Mode.FOLLOW && bubie.getStatus() == Status.FOLLOWING;
+    }
+
     @Override
     public boolean canUse() {
-        return !bubie.level().isClientSide && bubie.tickCount % CHECK_EVERY == 0 && idle();
+        if (bubie.level().isClientSide || !canWatchMobs()) return false;
+        long now = bubie.level().getGameTime();
+        if (now < nextCheckTick) return false;
+        nextCheckTick = now + CHECK_EVERY;
+        return true;
     }
 
     @Override
     public boolean canContinueToUse() {
-        return lookTicks > 0 && idle();
+        return lookTicks > 0 && canWatchMobs();
     }
 
     @Override
@@ -60,15 +84,19 @@ public class BubieSocialGoal extends Goal {
         lookTicks = 0;
         lookEntity = null;
         lookBlock = null;
-        if (!greetOwner()) lookAtOtherBubie();
-        if (lookTicks == 0) lookAtStation();
+        if (alertOnCreeper()) return;
+        if (!idle()) return;
+        if (greetOwner()) return;
+        if (chatWithOtherBubie()) return;
+        if (admireCutePet()) return;
+        lookAtStation();
     }
 
     @Override
     public void tick() {
         if (lookTicks > 0) lookTicks--;
         if (lookEntity != null && !lookEntity.isRemoved()) {
-            bubie.getLookControl().setLookAt(lookEntity, 10.0F, 30.0F);
+            bubie.getLookControl().setLookAt(lookEntity, 12.0F, 30.0F);
         } else if (lookBlock != null) {
             bubie.lookAtBlock(lookBlock);
         }
@@ -81,7 +109,27 @@ public class BubieSocialGoal extends Goal {
         lookBlock = null;
     }
 
-    /** Its owner came close: turn to them, show a happy face and chirp (quietly, high). */
+    /** Spots a Creeper nearby: turns to face it, flashes ALERT eyes and sounds a crisp radar beep. */
+    private boolean alertOnCreeper() {
+        if (bubie.getStatus() == Status.NO_ENERGY) return false;
+        long now = bubie.level().getGameTime();
+        if (now - lastAlertTick < ALERT_COOLDOWN) return false;
+        AABB around = bubie.getBoundingBox().inflate(CREEPER_RANGE);
+        Creeper creeper = bubie.level().getEntitiesOfClass(Creeper.class, around, LivingEntity::isAlive)
+                .stream().min(Comparator.comparingDouble(bubie::distanceToSqr)).orElse(null);
+        if (creeper == null || !bubie.hasLineOfSight(creeper)) return false;
+        lastAlertTick = now;
+        lookEntity = creeper;
+        bubie.getLookControl().setLookAt(creeper, 30.0F, 30.0F);
+        bubie.showMood(Face.ALERT, 40);
+        if (bubie.level() instanceof ServerLevel server) {
+            server.playSound(null, bubie.blockPosition(), BubieSounds.ALERT.get(), SoundSource.NEUTRAL, 0.65F, 1.0F);
+        }
+        lookTicks = 35;
+        return true;
+    }
+
+    /** Its owner came close: turn to them, show a happy face and chirp softly. */
     private boolean greetOwner() {
         LivingEntity owner = bubie.getOwner();
         if (owner == null || owner.isRemoved()) return false;
@@ -92,23 +140,51 @@ public class BubieSocialGoal extends Goal {
         lookEntity = owner;
         bubie.getLookControl().setLookAt(owner, 30.0F, 30.0F);
         bubie.showMood(Face.HAPPY, 40);
-        if (bubie.level() instanceof net.minecraft.server.level.ServerLevel server) {
-            server.playSound(null, bubie.blockPosition(), SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.NEUTRAL, 0.25F, 1.9F);
+        if (bubie.level() instanceof ServerLevel server) {
+            server.playSound(null, bubie.blockPosition(), BubieSounds.CHIRP_HAPPY.get(), SoundSource.NEUTRAL,
+                    0.45F, 0.95F + bubie.getRandom().nextFloat() * 0.12F);
         }
-        lookTicks = 20;
+        lookTicks = 25;
         return true;
     }
 
-    /** Another Bubie is idle nearby: the two look at each other for a moment. */
-    private void lookAtOtherBubie() {
+    /** Another Bubie is idle nearby: initiate a cute two-turn beep chat, or simply glance at each other. */
+    private boolean chatWithOtherBubie() {
         AABB around = bubie.getBoundingBox().inflate(OTHER_RANGE);
         BubieEntity other = bubie.level().getEntitiesOfClass(BubieEntity.class, around,
-                        b -> b != bubie && b.getStatus() != Status.WORKING && b.getStatus() != Status.COLLECTING)
-                .stream().min(java.util.Comparator.comparingDouble(bubie::distanceToSqr)).orElse(null);
-        if (other == null) return;
+                        b -> b != bubie && b.getStatus() != Status.WORKING && b.getStatus() != Status.COLLECTING
+                                && b.getStatus() != Status.NO_ENERGY)
+                .stream().min(Comparator.comparingDouble(bubie::distanceToSqr)).orElse(null);
+        if (other == null) return false;
         lookEntity = other;
-        bubie.getLookControl().setLookAt(other, 10.0F, 30.0F);
+        bubie.getLookControl().setLookAt(other, 14.0F, 30.0F);
         lookTicks = LOOK_TICKS;
+        long now = bubie.level().getGameTime();
+        if (now - lastChatTick >= CHAT_COOLDOWN && bubie.canStartChat() && other.canStartChat()) {
+            lastChatTick = now;
+            bubie.startChatWith(other);
+        }
+        return true;
+    }
+
+    /** Admires a nearby cat or parrot with heart eyes and a floating heart particle. */
+    private boolean admireCutePet() {
+        long now = bubie.level().getGameTime();
+        if (now - lastAdoreTick < ADORE_COOLDOWN) return false;
+        AABB around = bubie.getBoundingBox().inflate(CUTE_PET_RANGE);
+        LivingEntity pet = bubie.level().getEntitiesOfClass(LivingEntity.class, around,
+                        e -> e.isAlive() && (e instanceof Cat || e instanceof Parrot))
+                .stream().min(Comparator.comparingDouble(bubie::distanceToSqr)).orElse(null);
+        if (pet == null) return false;
+        lastAdoreTick = now;
+        lookEntity = pet;
+        bubie.getLookControl().setLookAt(pet, 16.0F, 30.0F);
+        bubie.showMood(Face.ADORE, 45);
+        if (bubie.level() instanceof ServerLevel server) {
+            server.sendParticles(ParticleTypes.HEART, bubie.getX(), bubie.getY() + 1.05, bubie.getZ(), 1, 0.15, 0.1, 0.15, 0.01);
+        }
+        lookTicks = 40;
+        return true;
     }
 
     /** Resting at its Station: a glance at home. */

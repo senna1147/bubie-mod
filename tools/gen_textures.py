@@ -490,33 +490,36 @@ def outfit_elf_3d():
 
 def outfit_maid_body():
     img = Img(64, 64)
-    # torso: black dress with a white apron, a frilled collar and a frilled hem
+    # torso: black dress, crisp white apron straps + bow at collar, lace-trimmed skirt hem
     x, y, w, h = TORSO["front"]
-    img.grid(x, y, ["WwWwWw", "kwwwwK", "kwwwwK", "wWWWWw", "wWwWwW"],
+    img.grid(x, y, ["kWkkWk", "kWWWWk", "kWWWWk", "KWwwWK", "kWkWkW"],
              {"W": WHITE, "w": WHITE_SH, "k": BLACK, "K": BLACK_DK})
+    # tiny dark ribbon accent centered on the collar
+    img.set(x + 2, y, BLACK_DK)
+    img.set(x + 3, y, BLACK_DK)
     for side in ("right", "left"):
         x, y, w, h = TORSO[side]
         img.rect(x, y, w, h, BLACK)
         img.rect(x, y, w, 1, BLACK_HI)
+        img.rect(x, y + 2, w, 1, WHITE_SH)  # apron waist strap wrapping to the back bow
         img.rect(x, y + h - 1, w, 1, WHITE)
     x, y, w, h = TORSO["back"]
     img.rect(x, y, w, h, BLACK)
     img.rect(x, y, w, 1, BLACK_HI)
-    # the apron ties in a white bow at the back
-    img.rect(x + 1, y + 2, w - 2, 1, WHITE)
-    img.rect(x + 2, y + 3, 2, 1, WHITE_SH)
+    img.rect(x, y + 2, w, 1, WHITE)  # waist tie meeting the 3D bow
     img.rect(x, y + h - 1, w, 1, WHITE)
     img.rect(*TORSO["top"], BLACK_HI)
     img.rect(*TORSO["bottom"], WHITE)
-    # arms: black puff sleeve, white cuff, hands left transparent (the Bubie's own skin)
+    # arms: black puff sleeve with subtle highlight, crisp white lace cuff, hands keep Bubie's own colour
     for arm in (ARM_R, ARM_L):
         for side in ("right", "front", "left", "back"):
             x, y, w, h = arm[side]
             img.rect(x, y, w, 3, BLACK)
             img.rect(x, y, w, 1, BLACK_HI)
             img.rect(x, y + 3, w, 1, WHITE)
+            img.set(x, y + 3, WHITE_SH)
         img.rect(*arm["top"], BLACK_HI)
-    # legs: white stockings and black shoes with a shine
+    # legs: white stockings and glossy black Mary Jane shoes
     for leg in (LEG_R, LEG_L):
         for side in ("right", "front", "left", "back"):
             x, y, w, h = leg[side]
@@ -531,15 +534,202 @@ def outfit_maid_body():
 
 def outfit_maid_3d():
     img = Img(64, 64)
-    # white ribbon band around the top of the monitor, with a dark line under it
-    sides(img, 0, 0, 13, 2, 9, WHITE, WHITE, WHITE_SH, WHITE, WHITE_SH)
-    for name in ("right", "left", "front", "back"):
-        x, y, w, h = box_faces(0, 0, 13, 2, 9)[name]
-        img.rect(x, y + h - 1, w, 1, BLACK)
-    # two frills standing on the back corners, like a maid's headdress
-    sides(img, 0, 12, 3, 2, 3, WHITE, WHITE, WHITE_SH, WHITE, WHITE_SH)
-    sides(img, 20, 12, 3, 2, 3, WHITE, WHITE, WHITE_SH, WHITE, WHITE_SH)
+    # slim black-and-white headband sitting cleanly over the top of the CRT
+    sides(img, 0, 0, 13, 1, 3, BLACK, BLACK_HI, BLACK_DK, BLACK_HI, BLACK_DK)
+    bx, by, bw, bh = box_faces(0, 0, 13, 1, 3)["front"]
+    for i in range(0, bw, 2):
+        img.set(bx + i, by, WHITE)  # delicate lace scallops along the front edge
+    tx, ty, tw, th = box_faces(0, 0, 13, 1, 3)["top"]
+    img.rect(tx, ty + 1, tw, 1, WHITE)
+    # tiered central white lace frill crest (9x2x1 + 5x1x1)
+    sides(img, 0, 6, 9, 2, 1, WHITE, WHITE, WHITE_SH, WHITE, WHITE_SH)
+    for name in ("front", "back"):
+        fx, fy, fw, fh = box_faces(0, 6, 9, 2, 1)[name]
+        for i in range(1, fw, 2):
+            img.set(fx + i, fy, WHITE_SH)  # pleated lace texture
+            img.set(fx + i, fy + 1, BLACK)  # tiny black ribbon dots along base
+    sides(img, 22, 6, 5, 1, 1, WHITE, WHITE, WHITE_SH, WHITE, WHITE_SH)
+    fx, fy, fw, _ = box_faces(22, 6, 5, 1, 1)["front"]
+    img.set(fx + 1, fy, WHITE_SH)
+    img.set(fx + 3, fy, WHITE_SH)
+    # hanging side ribbons on left & right of the CRT
+    sides(img, 0, 12, 1, 3, 2, WHITE, WHITE, WHITE_SH, WHITE, WHITE_SH)
+    sides(img, 8, 12, 1, 3, 2, WHITE, WHITE, WHITE_SH, WHITE, WHITE_SH)
+    for u in (0, 8):
+        for side in ("left", "right", "front", "back"):
+            rx, ry, rw, rh = box_faces(u, 12, 1, 3, 2)[side]
+            img.rect(rx, ry, rw, 1, BLACK)  # ribbon knot at the top
+    # 3D pleated skirt hem around torso bottom (7x1x5): black skirt with alternating white lace frills
+    sides(img, 0, 20, 7, 1, 5, BLACK, BLACK_HI, WHITE, BLACK, WHITE_SH)
+    for side in ("front", "back", "left", "right"):
+        sx, sy, sw, _ = box_faces(0, 20, 7, 1, 5)[side]
+        for i in range(0, sw, 2):
+            img.set(sx + i, sy, WHITE)
+    # 3D white apron bow on the back (4x2x1) + hanging bow tails (2x2x1)
+    sides(img, 0, 28, 4, 2, 1, WHITE, WHITE, WHITE_SH, WHITE, WHITE_SH)
+    for side in ("front", "back"):
+        kx, ky, kw, kh = box_faces(0, 28, 4, 2, 1)[side]
+        img.rect(kx + 1, ky, 2, kh, WHITE_SH)  # knot center crease
+    sides(img, 12, 28, 2, 2, 1, WHITE, WHITE_SH, WHITE_SH, WHITE, WHITE_SH)
     img.save("entity", "outfit", "maid_3d.png")
+
+
+WIZ_HI, WIZ, WIZ_DK = rgb("41579E"), rgb("2B3B73"), rgb("1A2347")
+ASTRO_HI, ASTRO, ASTRO_SH = rgb("FFFFFF"), rgb("ECEAE4"), rgb("C8C4BC")
+ASTRO_ORG, ASTRO_BLU = rgb("E87A35"), rgb("3E6FA8")
+CAT_HI, CAT, CAT_DK = rgb("5E5668"), rgb("443E4D"), rgb("2A2530")
+CAT_PINK, CAT_PINK_LO = rgb("F7A8C4"), rgb("D982A2")
+
+
+def outfit_wizard_body():
+    img = Img(64, 64)
+    x, y, w, h = TORSO["front"]
+    img.grid(x, y, ["bGGGGb", "bbGGbb", "b*GGbb", "bbGG*b", "GGGGGG"],
+             {"b": WIZ, "G": GOLD, "*": GOLD_HI})
+    for side in ("right", "left", "back"):
+        x, y, w, h = TORSO[side]
+        img.rect(x, y, w, h, WIZ)
+        img.rect(x, y, w, 1, WIZ_HI)
+        img.rect(x, y + h - 1, w, 1, GOLD)
+        if side == "back":
+            img.set(x + 1, y + 2, GOLD_HI)
+            img.set(x + 4, y + 1, GOLD_HI)
+    img.rect(*TORSO["top"], WIZ_HI)
+    img.rect(*TORSO["bottom"], WIZ_DK)
+    for arm in (ARM_R, ARM_L):
+        for side in ("right", "front", "left", "back"):
+            x, y, w, h = arm[side]
+            img.rect(x, y, w, 3, WIZ)
+            img.rect(x, y, w, 1, WIZ_HI)
+            img.rect(x, y + 3, w, 1, GOLD)
+        img.rect(*arm["top"], WIZ_HI)
+    for leg in (LEG_R, LEG_L):
+        for side in ("right", "front", "left", "back"):
+            x, y, w, h = leg[side]
+            img.rect(x, y, w, 2, WIZ_DK)
+            img.rect(x, y + 2, w, 1, BLACK)
+        img.rect(*leg["top"], WIZ_DK)
+        img.rect(*leg["bottom"], BLACK_DK)
+    img.save("entity", "outfit", "wizard_body.png")
+
+
+def outfit_wizard_3d():
+    img = Img(64, 64)
+    # wide brim with gold trim & stars
+    sides(img, 0, 0, 16, 1, 12, WIZ, WIZ_HI, WIZ_DK, WIZ, WIZ_DK)
+    tx, ty, tw, th = box_faces(0, 0, 16, 1, 12)["top"]
+    for sx, sy in ((tx + 2, ty + 2), (tx + 13, ty + 3), (tx + 4, ty + 9), (tx + 12, ty + 9)):
+        img.set(sx, sy, GOLD_HI)
+    # cone base with gold band & buckle
+    sides(img, 0, 14, 10, 3, 8, WIZ, WIZ_HI, WIZ_DK, WIZ_HI, WIZ_DK)
+    for side in ("front", "back", "left", "right"):
+        x, y, w, h = box_faces(0, 14, 10, 3, 8)[side]
+        img.rect(x, y + h - 1, w, 1, GOLD)
+    fx, fy, fw, fh = box_faces(0, 14, 10, 3, 8)["front"]
+    img.rect(fx + 4, fy + fh - 1, 2, 1, GOLD_HI)
+    # cone mid + tip with star flecks
+    sides(img, 0, 26, 6, 3, 5, WIZ, WIZ_HI, WIZ_DK, WIZ_HI, WIZ_DK)
+    fx, fy, _, _ = box_faces(0, 26, 6, 3, 5)["front"]
+    img.set(fx + 2, fy + 1, GOLD_HI)
+    sides(img, 24, 26, 3, 3, 3, WIZ, WIZ_HI, WIZ_DK, WIZ_HI, WIZ_DK)
+    # starry capelet collar
+    sides(img, 0, 36, 7, 1, 5, WIZ, WIZ_HI, GOLD, WIZ_HI, WIZ_DK)
+    for side in ("front", "back", "left", "right"):
+        x, y, w, _ = box_faces(0, 36, 7, 1, 5)[side]
+        img.set(x + w // 2, y, GOLD_HI)
+    img.save("entity", "outfit", "wizard_3d.png")
+
+
+def outfit_astro_body():
+    img = Img(64, 64)
+    x, y, w, h = TORSO["front"]
+    img.grid(x, y, ["wObbOw", "wWWWWw", "wWOBWw", "wWWWWw", "sSSSSs"],
+             {"W": ASTRO_HI, "w": ASTRO, "s": ASTRO_SH, "S": BLACK, "O": ASTRO_ORG, "B": ASTRO_BLU, "b": ASTRO_BLU})
+    for side in ("right", "left", "back"):
+        x, y, w, h = TORSO[side]
+        img.rect(x, y, w, h, ASTRO)
+        img.rect(x, y, w, 1, ASTRO_ORG)
+        img.rect(x, y + h - 1, w, 1, ASTRO_SH)
+    img.rect(*TORSO["top"], ASTRO_HI)
+    img.rect(*TORSO["bottom"], ASTRO_SH)
+    for arm in (ARM_R, ARM_L):
+        for side in ("right", "front", "left", "back"):
+            x, y, w, h = arm[side]
+            img.rect(x, y, w, 3, ASTRO)
+            img.rect(x, y, w, 1, ASTRO_ORG)
+            img.rect(x, y + 3, w, 1, ASTRO_BLU)
+        img.rect(*arm["top"], ASTRO_ORG)
+    for leg in (LEG_R, LEG_L):
+        for side in ("right", "front", "left", "back"):
+            x, y, w, h = leg[side]
+            img.rect(x, y, w, 2, ASTRO)
+            img.rect(x, y + 2, w, 1, BLACK)
+            img.set(x, y + 2, ASTRO_ORG)
+        img.rect(*leg["top"], ASTRO)
+        img.rect(*leg["bottom"], BLACK_DK)
+    img.save("entity", "outfit", "astro_body.png")
+
+
+def outfit_astro_3d():
+    img = Img(64, 64)
+    # white helmet trim with mission orange & blue front accent
+    sides(img, 0, 0, 13, 1, 9, ASTRO, ASTRO_HI, ASTRO_SH, ASTRO_HI, ASTRO_SH)
+    fx, fy, fw, _ = box_faces(0, 0, 13, 1, 9)["front"]
+    img.rect(fx + 3, fy, 7, 1, ASTRO_BLU)
+    img.rect(fx + 5, fy, 3, 1, ASTRO_ORG)
+    # comms antenna stem + orange beacon tip
+    sides(img, 0, 12, 1, 4, 1, ASTRO_SH, ASTRO_HI, BLACK, ASTRO_HI, BLACK)
+    sides(img, 6, 12, 2, 1, 2, ASTRO_ORG, GOLD_HI, ASTRO_ORG, GOLD_HI, ASTRO_ORG)
+    # oxygen jetpack on the back
+    sides(img, 0, 20, 5, 4, 2, ASTRO, ASTRO_HI, ASTRO_SH, ASTRO_HI, BLACK)
+    bx, by, bw, bh = box_faces(0, 20, 5, 4, 2)["back"]
+    img.rect(bx + 1, by + 1, 1, 2, ASTRO_ORG)
+    img.rect(bx + 3, by + 1, 1, 2, ASTRO_BLU)
+    img.rect(bx, by + 3, bw, 1, BLACK)
+    img.save("entity", "outfit", "astro_3d.png")
+
+
+def outfit_cat_body():
+    img = Img(64, 64)
+    x, y, w, h = TORSO["front"]
+    img.grid(x, y, ["rRGGrr", "cccccc", "cPccPc", "cccccc", "dddddd"],
+             {"c": CAT, "d": CAT_DK, "r": RED, "R": RED_HI, "G": GOLD_HI, "P": CAT_PINK})
+    for side in ("right", "left", "back"):
+        x, y, w, h = TORSO[side]
+        img.rect(x, y, w, h, CAT)
+        img.rect(x, y, w, 1, RED)
+        img.rect(x, y + h - 1, w, 1, CAT_DK)
+    img.rect(*TORSO["top"], CAT_HI)
+    img.rect(*TORSO["bottom"], CAT_DK)
+    for arm in (ARM_R, ARM_L):
+        for side in ("right", "front", "left", "back"):
+            x, y, w, h = arm[side]
+            img.rect(x, y, w, 3, CAT)
+            img.rect(x, y, w, 1, CAT_HI)
+            img.rect(x, y + 3, w, 1, CAT_PINK)
+        img.rect(*arm["top"], CAT_HI)
+    for leg in (LEG_R, LEG_L):
+        for side in ("right", "front", "left", "back"):
+            x, y, w, h = leg[side]
+            img.rect(x, y, w, 2, CAT)
+            img.rect(x, y + 2, w, 1, WHITE)
+        img.rect(*leg["top"], CAT)
+        img.rect(*leg["bottom"], CAT_PINK_LO)
+    img.save("entity", "outfit", "cat_body.png")
+
+
+def outfit_cat_3d():
+    img = Img(64, 64)
+    # two cute cat ears with soft pink inner ear on the front face
+    for u in (0, 12):
+        sides(img, u, 0, 3, 3, 2, CAT, CAT_HI, CAT_DK, CAT_HI, CAT_DK)
+        fx, fy, fw, fh = box_faces(u, 0, 3, 3, 2)["front"]
+        img.set(fx + 1, fy + 1, CAT_PINK)
+        img.set(fx + 1, fy + 2, CAT_PINK_LO)
+    # curled cat tail with cream tip
+    sides(img, 0, 8, 1, 1, 4, CAT, CAT_HI, CAT_DK, CAT_HI, CAT_DK)
+    sides(img, 12, 8, 1, 2, 1, WHITE, WHITE, CAT, WHITE, CAT)
+    img.save("entity", "outfit", "cat_3d.png")
 
 
 
@@ -711,6 +901,33 @@ def java_hats():
         print('        box(hat, "%s", %d, %d, %.1fF, %.1fF, %.1fF, %d, %d, %d);' % (name, u, v, x, y, z, w, h, d))
 
 
+def dj_headphones():
+    """Chunky retro studio DJ headphones (64x64) with amber glowing ear-cup pads."""
+    img = Img(64, 64)
+
+    def paint_box(u, v, w, h, d, base, hi, lo, top=None):
+        f = box_faces(u, v, w, h, d)
+        for name, (x, y, fw, fh) in f.items():
+            c = top if (name == "top" and top) else (lo if name == "bottom" else base)
+            img.rect(x, y, fw, fh, c)
+            if name in ("front", "back", "left", "right") and fh >= 2:
+                img.rect(x, y, fw, 1, hi)
+                img.rect(x, y + fh - 1, fw, 1, lo)
+
+    # graphite headband with padded ivory/amber underside feel
+    paint_box(0, 0, 14, 1, 3, C1, C0, C4, top=C0)
+    # side stems connecting band to ear cups
+    paint_box(0, 6, 1, 3, 2, C2, C1, C4, top=C1)
+    paint_box(8, 6, 1, 3, 2, C2, C1, C4, top=C1)
+    # plush studio ear cups hugging the CRT sides
+    paint_box(0, 14, 2, 4, 4, C1, C0, C4, top=C0)
+    paint_box(16, 14, 2, 4, 4, C1, C0, C4, top=C0)
+    # amber glowing outer accent pads (drawn full-bright on the emissive pass)
+    paint_box(0, 24, 1, 2, 2, G1, G0, G2, top=G0)
+    paint_box(8, 24, 1, 2, 2, G1, G0, G2, top=G0)
+    img.save("entity", "outfit", "dj_headphones.png")
+
+
 if __name__ == "__main__":
     import sys
     if "--java" in sys.argv:
@@ -728,4 +945,11 @@ if __name__ == "__main__":
     outfit_elf_3d()
     outfit_maid_body()
     outfit_maid_3d()
+    outfit_wizard_body()
+    outfit_wizard_3d()
+    outfit_astro_body()
+    outfit_astro_3d()
+    outfit_cat_body()
+    outfit_cat_3d()
     job_hats()
+    dj_headphones()

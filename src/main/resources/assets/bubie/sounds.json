@@ -1,0 +1,73 @@
+{
+  "bubie.boot": {
+    "subtitle": "subtitles.bubie.boot",
+    "sounds": ["bubie:boot"]
+  },
+  "bubie.shutdown": {
+    "subtitle": "subtitles.bubie.shutdown",
+    "sounds": ["bubie:shutdown"]
+  },
+  "bubie.chirp_happy": {
+    "subtitle": "subtitles.bubie.chirp_happy",
+    "sounds": [
+      "bubie:chirp_happy_1",
+      "bubie:chirp_happy_2",
+      "bubie:chirp_happy_3"
+    ]
+  },
+  "bubie.chirp_idle": {
+    "subtitle": "subtitles.bubie.chirp_idle",
+    "sounds": [
+      "bubie:chirp_idle_1",
+      "bubie:chirp_idle_2",
+      "bubie:chirp_idle_3"
+    ]
+  },
+  "bubie.error": {
+    "subtitle": "subtitles.bubie.error",
+    "sounds": ["bubie:error"]
+  },
+  "bubie.hurt": {
+    "subtitle": "subtitles.bubie.hurt",
+    "sounds": ["bubie:hurt"]
+  },
+  "bubie.charge": {
+    "subtitle": "subtitles.bubie.charge",
+    "sounds": ["bubie:charge"]
+  },
+  "bubie.chip_install": {
+    "subtitle": "subtitles.bubie.chip_install",
+    "sounds": ["bubie:chip_install"]
+  },
+  "bubie.pack_up": {
+    "subtitle": "subtitles.bubie.pack_up",
+    "sounds": ["bubie:pack_up"]
+  },
+  "bubie.step": {
+    "sounds": [
+      "bubie:step_1",
+      "bubie:step_2",
+      "bubie:step_3"
+    ]
+  },
+  "bubie.purr": {
+    "subtitle": "subtitles.bubie.purr",
+    "sounds": ["bubie:purr"]
+  },
+  "bubie.alert": {
+    "subtitle": "subtitles.bubie.alert",
+    "sounds": ["bubie:alert"]
+  },
+  "bubie.startle": {
+    "subtitle": "subtitles.bubie.startle",
+    "sounds": ["bubie:startle"]
+  },
+  "bubie.chat": {
+    "subtitle": "subtitles.bubie.chat",
+    "sounds": [
+      "bubie:chat_1",
+      "bubie:chat_2",
+      "bubie:chat_3"
+    ]
+  }
+}

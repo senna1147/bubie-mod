@@ -44,9 +44,16 @@ Open the Area tab and press Show in world: the camera flies out and orbits your 
 
 ## Bubie Cam
 
-Want to know what it is doing? Open the Bubie Cam from its menu or from the Tracker and you see through its eyes, live. Press Esc to go back to your own. There is no signal if it is too far away or in another dimension.
+Want to know what it is doing? Open the Bubie Cam from its menu or from the Tracker and you see through its eyes, live — with a mini CRT avatar, name, live status and battery right in the corner. Press Esc to go back to your own. There is no signal if it is too far away or in another dimension.
 
 ![Bubie Cam](https://media.forgecdn.net/attachments/2376/711/bubie_cam-gif.gif)
+
+## Alive in your base
+
+- **Custom retro CRT voice & animations:** its own synthesized CRT boot, shutdown, happy chirps, purrs, alerts and idle beeps, with eyes that follow you across the glass, a bouncing CRT screensaver when idle, head inertia, elastic landing squash and cozy idle gestures.
+- **Interactive companion:** press **P** (or right-click with a feather) to pet it, crouch rapidly nearby to get a wave back, right-click with redstone dust or blocks to feed it energy straight from your hand, or press **V** to **carry your Bubie on your back** for Creeper radar and rare-ore sniffing.
+- **Reacts to the world:** shields its monitor from rain, startles at nearby lightning, warms its hands beside campfires and lit furnaces, alerts on nearby Creepers, adores cats and parrots, chats in beeps with neighboring Bubies, and sits docked beside its Station with a live CRT charging battery.
+- **Advancements:** a full Bubie advancement tree tracking your journey together.
 
 ## It looks after itself
 
@@ -66,13 +73,13 @@ Cargo is stored on a removable Hard Drive (18 slots) or SSD (36 slots). Pull the
 
 ## Edit my Bubie
 
-Change the casing, hoodie and screen-glow colors, pick from 18 eyes and 10 mouths, add a 3D outfit (Santa, Elf or Maid) and a hat for every job, and give it a name. The inventory item is a little 3D copy of that exact Bubie.
+Change the casing, hoodie and screen-glow colors, pick from 18 eyes and 10 mouths, choose its **Firmware** personality (Curious, Cozy, Energetic or Shy), add a 3D outfit (**Santa, Elf, Maid, Starry Wizard, Astronaut or Kitty Hoodie**) and a hat for every job, and give it a name. The inventory item is a little 3D copy of that exact Bubie.
 
 | | |
 |---|---|
 | ![Edit my Bubie](https://media.forgecdn.net/attachments/2376/577/bubie_editor_pink-png.png) | ![The Area tab](https://media.forgecdn.net/attachments/2376/578/bubie_menu_area-png.png) |
 
-Drop any music disc in the DJ tab and its screen turns into an equalizer, the song follows it around, and nearby Bubies in Stay mode dance along. Hold Alt + B to see all your Bubies through walls.
+Drop any music disc in the DJ tab and it puts on **3D glowing DJ headphones**, its screen turns into an equalizer, the song follows it around, and nearby Bubies in Stay mode dance along. Hold Alt + B to see all your Bubies through walls.
 
 ![At night every screen glows in its own color](https://media.forgecdn.net/attachments/2241/435/04-lineup_night-png.png)
 
@@ -86,8 +93,8 @@ For a full modpack built around Bubie, see [Bubie Pack](https://www.curseforge.c
 
 | Minecraft | Loader | Bubie |
 |---|---|---|
+| 1.21.1 | NeoForge | 3.0.0 |
 | 26.3 | NeoForge | 2.6.1 |
-| 1.21.1 | NeoForge | 2.6.1 |
 | 1.20.1 | Forge | 2.6.1 |
 
 Found a bug or have an idea? Open an issue on [GitHub](https://github.com/yay99857/bubie-mod/issues).
@@ -100,7 +107,7 @@ Crie o Bubie e clique no chão. Com a Prancheta, Shift + clique num baú ou Esta
 
 Em Mostrar no mundo a câmera voa em volta dele em 3D e você desenha a área de trabalho. A Câmera do Bubie deixa você ver pelos olhos dele, ao vivo. Ele nunca morre (desliga e vira item sem perder nada), abre portas, desvia de lava e tapa os buracos que cava. Para ver tudo, use `/bubie demo` (precisa de cheats) e depois `/bubie demo confirm`.
 
-Tarefas: Lenhador, Entregador, Fazendeiro, Pedreira, Escavador, Minerador, Coletor, Guarda, Pecuarista, Boneco e Construtor (opcional, com Base Blueprint). Tem também Bubie DJ: coloque um disco na aba DJ e a tela vira um equalizador.
+Tarefas: Lenhador, Entregador, Fazendeiro, Pedreira, Escavador, Minerador, Coletor, Guarda, Pecuarista, Boneco e Construtor (opcional, com Base Blueprint). Na 3.0.0 o Bubie ganhou sons CRT próprios, olhos que acompanham você, protetor de tela ocioso, carinho (`P` ou pena), recarga na mão com redstone, aceno ao agachar rápido, modo mochila nas costas (`V` com radar de Creeper e faro de minérios), reações à chuva/trovão/fogueira, conversa entre Bubies, fones 3D no modo DJ, personalidades de Firmware, 6 roupas 3D (Papai Noel, Elfo, Maid, Mago Estrelado, Astronauta e Gatinho) e árvore de progressos.
 
 ## Español
 
@@ -110,4 +117,4 @@ Crea el Bubie y haz clic en el suelo. Con el Portapapeles, Shift + clic en un co
 
 Mostrar en el mundo hace volar la cámara alrededor del Bubie en 3D para dibujar su área. La Cámara del Bubie te deja mirar a través de sus ojos, en directo. Nunca muere (se apaga como ítem sin perder nada), abre puertas, esquiva la lava y rellena los huecos que cava. Para verlo todo, usa `/bubie demo` (necesita cheats) y luego `/bubie demo confirm`.
 
-Trabajos: Leñador, Mensajero, Granjero, Cantera, Excavador, Minero, Recolector, Guardia, Ganadero, Muñeco y Constructor (opcional, con Base Blueprint). También hay Bubie DJ: pon un disco en la pestaña DJ y su pantalla se vuelve un ecualizador.
+Trabajos: Leñador, Mensajero, Granjero, Cantera, Excavador, Minero, Recolector, Guardia, Ganadero, Muñeco y Constructor (opcional, con Base Blueprint). En la 3.0.0 Bubie añade sonidos CRT propios, ojos que te siguen, salvapantallas, caricias (`P` o pluma), recarga directa con redstone, saludo al agacharse rápido, modo mochila en la espalda (`V` con radar de Creepers y minerales), reacciones a lluvia/truenos/hogueras, charlas entre Bubies, auriculares 3D en modo DJ, personalidades de Firmware, 6 atuendos 3D y árbol de logros.

@@ -3,6 +3,8 @@ package com.bubie.client;
 import com.bubie.Bubie;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -27,6 +29,16 @@ public final class ClientSetup {
             KeyConflictContext.IN_GAME, KeyModifier.ALT,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, "key.categories.bubie");
 
+    /** Press while looking at your Bubie to pet it (works empty-handed, without opening its menu). */
+    public static final KeyMapping PET = new KeyMapping("key.bubie.pet",
+            KeyConflictContext.IN_GAME, KeyModifier.NONE,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_P, "key.categories.bubie");
+
+    /** Press while looking at your Bubie to carry it on your back, or press again to set it down. */
+    public static final KeyMapping CARRY = new KeyMapping("key.bubie.carry",
+            KeyConflictContext.IN_GAME, KeyModifier.NONE,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, "key.categories.bubie");
+
     private ClientSetup() {
     }
 
@@ -44,6 +56,8 @@ public final class ClientSetup {
     @SubscribeEvent
     static void keys(RegisterKeyMappingsEvent event) {
         event.register(HIGHLIGHT);
+        event.register(PET);
+        event.register(CARRY);
     }
 
     @SubscribeEvent
@@ -51,11 +65,21 @@ public final class ClientSetup {
         event.registerLayerDefinition(BubieModel.LAYER, BubieModel::createLayer);
         event.registerLayerDefinition(BubieOutfitModel.LAYER, BubieOutfitModel::createLayer);
         event.registerLayerDefinition(BubieJobHatModel.LAYER, BubieJobHatModel::createLayer);
+        event.registerLayerDefinition(BubieHeadphonesModel.LAYER, BubieHeadphonesModel::createLayer);
     }
 
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Bubie.BUBIE_ENTITY.get(), BubieRenderer::new);
+    }
+
+    @SubscribeEvent
+    static void addPlayerLayers(EntityRenderersEvent.AddLayers event) {
+        for (PlayerSkin.Model skin : event.getSkins()) {
+            if (event.getSkin(skin) instanceof PlayerRenderer renderer) {
+                renderer.addLayer(new BackpackBubieLayer(renderer, event.getEntityModels()));
+            }
+        }
     }
 
     @SubscribeEvent

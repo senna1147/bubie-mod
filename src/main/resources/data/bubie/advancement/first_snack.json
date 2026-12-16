@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:redstone"
+    },
+    "title": {
+      "translate": "advancements.bubie.first_snack.title"
+    },
+    "description": {
+      "translate": "advancements.bubie.first_snack.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "snack": {
+      "trigger": "bubie:action",
+      "conditions": {
+        "action": "snack"
+      }
+    }
+  },
+  "parent": "bubie:root"
+}
