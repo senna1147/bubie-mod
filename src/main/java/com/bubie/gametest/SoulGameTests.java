@@ -42,7 +42,7 @@ public class SoulGameTests {
         return bubie;
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
     public static void feedRedstoneDustRechargesAndConsumes(GameTestHelper helper) {
         Player player = helper.makeMockPlayer();
         BubieEntity bubie = ownedBubie(helper, player);
@@ -62,7 +62,7 @@ public class SoulGameTests {
         });
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
     public static void feedWhenBatteryFullDoesNotConsume(GameTestHelper helper) {
         Player player = helper.makeMockPlayer();
         BubieEntity bubie = ownedBubie(helper, player);
@@ -76,7 +76,7 @@ public class SoulGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
     public static void shiftSpamTriggersHappyWaveBack(GameTestHelper helper) {
         Player player = helper.makeMockPlayer();
         BubieEntity bubie = ownedBubie(helper, player);
@@ -101,7 +101,7 @@ public class SoulGameTests {
                 .thenSucceed();
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
     public static void petWithFeatherHealsAndShowsAdore(GameTestHelper helper) {
         Player player = helper.makeMockPlayer();
         BubieEntity bubie = ownedBubie(helper, player);
@@ -120,7 +120,7 @@ public class SoulGameTests {
         });
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
     public static void petNonOwnerIsRejected(GameTestHelper helper) {
         Player owner = helper.makeMockPlayer();
         Player stranger = helper.makeMockPlayer();
@@ -131,7 +131,7 @@ public class SoulGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 60)
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 60)
     public static void campfireNearbyMakesBubieWarmHands(GameTestHelper helper) {
         Player player = helper.makeMockPlayer();
         BubieEntity bubie = ownedBubie(helper, player);
@@ -141,7 +141,7 @@ public class SoulGameTests {
                 "Bubie beside a lit campfire should warm its hands with COZY face"));
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
     public static void lightningStartlesNearbyBubie(GameTestHelper helper) {
         Player player = helper.makeMockPlayer();
         BubieEntity bubie = ownedBubie(helper, player);
@@ -156,7 +156,7 @@ public class SoulGameTests {
         });
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 100)
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 100)
     public static void creeperNearbyTriggersAlert(GameTestHelper helper) {
         Player player = helper.makeMockPlayer();
         BubieEntity bubie = ownedBubie(helper, player);
@@ -167,7 +167,7 @@ public class SoulGameTests {
                 "Bubie should enter ALERT face when a Creeper is right nearby"));
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 80)
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 80)
     public static void twoIdleBubiesChatAndEndHappy(GameTestHelper helper) {
         Player player = helper.makeMockPlayer();
         BubieEntity a = ownedBubie(helper, player);
@@ -184,7 +184,7 @@ public class SoulGameTests {
         });
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
     public static void firmwareRoundTripAndShyPetHeal(GameTestHelper helper) {
         Player player = helper.makeMockPlayer();
         BubieEntity bubie = ownedBubie(helper, player);
@@ -203,7 +203,7 @@ public class SoulGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
     public static void newOutfitsPackAndLoadCleanly(GameTestHelper helper) {
         for (Outfit o : new Outfit[]{Outfit.WIZARD, Outfit.ASTRO, Outfit.CAT}) {
             Look look = Look.DEFAULT.withOutfit(o);
@@ -213,7 +213,7 @@ public class SoulGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
     public static void backpackStoresAndRestoresData(GameTestHelper helper) {
         Player player = helper.makeMockPlayer();
         BubieEntity bubie = ownedBubie(helper, player);
@@ -232,6 +232,126 @@ public class SoulGameTests {
                         && restored.getPersonality() == Personality.ENERGETIC
                         && restored.getEnergy() == 9876,
                 "restored Bubie should preserve outfit, firmware, and energy");
+        helper.succeed();
+    }
+
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
+    public static void backpackShySubtleRegenWorksEvenWhenHungry(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer();
+        BubieEntity bubie = ownedBubie(helper, player);
+        bubie.setPersonality(Personality.SHY);
+        bubie.setEnergy(2000);
+        CompoundTag tag = new CompoundTag();
+        bubie.writeBubieData(tag);
+        BubieBackpack.setTag(player, tag);
+        player.getFoodData().setFoodLevel(0);
+        player.setHealth(10.0F);
+
+        boolean healed = BubieBackpack.trySubtleRegen(player, helper.getLevel().getGameTime() + 500L);
+        helper.assertTrue(healed, "Shy backpack should trigger subtle regen when hurt");
+        helper.assertTrue(player.getHealth() == 11.0F, "Shy backpack should heal +1 HP");
+        helper.assertTrue(BubieBackpack.getTag(player).getInt("Energy") < 2000, "Shy regen should consume energy");
+        BubieBackpack.clearPlayerState(player);
+        helper.succeed();
+    }
+
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
+    public static void backpackEnergeticSpeedScalesWithSpeedChips(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer();
+        BubieEntity bubie = ownedBubie(helper, player);
+        bubie.setPersonality(Personality.ENERGETIC);
+        bubie.setEnergy(5000);
+
+        CompoundTag t0 = new CompoundTag();
+        bubie.writeBubieData(t0);
+        helper.assertTrue(Math.abs(BubieBackpack.energeticSpeedBonus(t0) - 0.08) < 1e-4,
+                "Energetic base speed bonus should be +8%");
+
+        bubie.extra().setItem(1, new ItemStack(Bubie.CHIPS.get(com.bubie.item.ChipType.SPEED).get()));
+        CompoundTag t1 = new CompoundTag();
+        bubie.writeBubieData(t1);
+        helper.assertTrue(Math.abs(BubieBackpack.energeticSpeedBonus(t1) - 0.10) < 1e-4,
+                "Energetic + 1 Speed Chip should be +10%");
+
+        t1.putInt("Energy", 0);
+        helper.assertTrue(BubieBackpack.energeticSpeedBonus(t1) == 0.0,
+                "Energetic speed bonus must disable at 0 energy");
+        helper.succeed();
+    }
+
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
+    public static void backpackEmergencySosGrantsAbsorptionBelowTwoHearts(GameTestHelper helper) {
+        Player player = helper.makeMockSurvivalPlayer();
+        BubieEntity bubie = ownedBubie(helper, player);
+        bubie.setEnergy(40000);
+        bubie.extra().setItem(1, new ItemStack(Bubie.CHIPS.get(com.bubie.item.ChipType.EFFICIENCY).get()));
+        CompoundTag tag = new CompoundTag();
+        bubie.writeBubieData(tag);
+        BubieBackpack.setTag(player, tag);
+        player.setHealth(3.0F);
+
+        boolean triggered = BubieBackpack.tryEmergencySos(player);
+        helper.assertTrue(triggered, "Emergency SOS should trigger at 1.5 hearts");
+        helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.ABSORPTION),
+                "Emergency SOS should grant Absorption shield");
+        int energyAfter = BubieBackpack.getTag(player).getInt("Energy");
+        helper.assertTrue(energyAfter > 30000 && energyAfter < 40000,
+                "Efficiency Chip should reduce SOS drain");
+        BubieBackpack.clearPlayerState(player);
+        helper.succeed();
+    }
+
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
+    public static void backpackCozyPlacesTorchInDarknessFromStorage(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer();
+        BubieEntity bubie = ownedBubie(helper, player);
+        bubie.setPersonality(Personality.COZY);
+        bubie.setEnergy(5000);
+        bubie.insert(new ItemStack(Items.TORCH, 4));
+        CompoundTag tag = new CompoundTag();
+        bubie.writeBubieData(tag);
+        BubieBackpack.setTag(player, tag);
+
+        BlockPos spot = SPOT.east(3);
+        BlockPos abs = helper.absolutePos(spot);
+        player.setPos(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5);
+        player.setOnGround(true);
+
+        boolean placed = BubieBackpack.tryAutoTorch(player);
+        helper.assertTrue(placed, "Cozy backpack should place a torch in darkness");
+        helper.assertBlockPresent(Blocks.TORCH, spot);
+        BubieBackpack.clearPlayerState(player);
+        helper.succeed();
+    }
+
+    @GameTest(template = BubieGameTests.FIELD, batch = "soul", timeoutTicks = 40)
+    public static void backpackOverflowStoresItemsWhenPlayerFull(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer();
+        BubieEntity bubie = ownedBubie(helper, player);
+        bubie.setEnergy(5000);
+        CompoundTag tag = new CompoundTag();
+        bubie.writeBubieData(tag);
+        BubieBackpack.setTag(player, tag);
+
+        for (int i = 0; i < player.getInventory().items.size(); i++) {
+            player.getInventory().items.set(i, new ItemStack(Items.COBBLESTONE, 64));
+        }
+
+        BlockPos abs = helper.absolutePos(SPOT);
+        net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(
+                helper.getLevel(), abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5, new ItemStack(Items.DIAMOND, 5));
+        drop.setNoPickUpDelay();
+        helper.getLevel().addFreshEntity(drop);
+
+        boolean stored = BubieBackpack.tryStoreOverflow(player, drop);
+        helper.assertTrue(stored, "Overflow pickup should store items into Bubie storage");
+        helper.assertTrue(!drop.isAlive(), "Ground diamond stack should be consumed");
+
+        BubieEntity restored = Bubie.BUBIE_ENTITY.get().create(helper.getLevel());
+        restored.readBubieData(BubieBackpack.getTag(player));
+        helper.assertTrue(restored.count(Items.DIAMOND) == 5,
+                "Restored Bubie should hold the 5 overflow diamonds");
+        BubieBackpack.clearPlayerState(player);
         helper.succeed();
     }
 }

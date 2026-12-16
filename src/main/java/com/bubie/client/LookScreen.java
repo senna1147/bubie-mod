@@ -187,29 +187,45 @@ public class LookScreen extends Screen {
     /** Outfits, grouped by set. Scrolled by the wheel when more sets arrive. */
     private void outfits(GuiGraphics g, BubieUi.Theme theme, int mx, int my) {
         int x = RIGHT, w = W - 8 - RIGHT, bottom = H - 30;
+        int cardW = w - 6;
         g.enableScissor(left + x - 2, top + CONTENT_Y - 2, left + W - 6, top + bottom);
         int y = CONTENT_Y - outfitScroll;
-        y = hatToggle(g, theme, mx, my, x, y, w, bottom);
-        y = card(g, theme, mx, my, x, y, w, Outfit.NONE, Component.translatable("bubie.look.outfit.none"), bottom);
-        y += 5;
-        if (y + 10 >= CONTENT_Y && y <= bottom) {
-            g.drawString(font, Component.translatable("bubie.outfit.set.christmas"), x, y, theme.accent(), false);
-        }
-        y += 12;
-        for (Outfit outfit : Outfit.of(OutfitSet.CHRISTMAS)) {
-            y = card(g, theme, mx, my, x, y, w, outfit, Component.translatable("bubie.outfit." + outfit.id()), bottom);
+        y = hatToggle(g, theme, mx, my, x, y, cardW, bottom);
+        y = card(g, theme, mx, my, x, y, cardW, Outfit.NONE, Component.translatable("bubie.look.outfit.none"), bottom);
+        for (OutfitSet set : OutfitSet.values()) {
+            if (set == OutfitSet.NONE) continue;
+            Outfit[] outfits = Outfit.of(set);
+            if (outfits.length == 0) continue;
+            y += 5;
+            if (y + 10 >= CONTENT_Y && y <= bottom) {
+                g.drawString(font, Component.translatable("bubie.outfit.set." + set.id()), x, y, theme.accent(), false);
+            }
+            y += 12;
+            for (Outfit outfit : outfits) {
+                y = card(g, theme, mx, my, x, y, cardW, outfit, Component.translatable("bubie.outfit." + outfit.id()), bottom);
+            }
         }
         Outfit worn = look.outfitType();
         if (worn != Outfit.NONE) {
             y += 4;
-            for (var line : font.split(Component.translatable("bubie.outfit." + worn.id() + ".desc"), w)) {
+            for (var line : font.split(Component.translatable("bubie.outfit." + worn.id() + ".desc"), cardW)) {
                 if (y + 10 >= CONTENT_Y && y <= bottom) g.drawString(font, line, x, y, theme.dim(), false);
                 y += 10;
             }
         }
         g.disableScissor();
-        outfitMaxScroll = Math.max(0, y + outfitScroll - bottom);
+        int contentH = (y + outfitScroll) - CONTENT_Y;
+        int viewH = bottom - CONTENT_Y;
+        outfitMaxScroll = Math.max(0, contentH - viewH);
         if (outfitScroll > outfitMaxScroll) outfitScroll = outfitMaxScroll;
+        if (outfitMaxScroll > 0) {
+            int sx = x + w - 3;
+            g.fill(sx, CONTENT_Y, sx + 3, bottom, theme.screenDeep());
+            int thumbH = Math.max(16, viewH * viewH / Math.max(1, contentH));
+            int thumbY = CONTENT_Y + (viewH - thumbH) * outfitScroll / outfitMaxScroll;
+            g.fill(sx, thumbY, sx + 3, thumbY + thumbH, theme.accent());
+            g.fill(sx, thumbY, sx + 3, thumbY + 1, theme.accentLight());
+        }
     }
 
     /**
@@ -259,9 +275,9 @@ public class LookScreen extends Screen {
     private void firmware(GuiGraphics g, BubieUi.Theme theme, int mx, int my) {
         int x = RIGHT, w = W - 8 - RIGHT, y = CONTENT_Y;
         g.drawString(font, Component.translatable("bubie.look.firmware.hint"), x, y, theme.inkSoft(), false);
-        y += 13;
+        y += 12;
         for (Personality p : Personality.values()) {
-            int h = 32;
+            int h = 34;
             boolean active = personality == p;
             boolean hover = mx >= x && mx < x + w && my >= y && my < y + h;
             g.fill(x, y, x + w, y + h, active ? theme.accent() : hover ? theme.screenHover() : theme.screenLine());
@@ -270,11 +286,14 @@ public class LookScreen extends Screen {
             int descColor = active ? theme.screen() : theme.dim();
             g.drawString(font, Component.translatable(p.key()), x + 6, y + 4, titleColor, false);
             if (active) g.drawString(font, "✔", x + w - 12, y + 4, theme.screenDeep(), false);
-            String desc = font.plainSubstrByWidth(Component.translatable(p.descKey()).getString(), w - 12);
-            g.drawString(font, desc, x + 6, y + 17, descColor, false);
+            Component fullDesc = Component.translatable(p.descKey());
+            var lines = font.split(fullDesc, w - 12);
+            for (int li = 0; li < Math.min(2, lines.size()); li++) {
+                g.drawString(font, lines.get(li), x + 6, y + 14 + li * 9, descColor, false);
+            }
             final Personality chosen = p;
-            hits.add(new Hit(x, y, w, h, () -> personality = chosen, null));
-            y += h + 4;
+            hits.add(new Hit(x, y, w, h, () -> personality = chosen, lines.size() > 2 ? fullDesc : null));
+            y += h + 3;
         }
     }
 
@@ -285,8 +304,17 @@ public class LookScreen extends Screen {
         for (int i = 0; i < keys.length; i++) {
             int tw = i == keys.length - 1 ? total - (w + gap) * i : w;
             Component label = Component.translatable(keys[i]);
+            boolean active = tab == i;
             boolean hover = mx >= x && mx < x + tw && my >= TAB_Y && my < TAB_Y + TAB_H;
-            BubieUi.button(g, theme, font, x, TAB_Y, tw, TAB_H, label, tab == i, hover);
+            BubieUi.button(g, theme, font, x, TAB_Y, tw, TAB_H, Component.empty(), active, hover);
+            int lw = font.width(label);
+            float scale = lw > tw - 4 ? (tw - 4) / (float) lw : 1.0F;
+            g.pose().pushPose();
+            g.pose().translate(x + tw / 2.0F, TAB_Y + (TAB_H - 8 * scale) / 2.0F, 0.0F);
+            g.pose().scale(scale, scale, 1.0F);
+            int color = active ? theme.screenDeep() : hover ? theme.accentLight() : theme.accent();
+            g.drawString(font, label, -lw / 2, 0, color, false);
+            g.pose().popPose();
             final int index = i;
             hits.add(new Hit(x, TAB_Y, tw, TAB_H, () -> {
                 tab = index;

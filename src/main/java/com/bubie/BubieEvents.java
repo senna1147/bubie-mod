@@ -9,6 +9,7 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
 /** World and player event hooks for Bubie environmental reactions and backpack companion sync/perks. */
@@ -61,6 +62,21 @@ public final class BubieEvents {
     public static void onPlayerChangeDim(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && BubieBackpack.has(player)) {
             BubieBackpack.syncToAll(player, Face.IDLE);
+        }
+    }
+
+    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            BubieBackpack.clearPlayerState(player);
+        }
+    }
+
+    public static void onItemPickup(EntityItemPickupEvent event) {
+        if (event.isCanceled()) return;
+        if (event.getEntity() instanceof ServerPlayer player && BubieBackpack.has(player)) {
+            if (BubieBackpack.tryStoreOverflow(player, event.getItem()) && !event.getItem().isAlive()) {
+                event.setCanceled(true);
+            }
         }
     }
 }

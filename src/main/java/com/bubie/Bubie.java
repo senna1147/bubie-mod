@@ -203,6 +203,8 @@ public class Bubie {
         MinecraftForge.EVENT_BUS.addListener(BubieEvents::onPlayerLogin);
         MinecraftForge.EVENT_BUS.addListener(BubieEvents::onPlayerRespawn);
         MinecraftForge.EVENT_BUS.addListener(BubieEvents::onPlayerChangeDim);
+        MinecraftForge.EVENT_BUS.addListener(BubieEvents::onPlayerLogout);
+        MinecraftForge.EVENT_BUS.addListener(BubieEvents::onItemPickup);
         // Base Blueprint 1.3.0+: a blueprint asks for a helper ("Built by: Bubie" in its menu)
         if (BlueprintCompat.loaded() && classExists("com.baseblueprint.api.HelperBuildEvent")) {
             BlueprintHelper.register();
