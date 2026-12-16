@@ -6,6 +6,7 @@ import com.bubie.entity.Status;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -17,8 +18,10 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
@@ -29,7 +32,9 @@ public class BubieRenderer extends MobRenderer<BubieEntity, BubieRenderState, Bu
         super(context, new BubieModel(context.bakeLayer(BubieModel.LAYER)), 0.35F);
         addLayer(new OutfitLayer(this, new BubieOutfitModel(context.bakeLayer(BubieOutfitModel.LAYER)),
                 new BubieJobHatModel(context.bakeLayer(BubieJobHatModel.LAYER), false),
-                new BubieJobHatModel(context.bakeLayer(BubieJobHatModel.LAYER), true)));
+                new BubieJobHatModel(context.bakeLayer(BubieJobHatModel.LAYER), true),
+                new BubieHeadphonesModel(context.bakeLayer(BubieHeadphonesModel.LAYER), false),
+                new BubieHeadphonesModel(context.bakeLayer(BubieHeadphonesModel.LAYER), true)));
         addLayer(new FaceLayer(this));
         addLayer(new ToolLayer(this));
     }
@@ -62,14 +67,39 @@ public class BubieRenderer extends MobRenderer<BubieEntity, BubieRenderState, Bu
         state.mode = bubie.getMode();
         state.job = bubie.getJob();
         state.face = bubie.getFace();
+        state.entityId = bubie.getId();
+        state.headLagX = Mth.lerp(partialTick, bubie.prevHeadLagX, bubie.headLagX);
+        state.headLagZ = Mth.lerp(partialTick, bubie.prevHeadLagZ, bubie.headLagZ);
+        state.landSquash = Mth.lerp(partialTick, bubie.prevLandSquash, bubie.landSquash);
+        state.screensaver = bubie.isScreensaverActive();
+        state.exposedToRain = bubie.isExposedToRain();
+        state.warmingHands = bubie.isWarmingHands();
+        state.dockedAtStation = bubie.isDockedAtStation();
+        state.djPlaying = !bubie.getDjTrack().isNone();
 
         boolean editing = bubie.previewLook != null;
         Face face = editing ? Face.IDLE : state.face;
-        // blink every few seconds
-        boolean blink = !editing && face == Face.IDLE && (bubie.tickCount + bubie.getId() * 7) % 90 < 3;
-        state.faceTexture = face == Face.MUSIC
-                ? LookTextures.music(state.look, (bubie.tickCount + bubie.getId()) / 3)
-                : LookTextures.face(state.look, face, blink);
+        if (!editing && (bubie.hurtTime >= 5 || bubie.isStartleGlitch())) {
+            state.faceTexture = LookTextures.glitch(state.look, bubie.tickCount);
+        } else if (!editing && face == Face.MUSIC) {
+            state.faceTexture = LookTextures.music(state.look, (bubie.tickCount + bubie.getId()) / 3);
+        } else if (!editing && bubie.getStatus() == Status.CHARGING) {
+            state.faceTexture = LookTextures.charging(state.look, Math.round(bubie.energyFraction() * 100),
+                    (bubie.tickCount + bubie.getId()) / 8);
+        } else if (!editing && state.screensaver) {
+            state.faceTexture = LookTextures.screensaver(state.look, (bubie.tickCount + bubie.getId() * 5) / 3);
+        } else {
+            int cycle = (bubie.tickCount + bubie.getId() * 13) % 110;
+            boolean doubleBlink = ((bubie.tickCount + bubie.getId() * 13) / 110) % 3 == 0;
+            boolean blink = !editing && face == Face.IDLE && (cycle < 3 || (doubleBlink && cycle >= 6 && cycle < 9));
+            int gazeX = 0, gazeY = 0;
+            if (!editing && !blink && (face == Face.IDLE || face == Face.WORK)) {
+                int[] gaze = computeGaze(bubie, state.yRot, state.xRot);
+                gazeX = gaze[0];
+                gazeY = gaze[1];
+            }
+            state.faceTexture = LookTextures.face(state.look, face, blink, gazeX, gazeY);
+        }
 
         // At 0 health a Bubie powers down instead of tipping over red: the death ticks drive the screen going off
         // (FaceLayer) and the droop (BubieModel); vanilla's flip and red tint only see deathTime, so hide it from them.
@@ -96,6 +126,30 @@ public class BubieRenderer extends MobRenderer<BubieEntity, BubieRenderState, Bu
         }
         state.balloonAttachment = state.balloon == null ? null
                 : bubie.getAttachments().getNullable(EntityAttachment.NAME_TAG, 0, bubie.getYRot(partialTick));
+    }
+
+    private static int[] computeGaze(BubieEntity bubie, float netHeadYaw, float headPitch) {
+        float yawDeg = netHeadYaw;
+        float pitchDeg = headPitch;
+        Player viewer = Minecraft.getInstance().player;
+        if (viewer != null && viewer.level() == bubie.level() && !viewer.isSpectator()) {
+            double dx = viewer.getX() - bubie.getX();
+            double dz = viewer.getZ() - bubie.getZ();
+            double distSq = dx * dx + dz * dz;
+            if (distSq > 0.16 && distSq < 64.0) {
+                float toPlayerYaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+                float relYaw = Mth.wrapDegrees(toPlayerYaw - bubie.yHeadRot);
+                if (Math.abs(relYaw) < 60.0F) {
+                    double dy = viewer.getEyeY() - (bubie.getY() + 0.72);
+                    float relPitch = (float) (-Mth.atan2(dy, Math.sqrt(distSq)) * Mth.RAD_TO_DEG) - bubie.getXRot() * 0.5F;
+                    yawDeg = relYaw * 1.4F;
+                    pitchDeg = relPitch;
+                }
+            }
+        }
+        int gx = Math.round(Mth.clamp(-yawDeg / 18.0F, -2.0F, 2.0F));
+        int gy = Math.round(Mth.clamp(pitchDeg / 22.0F, -1.0F, 1.0F));
+        return new int[]{gx, gy};
     }
 
     @Override

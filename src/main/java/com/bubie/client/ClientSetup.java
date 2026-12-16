@@ -20,6 +20,14 @@ public final class ClientSetup {
             net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME, net.neoforged.neoforge.client.settings.KeyModifier.ALT,
             com.mojang.blaze3d.platform.InputConstants.Type.KEYBOARD, com.mojang.blaze3d.platform.InputConstants.KEY_B, ClientSetup.KEYS);
 
+    public static final net.minecraft.client.KeyMapping PET = new net.minecraft.client.KeyMapping("key.bubie.pet",
+            net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME, net.neoforged.neoforge.client.settings.KeyModifier.NONE,
+            com.mojang.blaze3d.platform.InputConstants.Type.KEYBOARD, com.mojang.blaze3d.platform.InputConstants.KEY_P, ClientSetup.KEYS);
+
+    public static final net.minecraft.client.KeyMapping CARRY = new net.minecraft.client.KeyMapping("key.bubie.carry",
+            net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME, net.neoforged.neoforge.client.settings.KeyModifier.NONE,
+            com.mojang.blaze3d.platform.InputConstants.Type.KEYBOARD, com.mojang.blaze3d.platform.InputConstants.KEY_V, ClientSetup.KEYS);
+
     private ClientSetup() {
     }
 
@@ -33,6 +41,8 @@ public final class ClientSetup {
     static void keys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
         event.registerCategory(KEYS);
         event.register(HIGHLIGHT);
+        event.register(PET);
+        event.register(CARRY);
     }
 
     @SubscribeEvent
@@ -40,11 +50,22 @@ public final class ClientSetup {
         event.registerLayerDefinition(BubieModel.LAYER, BubieModel::createLayer);
         event.registerLayerDefinition(BubieOutfitModel.LAYER, BubieOutfitModel::createLayer);
         event.registerLayerDefinition(BubieJobHatModel.LAYER, BubieJobHatModel::createLayer);
+        event.registerLayerDefinition(BubieHeadphonesModel.LAYER, BubieHeadphonesModel::createLayer);
     }
 
     @SubscribeEvent
     static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Bubie.BUBIE_ENTITY.get(), BubieRenderer::new);
+    }
+
+    @SubscribeEvent
+    static void addPlayerLayers(EntityRenderersEvent.AddLayers event) {
+        for (net.minecraft.world.entity.player.PlayerModelType skin : event.getSkins()) {
+            var renderer = event.getPlayerRenderer(skin);
+            if (renderer != null) {
+                renderer.addLayer(new BackpackBubieLayer(renderer, event.getEntityModels()));
+            }
+        }
     }
 
     @SubscribeEvent

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "bubie:chip_speed"
+    },
+    "title": {
+      "translate": "advancements.bubie.overclocked.title"
+    },
+    "description": {
+      "translate": "advancements.bubie.overclocked.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "overclocked": {
+      "trigger": "bubie:action",
+      "conditions": {
+        "action": "overclocked"
+      }
+    }
+  },
+  "parent": "bubie:first_snack"
+}

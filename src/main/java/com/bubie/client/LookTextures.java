@@ -54,6 +54,10 @@ public final class LookTextures {
             case HURT -> new String[]{"xx", "open"};
             case MUSIC -> new String[]{"happy", "smile"}; // the mouth is an equalizer: see music()
             case LOST -> new String[]{"question", "none"};
+            case ADORE -> new String[]{"heart", "cat"};
+            case WORRIED -> new String[]{"uhoh", "wavy"};
+            case ALERT -> new String[]{"wide", "open"};
+            case COZY -> new String[]{"happy", "cat"};
         };
     }
 
@@ -110,13 +114,87 @@ public final class LookTextures {
     }
 
     public static Identifier face(Look look, Face face, boolean blink) {
+        return face(look, face, blink, 0, 0);
+    }
+
+    public static Identifier face(Look look, Face face, boolean blink, int gazeX, int gazeY) {
         String[] parts = faceParts(look, face, blink);
-        String key = "face_" + parts[0] + "_" + parts[1] + "_" + look.glow();
+        boolean canTrack = !blink && (face == Face.IDLE || face == Face.WORK);
+        int gx = canTrack ? Math.max(-2, Math.min(2, gazeX)) : 0;
+        int gy = canTrack ? Math.max(-1, Math.min(1, gazeY)) : 0;
+        String key = "face_" + parts[0] + "_" + parts[1] + "_" + look.glow()
+                + (gx == 0 && gy == 0 ? "" : "_g" + gx + "_" + gy);
         return CACHE.computeIfAbsent(key, k -> {
-            NativeImage img = new NativeImage(FACE_SIZE, FACE_SIZE, true); // all transparent black: adds nothing
+            NativeImage img = new NativeImage(FACE_SIZE, FACE_SIZE, true);
             int[] glow = Look.GLOWS.get(look.glow()).ramp();
-            stamp(img, Bubie.id("textures/face_parts/eyes_" + parts[0] + ".png"), glow);
-            stamp(img, Bubie.id("textures/face_parts/mouth_" + parts[1] + ".png"), glow);
+            stamp(img, Bubie.id("textures/face_parts/eyes_" + parts[0] + ".png"), glow, gx, gy);
+            stamp(img, Bubie.id("textures/face_parts/mouth_" + parts[1] + ".png"), glow, gx / 2, gy > 0 ? 1 : 0);
+            return register(k, img);
+        });
+    }
+
+    public static final int SCREENSAVER_FRAMES = 48;
+
+    public static Identifier screensaver(Look look, int frame) {
+        int f = Math.floorMod(frame, SCREENSAVER_FRAMES);
+        String key = "saver_" + f + "_" + look.glow();
+        return CACHE.computeIfAbsent(key, k -> {
+            NativeImage img = new NativeImage(FACE_SIZE, FACE_SIZE, true);
+            int[] glow = Look.GLOWS.get(look.glow()).ramp();
+            int scan = dim(glow[2], 0.22F);
+            for (int y = SCREEN_Y + 1; y < SCREEN_Y + SCREEN_H; y += 3) {
+                fill(img, SCREEN_X, y, SCREEN_X + SCREEN_W - 1, y, scan);
+            }
+            drawSaverIcon(img, saverX(f - 2), saverY(f - 2), dim(glow[2], 0.30F), dim(glow[2], 0.18F));
+            drawSaverIcon(img, saverX(f - 1), saverY(f - 1), dim(glow[1], 0.55F), dim(glow[2], 0.35F));
+            drawSaverIcon(img, saverX(f), saverY(f), glow[0], glow[1]);
+            return register(k, img);
+        });
+    }
+
+    private static int saverX(int frame) {
+        return SCREEN_X + 1 + triangle(Math.floorMod(frame, SCREENSAVER_FRAMES), 24);
+    }
+
+    private static int saverY(int frame) {
+        return SCREEN_Y + 1 + triangle(Math.floorMod(frame + 3, 16), 8);
+    }
+
+    private static int triangle(int t, int peak) {
+        return t <= peak ? t : 2 * peak - t;
+    }
+
+    private static void drawSaverIcon(NativeImage img, int x, int y, int bright, int mid) {
+        fill(img, x, y, x + 3, y + 3, mid);
+        img.setPixelABGR(x + 1, y + 1, abgr(bright, 255));
+        img.setPixelABGR(x + 2, y + 1, abgr(bright, 255));
+        img.setPixelABGR(x, y, abgr(bright, 255));
+        img.setPixelABGR(x + 3, y, abgr(bright, 255));
+    }
+
+    public static final int GLITCH_FRAMES = 4;
+
+    public static Identifier glitch(Look look, int frame) {
+        int f = Math.floorMod(frame, GLITCH_FRAMES);
+        String key = "glitch_" + f + "_" + look.glow();
+        return CACHE.computeIfAbsent(key, k -> {
+            NativeImage img = new NativeImage(FACE_SIZE, FACE_SIZE, true);
+            int[] glow = Look.GLOWS.get(look.glow()).ramp();
+            int shift = (f % 2 == 0) ? 2 : -2;
+            stamp(img, Bubie.id("textures/face_parts/eyes_xx.png"), glow, shift, 0);
+            stamp(img, Bubie.id("textures/face_parts/mouth_open.png"), glow, -shift / 2, 0);
+            int barY = SCREEN_Y + ((f * 4 + 2) % SCREEN_H);
+            fill(img, SCREEN_X, barY, SCREEN_X + SCREEN_W - 1, barY, 0xFFFFFF);
+            int dimBarY = SCREEN_Y + ((f * 5 + 9) % SCREEN_H);
+            fill(img, SCREEN_X, dimBarY, SCREEN_X + SCREEN_W - 1, dimBarY, dim(glow[0], 0.55F));
+            int seed = 0x51F3 * (f + 1);
+            for (int i = 0; i < 18; i++) {
+                seed = seed * 1103515245 + 12345;
+                int sx = SCREEN_X + Math.floorMod(seed >>> 16, SCREEN_W);
+                seed = seed * 1103515245 + 12345;
+                int sy = SCREEN_Y + Math.floorMod(seed >>> 16, SCREEN_H);
+                img.setPixelABGR(sx, sy, abgr((i % 3 == 0) ? 0xFFFFFF : glow[0], 255));
+            }
             return register(k, img);
         });
     }
@@ -204,16 +282,50 @@ public final class LookTextures {
         });
     }
 
+    public static Identifier charging(Look look, int percent, int blinkPhase) {
+        int filled = Math.max(0, Math.min(5, (percent + 10) / 20));
+        boolean pulse = (blinkPhase & 1) == 0;
+        String key = "charge_" + filled + "_" + (pulse ? 1 : 0) + "_" + look.glow();
+        return CACHE.computeIfAbsent(key, k -> {
+            NativeImage img = new NativeImage(FACE_SIZE, FACE_SIZE, true);
+            int[] glow = Look.GLOWS.get(look.glow()).ramp();
+            int bx = SCREEN_X + 6, by = SCREEN_Y + 3;
+            int bw = 18, bh = 9;
+            fill(img, bx, by, bx + bw - 1, by, glow[1]);
+            fill(img, bx, by + bh - 1, bx + bw - 1, by + bh - 1, glow[1]);
+            fill(img, bx, by, bx, by + bh - 1, glow[1]);
+            fill(img, bx + bw - 1, by, bx + bw - 1, by + bh - 1, glow[1]);
+            fill(img, bx + bw, by + 2, bx + bw + 1, by + bh - 3, glow[1]);
+            for (int i = 0; i < 5; i++) {
+                int sx = bx + 2 + i * 3;
+                if (i < filled) {
+                    fill(img, sx, by + 2, sx + 1, by + bh - 3, glow[0]);
+                } else if (i == filled && pulse) {
+                    fill(img, sx, by + 2, sx + 1, by + bh - 3, dim(glow[0], 0.55F));
+                }
+            }
+            return register(k, img);
+        });
+    }
+
     private static void stamp(NativeImage img, Identifier part, int[] glow) {
+        stamp(img, part, glow, 0, 0);
+    }
+
+    private static void stamp(NativeImage img, Identifier part, int[] glow, int dx, int dy) {
         NativeImage src = source(part);
         if (src == null) return;
         for (int y = 0; y < SCREEN_H; y++) {
+            int ty = y + dy;
+            if (ty < 0 || ty >= SCREEN_H) continue;
             for (int x = 0; x < SCREEN_W; x++) {
+                int tx = x + dx;
+                if (tx < 0 || tx >= SCREEN_W) continue;
                 int abgr = net.minecraft.util.ARGB.toABGR(src.getPixel(SITE_X + x, SITE_Y + y));
                 if ((abgr >>> 24) == 0) continue;
                 int c = rgb(abgr);
                 int to = c == GLOW_KEYS[0] ? glow[0] : c == GLOW_KEYS[2] ? glow[2] : glow[1];
-                img.setPixelABGR(SCREEN_X + x, SCREEN_Y + y, abgr(to, 255));
+                img.setPixelABGR(SCREEN_X + tx, SCREEN_Y + ty, abgr(to, 255));
             }
         }
     }

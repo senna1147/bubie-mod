@@ -43,6 +43,10 @@ public class BubieRenderState extends ArmedEntityRenderState {
     /** The pose the body model gave the head and torso this frame, for the outfit and the hat drawn over them. */
     @Nullable
     public PartPose headPose, torsoPose;
+    /** Secondary physics, ambient reactions, docking, and DJ headphones state. */
+    public float headLagX, headLagZ, landSquash;
+    public boolean screensaver, exposedToRain, warmingHands, dockedAtStation, djPlaying;
+    public int entityId;
 
     {
         for (int i = 0; i < gestures.length; i++) gestures[i] = new AnimationState();

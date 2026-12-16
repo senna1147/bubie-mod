@@ -5,6 +5,7 @@ import com.bubie.entity.Face;
 import com.bubie.entity.Look;
 import com.bubie.entity.Outfit;
 import com.bubie.entity.OutfitSet;
+import com.bubie.entity.Personality;
 import com.bubie.network.BubieCommandPayload;
 import com.bubie.network.RenamePayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -44,6 +45,7 @@ public class LookScreen extends Screen {
     private String draftName;
     private EditBox nameBox;
     private Look look;
+    private Personality personality;
     private int left, top;
     private int tab;
     private int outfitScroll, outfitMaxScroll;
@@ -58,6 +60,7 @@ public class LookScreen extends Screen {
         this.parent = parent;
         this.bubie = bubie;
         this.look = bubie.getSavedLook();
+        this.personality = bubie.getPersonality();
         this.initialName = bubie.hasCustomName() ? bubie.getCustomName().getString() : "";
         this.draftName = initialName;
     }
@@ -103,6 +106,10 @@ public class LookScreen extends Screen {
     private void save() {
         net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(
                 new BubieCommandPayload(bubie.getId(), BubieCommandPayload.SET_LOOK, look.pack()));
+        if (personality != bubie.getPersonality()) {
+            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(
+                    new BubieCommandPayload(bubie.getId(), BubieCommandPayload.SET_PERSONALITY, personality.ordinal()));
+        }
         if (!draftName.trim().equals(initialName)) {
             net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(
                     new RenamePayload(bubie.getId(), draftName));
@@ -139,7 +146,8 @@ public class LookScreen extends Screen {
         g.text(font, hint, STAGE_X + (STAGE_W - font.width(hint)) / 2, STAGE_Y + STAGE_H - 11, theme.dim(), false);
 
         if (tab == 0) appearance(g, theme, mx, my);
-        else outfits(g, theme, mx, my);
+        else if (tab == 1) outfits(g, theme, mx, my);
+        else firmware(g, theme, mx, my);
 
         // bottom row
         int bw = 44;
@@ -252,10 +260,32 @@ public class LookScreen extends Screen {
         return next;
     }
 
+    private void firmware(GuiGraphicsExtractor g, BubieUi.Theme theme, int mx, int my) {
+        int x = RIGHT, w = W - 8 - RIGHT, y = CONTENT_Y;
+        g.text(font, Component.translatable("bubie.look.firmware.hint"), x, y, theme.inkSoft(), false);
+        y += 13;
+        for (Personality p : Personality.values()) {
+            int h = 32;
+            boolean active = personality == p;
+            boolean hover = mx >= x && mx < x + w && my >= y && my < y + h;
+            g.fill(x, y, x + w, y + h, active ? theme.accent() : hover ? theme.screenHover() : theme.screenLine());
+            g.fill(x, y + h - 1, x + w, y + h, active ? theme.accentDark() : theme.screenDeep());
+            int titleColor = active ? theme.screenDeep() : theme.accentLight();
+            int descColor = active ? theme.screen() : theme.dim();
+            g.text(font, Component.translatable(p.key()), x + 6, y + 4, titleColor, false);
+            if (active) g.text(font, "✔", x + w - 12, y + 4, theme.screenDeep(), false);
+            String desc = font.plainSubstrByWidth(Component.translatable(p.descKey()).getString(), w - 12);
+            g.text(font, desc, x + 6, y + 17, descColor, false);
+            final Personality chosen = p;
+            hits.add(new Hit(x, y, w, h, () -> personality = chosen, null));
+            y += h + 4;
+        }
+    }
+
     private void tabs(GuiGraphicsExtractor g, BubieUi.Theme theme, int mx, int my) {
-        String[] keys = {"bubie.look.tab.appearance", "bubie.look.tab.outfits"};
+        String[] keys = {"bubie.look.tab.appearance", "bubie.look.tab.outfits", "bubie.look.tab.firmware"};
         int gap = 3, x = RIGHT, total = W - 8 - RIGHT;
-        int w = (total - gap) / 2;
+        int w = (total - gap * (keys.length - 1)) / keys.length;
         for (int i = 0; i < keys.length; i++) {
             int tw = i == keys.length - 1 ? total - (w + gap) * i : w;
             Component label = Component.translatable(keys[i]);

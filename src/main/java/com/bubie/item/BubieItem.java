@@ -2,9 +2,12 @@ package com.bubie.item;
 
 import com.bubie.Bubie;
 import com.bubie.BubieConfig;
+import com.bubie.BubieSounds;
+import com.bubie.BubieTriggers;
 import com.bubie.block.StationBlock;
 import com.bubie.data.BubieRegistry;
 import com.bubie.entity.BubieEntity;
+import com.bubie.entity.Personality;
 import com.bubie.entity.JobType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -81,6 +84,7 @@ public class BubieItem extends Item {
             bubie.readBubieData(data);
         } else {
             bubie.setEnergy(12000); // a new Bubie comes with two redstone's worth
+            bubie.setPersonality(Personality.random(server.getRandom()));
         }
         bubie.setOwnerUUID(player.getUUID());
         bubie.setHealth(bubie.getMaxHealth());
@@ -106,7 +110,8 @@ public class BubieItem extends Item {
         }
         registry.add(player.getUUID(), bubie.getUUID());
         bubie.showMood(com.bubie.entity.Face.HAPPY, 60);
-        server.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.NEUTRAL, 0.6F, 1.8F);
+        server.playSound(null, pos, BubieSounds.BOOT.get(), SoundSource.NEUTRAL, 0.75F, 1.0F);
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) BubieTriggers.grant(sp, "boot");
         if (!player.getAbilities().instabuild || data != null) stack.shrink(1);
         return InteractionResult.CONSUME;
     }

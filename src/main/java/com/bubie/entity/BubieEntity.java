@@ -2,6 +2,8 @@ package com.bubie.entity;
 
 import com.bubie.Bubie;
 import com.bubie.BubieConfig;
+import com.bubie.BubieSounds;
+import com.bubie.BubieTriggers;
 import com.bubie.compat.BlueprintCompat;
 import com.bubie.compat.Teams;
 import com.bubie.data.BubieRegistry;
@@ -35,6 +37,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
@@ -59,7 +62,10 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.AbstractFurnaceBlock;
+import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.pathfinder.PathType;
@@ -122,6 +128,10 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
     private static final EntityDataAccessor<Byte> DATA_RADIUS = define(EntityDataSerializers.BYTE);
     /** One of the items it is carrying, shown in its hand when the hand is not holding a tool (Courier, Collector...). */
     private static final EntityDataAccessor<ItemStack> DATA_CARRYING = define(EntityDataSerializers.ITEM_STACK);
+    private static final EntityDataAccessor<Byte> DATA_AMBIENT = define(EntityDataSerializers.BYTE);
+    private static final EntityDataAccessor<Byte> DATA_PERSONALITY = define(EntityDataSerializers.BYTE);
+    public static final byte AMBIENT_RAIN = 1;
+    public static final byte AMBIENT_WARM = 2;
 
     private static <T> EntityDataAccessor<T> define(EntityDataSerializer<T> serializer) {
         return SynchedEntityData.defineId(BubieEntity.class, serializer);
@@ -163,6 +173,26 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
     private int bootTicks;
     /** Client: this player already started the boot of this Bubie. */
     private boolean bootSeen;
+
+    // ---------------------------------------------------------------- client secondary physics & screensaver
+    public float headLagX, headLagZ, prevHeadLagX, prevHeadLagZ;
+    public float landSquash, prevLandSquash;
+    private float headLagVelX, headLagVelZ;
+    private double prevClientVx, prevClientVy, prevClientVz;
+    private float prevClientBodyYaw;
+    private boolean clientMotionInit, prevClientOnGround;
+    public int clientIdleTicks;
+
+    // ---------------------------------------------------------------- server shift-spam, petting & chat state
+    private boolean ownerWasCrouching;
+    private long lastOwnerCrouchTick = -1000;
+    private int ownerCrouchCount;
+    private long lastWaveBackTick = -1000;
+    private long lastPetTick = -1000;
+    @Nullable
+    private BubieEntity chatPartner;
+    private int chatPhase;
+    private int chatTimer;
     /** Client: ticks into shutting down (the vanilla death ticks), or -1; set by the renderer each frame. */
     public float shutdownTicks = -1;
 
@@ -239,6 +269,8 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         builder.define(DATA_DJ_VOLUME, (byte) 70);
         builder.define(DATA_RADIUS, (byte) 8);
         builder.define(DATA_CARRYING, ItemStack.EMPTY);
+        builder.define(DATA_AMBIENT, (byte) 0);
+        builder.define(DATA_PERSONALITY, (byte) Personality.CURIOUS.ordinal());
     }
 
     @Override
@@ -291,7 +323,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         setCustomName(clean.isEmpty() ? null : Component.literal(clean));
         if (!clean.isEmpty()) {
             showMood(Face.HAPPY, 40);
-            playSound(SoundEvents.NOTE_BLOCK_BIT.value(), 0.7F, 1.8F);
+            playSound(BubieSounds.CHIRP_HAPPY.get(), 0.7F, 1.0F);
         }
         reportToTrackerNow();
     }
@@ -334,9 +366,10 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
     public void finishDelivering(boolean unloaded) {
         if (unloaded) {
             showMood(Face.HAPPY, 40);
-            playSound(SoundEvents.NOTE_BLOCK_CHIME.value(), 0.6F, 1.6F);
+            playSound(BubieSounds.CHIRP_HAPPY.get(), 0.65F, 1.0F);
         } else {
             showMood(Face.ERROR, 40);
+            playSound(BubieSounds.ERROR.get(), 0.6F, 1.0F);
         }
     }
 
@@ -447,8 +480,13 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         level().broadcastEntityEvent(this, g.event());
         // the screen goes with the body: ^^ when celebrating, 404 on a shrug, eyes shut for a good stretch
         switch (g) {
-            case CELEBRATE -> showMood(Face.HAPPY, g.ticks);
-            case SHRUG -> showMood(Face.ERROR, g.ticks);
+            case CELEBRATE, WAVE_BACK, SNACK -> showMood(Face.HAPPY, g.ticks);
+            case PETTED -> showMood(Face.ADORE, Math.max(g.ticks, 50));
+            case STARTLE -> showMood(Face.HURT, 24);
+            case SHRUG -> {
+                showMood(Face.ERROR, g.ticks);
+                playSound(BubieSounds.ERROR.get(), 0.6F, 1.0F);
+            }
             case STRETCH -> showMood(Face.SLEEP, g.ticks);
             default -> {
             }
@@ -516,11 +554,9 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
 
     // ---------------------------------------------------------------- gesture sounds and particles (client only)
 
-    /** Powering on: three rising beeps as the picture opens, and sparks at the flash. */
     private void bootEffects() {
         if (gesture != Gesture.BOOT) return;
         int t = tickCount - gestureStart;
-        if (t == 10 || t == 13 || t == 16) beep(t == 10 ? 0.9F : t == 13 ? 1.2F : 1.6F);
         if (t == 20) {
             for (int i = 0; i < 8; i++) {
                 level().addParticle(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
@@ -530,19 +566,301 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         }
     }
 
-    private void beep(float pitch) {
-        level().playLocalSound(getX(), getY() + 0.7, getZ(), SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.NEUTRAL,
-                0.5F, pitch, false);
-    }
-
-    /** Powering down: a falling "piu" with the picture, a wisp of smoke once it is dark. */
     @Override
     protected void tickDeath() {
         super.tickDeath();
         if (!level().isClientSide()) return;
-        if (deathTime == 1 || deathTime == 4 || deathTime == 7) beep(deathTime == 1 ? 1.4F : deathTime == 4 ? 1.0F : 0.6F);
         if (deathTime == 14) {
             level().addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, getX(), getY() + 1.0, getZ(), 0, 0.03, 0);
+        }
+    }
+
+    public Personality getPersonality() {
+        return Personality.byIndex(entityData.get(DATA_PERSONALITY));
+    }
+
+    public void setPersonality(Personality p) {
+        entityData.set(DATA_PERSONALITY, (byte) (p == null ? 0 : p.ordinal()));
+    }
+
+    public boolean isScreensaverActive() {
+        return clientIdleTicks >= getPersonality().screensaverTicks;
+    }
+
+    public boolean isStartleGlitch() {
+        return gesture == Gesture.STARTLE && (tickCount - gestureStart) < 8;
+    }
+
+    public boolean isExposedToRain() {
+        return (entityData.get(DATA_AMBIENT) & AMBIENT_RAIN) != 0;
+    }
+
+    public boolean isWarmingHands() {
+        return (entityData.get(DATA_AMBIENT) & AMBIENT_WARM) != 0;
+    }
+
+    public boolean isDockedAtStation() {
+        Status st = getStatus();
+        if (st != Status.CHARGING && st != Status.RESTING) return false;
+        BlockPos home = getHome();
+        return home != null && distanceToSqr(Vec3.atCenterOf(home)) <= 3.2 * 3.2;
+    }
+
+    private void tickClientMotion() {
+        prevHeadLagX = headLagX;
+        prevHeadLagZ = headLagZ;
+        prevLandSquash = landSquash;
+
+        double vx = getX() - xOld;
+        double vy = getY() - yOld;
+        double vz = getZ() - zOld;
+
+        if (!clientMotionInit) {
+            clientMotionInit = true;
+            prevClientVx = vx;
+            prevClientVy = vy;
+            prevClientVz = vz;
+            prevClientBodyYaw = yBodyRot;
+            prevClientOnGround = onGround();
+            return;
+        }
+
+        double ax = vx - prevClientVx;
+        double az = vz - prevClientVz;
+        float yawRad = yBodyRot * Mth.DEG_TO_RAD;
+        float sin = Mth.sin(yawRad), cos = Mth.cos(yawRad);
+        float forwardAcc = (float) (-ax * sin + az * cos);
+        float rightAcc = (float) (ax * cos + az * sin);
+        float turnVel = Mth.wrapDegrees(yBodyRot - prevClientBodyYaw) * Mth.DEG_TO_RAD;
+
+        float targetX = Mth.clamp(-forwardAcc * 1.4F, -0.22F, 0.22F);
+        float targetZ = Mth.clamp(rightAcc * 1.2F - turnVel * 0.45F, -0.22F, 0.22F);
+        headLagVelX = (headLagVelX + (targetX - headLagX) * 0.34F) * 0.64F;
+        headLagVelZ = (headLagVelZ + (targetZ - headLagZ) * 0.34F) * 0.64F;
+        headLagX = Mth.clamp(headLagX + headLagVelX, -0.24F, 0.24F);
+        headLagZ = Mth.clamp(headLagZ + headLagVelZ, -0.24F, 0.24F);
+
+        if (onGround() && !prevClientOnGround && prevClientVy < -0.08) {
+            landSquash = Mth.clamp((float) (-prevClientVy * 2.1), 0.25F, 1.0F);
+        } else {
+            landSquash *= 0.68F;
+            if (landSquash < 0.01F) landSquash = 0.0F;
+        }
+
+        Status st = getStatus();
+        Face face = getFace();
+        boolean motionless = (vx * vx + vz * vz) < 1.0E-4 && onGround();
+        boolean canSaver = motionless && gesture == null && hurtTime == 0 && !isBooting()
+                && getDjTrack().isNone() && !isExposedToRain() && !isWarmingHands()
+                && st != Status.CHARGING && (face == Face.IDLE || face == Face.SLEEP)
+                && (getMode() == Mode.STAY || st == Status.IDLE || st == Status.RESTING
+                || st == Status.DONE || st == Status.NOTHING_TO_DO);
+        if (!canSaver) {
+            clientIdleTicks = 0;
+        } else {
+            if (clientIdleTicks > 0 && tickCount % 5 == 0 && level().getNearestPlayer(this, 3.0) != null) {
+                clientIdleTicks = 0;
+            } else if (clientIdleTicks < 240) {
+                clientIdleTicks++;
+            }
+        }
+
+        if (st == Status.CHARGING && tickCount % 4 == 0 && isDockedAtStation()) {
+            BlockPos home = getHome();
+            if (home != null) {
+                double sx = home.getX() + 0.5, sy = home.getY() + 0.6, sz = home.getZ() + 0.5;
+                double tx = getX(), ty = getY() + 0.72, tz = getZ();
+                double f = 0.25 + random.nextDouble() * 0.55;
+                double px = Mth.lerp(f, sx, tx) + (random.nextDouble() - 0.5) * 0.12;
+                double py = Mth.lerp(f, sy, ty) + (random.nextDouble() - 0.5) * 0.12;
+                double pz = Mth.lerp(f, sz, tz) + (random.nextDouble() - 0.5) * 0.12;
+                level().addParticle(ParticleTypes.ELECTRIC_SPARK, px, py, pz,
+                        (tx - sx) * 0.08, (ty - sy) * 0.08 + 0.02, (tz - sz) * 0.08);
+            }
+        }
+
+        prevClientVx = vx;
+        prevClientVy = vy;
+        prevClientVz = vz;
+        prevClientBodyYaw = yBodyRot;
+        prevClientOnGround = onGround();
+    }
+
+    private void tickShiftGreeting() {
+        if (tickCount % 4 != 0 || isBooting() || getStatus() == Status.NO_ENERGY || !canReactToGreeting()) return;
+        LivingEntity owner = getOwner();
+        if (!(owner instanceof Player player) || player.isRemoved() || player.level() != level()) return;
+        observeOwnerCrouch(player);
+    }
+
+    public void observeOwnerCrouch(Player player) {
+        if (!canReactToGreeting()) return;
+        boolean crouching = player.isShiftKeyDown() || player.isCrouching();
+        long now = level().getGameTime();
+        if (crouching && !ownerWasCrouching) {
+            if (distanceToSqr(player) <= 7.0 * 7.0) {
+                if (now - lastOwnerCrouchTick <= 35) ownerCrouchCount++;
+                else ownerCrouchCount = 1;
+                lastOwnerCrouchTick = now;
+                if (ownerCrouchCount >= 2 && now - lastWaveBackTick >= 60) {
+                    ownerCrouchCount = 0;
+                    lastWaveBackTick = now;
+                    waveBackAt(player);
+                }
+            } else {
+                ownerCrouchCount = 0;
+            }
+        }
+        ownerWasCrouching = crouching;
+    }
+
+    private boolean canReactToGreeting() {
+        Status st = getStatus();
+        return st != Status.WORKING && st != Status.COLLECTING && st != Status.FLEEING && st != Status.GOING_HOME;
+    }
+
+    public void waveBackAt(Player player) {
+        getLookControl().setLookAt(player, 30.0F, 30.0F);
+        playGesture(Gesture.WAVE_BACK);
+        if (level() instanceof ServerLevel server) {
+            server.playSound(null, blockPosition(), BubieSounds.CHIRP_HAPPY.get(), SoundSource.NEUTRAL,
+                    0.7F, 0.96F + random.nextFloat() * 0.14F);
+            server.sendParticles(ParticleTypes.HEART, getX(), getY() + 1.05, getZ(), 3, 0.25, 0.15, 0.25, 0.02);
+        }
+        if (player instanceof ServerPlayer sp) BubieTriggers.grant(sp, "wave_back");
+    }
+
+    public boolean pet(Player player) {
+        if (level().isClientSide() || !canCommand(player) || distanceToSqr(player) > 25.0) return false;
+        long now = level().getGameTime();
+        if (now - lastPetTick < 25) return false;
+        lastPetTick = now;
+        getLookControl().setLookAt(player, 30.0F, 30.0F);
+        playGesture(Gesture.PETTED);
+        if (getHealth() < getMaxHealth()) heal(getPersonality().petHeal);
+        if (level() instanceof ServerLevel server) {
+            server.playSound(null, blockPosition(), BubieSounds.PURR.get(), SoundSource.NEUTRAL,
+                    0.75F, getPersonality().pitch * (0.95F + random.nextFloat() * 0.10F));
+            server.sendParticles(ParticleTypes.HEART, getX(), getY() + 1.05, getZ(), 4, 0.28, 0.18, 0.28, 0.02);
+        }
+        if (player instanceof ServerPlayer sp) BubieTriggers.grant(sp, "pet");
+        return true;
+    }
+
+    public void startleFromThunder() {
+        if (level().isClientSide() || isBooting() || getStatus() == Status.NO_ENERGY) return;
+        playGesture(Gesture.STARTLE);
+        if (level() instanceof ServerLevel server) {
+            server.playSound(null, blockPosition(), BubieSounds.STARTLE.get(), SoundSource.NEUTRAL,
+                    0.7F, 0.94F + random.nextFloat() * 0.14F);
+            server.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX(), getY() + 0.95, getZ(), 5, 0.25, 0.2, 0.25, 0.05);
+        }
+    }
+
+    private void tickEnvironment() {
+        if (tickCount % 20 != 0) return;
+        Status st = getStatus();
+        boolean calm = !isBooting() && st != Status.WORKING && st != Status.COLLECTING
+                && st != Status.FLEEING && st != Status.GOING_HOME && st != Status.CHARGING && st != Status.NO_ENERGY;
+        if (!calm) {
+            if (entityData.get(DATA_AMBIENT) != 0) entityData.set(DATA_AMBIENT, (byte) 0);
+            return;
+        }
+        byte flags = 0;
+        if (level().isRainingAt(blockPosition())) {
+            flags |= AMBIENT_RAIN;
+            if (random.nextInt(3) == 0 && level() instanceof ServerLevel server) {
+                server.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX(), getY() + 0.98, getZ(), 2, 0.2, 0.06, 0.2, 0.02);
+            }
+        } else if (getDeltaMovement().horizontalDistanceSqr() < 1.0E-4 && !getNavigation().isInProgress()
+                && (getMode() == Mode.STAY || st == Status.IDLE || st == Status.DONE
+                || st == Status.NOTHING_TO_DO || st == Status.RESTING)) {
+            BlockPos warm = findNearbyWarmth();
+            if (warm != null) {
+                flags |= AMBIENT_WARM;
+                lookAtBlock(warm);
+            }
+        }
+        if (entityData.get(DATA_AMBIENT) != flags) entityData.set(DATA_AMBIENT, flags);
+    }
+
+    @Nullable
+    private BlockPos findNearbyWarmth() {
+        BlockPos center = blockPosition();
+        BlockPos best = null;
+        double bestDist = Double.MAX_VALUE;
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                for (int dz = -3; dz <= 3; dz++) {
+                    BlockPos p = center.offset(dx, dy, dz);
+                    BlockState s = level().getBlockState(p);
+                    boolean lit = (s.getBlock() instanceof CampfireBlock && s.getValue(CampfireBlock.LIT))
+                            || (s.getBlock() instanceof AbstractFurnaceBlock && s.getValue(AbstractFurnaceBlock.LIT));
+                    if (!lit) continue;
+                    double d = p.distSqr(center);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        best = p;
+                    }
+                }
+            }
+        }
+        return best;
+    }
+
+    public boolean canStartChat() {
+        return chatTimer == 0 && !isBooting() && getDjTrack().isNone() && getStatus() != Status.NO_ENERGY;
+    }
+
+    public void startChatWith(BubieEntity other) {
+        chatPartner = other;
+        chatPhase = 0;
+        chatTimer = 36;
+        getLookControl().setLookAt(other, 20.0F, 30.0F);
+        playGesture(Gesture.CHAT_NOD);
+        if (level() instanceof ServerLevel server) {
+            server.playSound(null, blockPosition(), BubieSounds.CHAT.get(), SoundSource.NEUTRAL,
+                    0.55F, 1.02F + random.nextFloat() * 0.1F);
+            server.sendParticles(ParticleTypes.NOTE, getX(), getY() + 1.1, getZ(), 1, 0.15, 0.05, 0.15, 0.0);
+        }
+        other.receiveChatFrom(this);
+    }
+
+    public void receiveChatFrom(BubieEntity speaker) {
+        chatPartner = speaker;
+        chatPhase = 1;
+        chatTimer = 18;
+        getLookControl().setLookAt(speaker, 20.0F, 30.0F);
+    }
+
+    private void tickChat() {
+        if (chatTimer <= 0) return;
+        if (chatPartner != null && !chatPartner.isRemoved()) {
+            getLookControl().setLookAt(chatPartner, 15.0F, 30.0F);
+        }
+        if (--chatTimer > 0) return;
+        BubieEntity partner = chatPartner;
+        if (partner == null || partner.isRemoved() || distanceToSqr(partner) > 64.0) {
+            chatPartner = null;
+            return;
+        }
+        if (chatPhase == 1) {
+            playGesture(Gesture.CHAT_NOD);
+            if (level() instanceof ServerLevel server) {
+                server.playSound(null, blockPosition(), BubieSounds.CHAT.get(), SoundSource.NEUTRAL,
+                        0.55F, 0.88F + random.nextFloat() * 0.1F);
+                server.sendParticles(ParticleTypes.NOTE, getX(), getY() + 1.1, getZ(), 1, 0.15, 0.05, 0.15, 0.0);
+            }
+            chatPhase = 2;
+            chatTimer = 16;
+        } else {
+            showMood(Face.HAPPY, 35);
+            if (level() instanceof ServerLevel server) {
+                server.playSound(null, blockPosition(), BubieSounds.CHIRP_HAPPY.get(), SoundSource.NEUTRAL,
+                        0.42F, 0.96F + random.nextFloat() * 0.14F);
+                server.sendParticles(ParticleTypes.HEART, getX(), getY() + 1.08, getZ(), 1, 0.15, 0.08, 0.15, 0.01);
+            }
+            chatPartner = null;
         }
     }
 
@@ -578,15 +896,21 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
     }
     private static final int[] CRT_OFF = {6, 5, 4, 3, 2, 1, 0};
 
-    /** Server, once a second: now and then an idle Bubie looks around. */
     private void fidget() {
         if (tickCount % 20 != 0 || tickCount - lastGestureTick < 200 || getFace() != Face.IDLE) return;
         Status st = getStatus();
         boolean idle = st == Status.IDLE || st == Status.STAYING || st == Status.FOLLOWING || st == Status.NOTHING_TO_DO
                 || st == Status.DONE;
         if (!idle || getNavigation().isInProgress() || getDeltaMovement().horizontalDistanceSqr() > 1.0E-4) return;
-        if (random.nextInt(12) != 0) return;
-        playGesture(Gesture.LOOK_AROUND);
+        Personality p = getPersonality();
+        int chance = p == Personality.ENERGETIC ? 9 : p == Personality.CURIOUS ? 10 : 13;
+        if (random.nextInt(chance) != 0) return;
+        Gesture pick = switch (p) {
+            case COZY -> random.nextBoolean() ? Gesture.STRETCH : Gesture.LOOK_AROUND;
+            case ENERGETIC -> random.nextInt(3) == 0 ? Gesture.CELEBRATE : Gesture.LOOK_AROUND;
+            default -> Gesture.LOOK_AROUND;
+        };
+        playGesture(pick);
     }
 
     public int getUnlockedSlots() {
@@ -1051,6 +1375,8 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         if (status == Status.STUCK) return Face.LOST;
         if (status.problem) return Face.ERROR;
         if (status == Status.WORKING) return Face.WORK;
+        if (isExposedToRain()) return Face.WORRIED;
+        if (isWarmingHands()) return Face.COZY;
         return Face.IDLE;
     }
 
@@ -1115,6 +1441,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
             }
             bootEffects();
             swingEffects();
+            tickClientMotion();
             if (gesture != null && tickCount - gestureStart > gesture.ticks) {
                 gestureStates[gesture.ordinal()].stop();
                 gesture = null;
@@ -1123,6 +1450,9 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         }
         if (bootTicks > 0 && --bootTicks == 0) entityData.set(DATA_BOOTING, false);
         fidget();
+        tickShiftGreeting();
+        tickEnvironment();
+        tickChat();
         setAirSupply(getMaxAirSupply()); // no lungs
         if (moodTicks > 0) moodTicks--;
         dj.tick();
@@ -1225,10 +1555,20 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         if (held.getItem() instanceof ChipItem) {
             if (inventory.installChip(held)) {
                 showMood(Face.HAPPY, 40);
-                playSound(SoundEvents.NOTE_BLOCK_CHIME.value(), 0.8F, 1.6F);
+                playSound(BubieSounds.CHIP_INSTALL.get(), 0.75F, 1.0F);
+                if (player instanceof ServerPlayer sp && countInstalledChips() >= CHIP_SLOTS) {
+                    BubieTriggers.grant(sp, "overclocked");
+                }
                 return InteractionResult.CONSUME;
             }
             player.sendOverlayMessage(Component.translatable("bubie.message.chips_full"));
+            return InteractionResult.CONSUME;
+        }
+        if (BubieConfig.REQUIRE_ENERGY.get() && fuelValue(held) > 0) {
+            return feedRedstone(player, held);
+        }
+        if (held.is(Items.FEATHER)) {
+            pet(player);
             return InteractionResult.CONSUME;
         }
         if (player.isShiftKeyDown() && held.isEmpty()) {
@@ -1242,11 +1582,44 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         return InteractionResult.CONSUME;
     }
 
+    public InteractionResult feedRedstone(Player player, ItemStack held) {
+        int value = fuelValue(held);
+        if (value <= 0) return InteractionResult.PASS;
+        if (getEnergy() >= getMaxEnergy()) {
+            player.sendOverlayMessage(Component.translatable("bubie.message.battery_full", getDisplayName()));
+            return InteractionResult.CONSUME;
+        }
+        setEnergy(getEnergy() + value);
+        if (!player.getAbilities().instabuild) held.shrink(1);
+        getLookControl().setLookAt(player, 30.0F, 30.0F);
+        playGesture(Gesture.SNACK);
+        showMood(Face.HAPPY, 45);
+        if (level() instanceof ServerLevel server) {
+            server.playSound(null, blockPosition(), BubieSounds.CHARGE.get(), SoundSource.NEUTRAL,
+                    0.75F, 0.96F + random.nextFloat() * 0.12F);
+            server.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX(), getY() + 0.75, getZ(), 8, 0.3, 0.25, 0.3, 0.06);
+            server.sendParticles(ParticleTypes.HEART, getX(), getY() + 1.05, getZ(), 2, 0.2, 0.1, 0.2, 0.02);
+        }
+        player.sendOverlayMessage(Component.translatable("bubie.message.recharged", getDisplayName(),
+                Math.round(energyFraction() * 100)));
+        if (player instanceof ServerPlayer sp) BubieTriggers.grant(sp, "snack");
+        reportToTrackerNow();
+        return InteractionResult.CONSUME;
+    }
+
+    private int countInstalledChips() {
+        int n = 0;
+        for (int i = 1; i <= CHIP_SLOTS; i++) {
+            if (!extra().getItem(i).isEmpty()) n++;
+        }
+        return n;
+    }
+
     /** Shift + right-click with an empty hand: the Bubie folds into its item, keeping everything. */
     public void packUp(Player player) {
         ItemStack stack = BubieItem.capture(this);
         if (!player.getInventory().add(stack) && level() instanceof ServerLevel server) spawnAtLocation(server, stack);
-        playSound(SoundEvents.NOTE_BLOCK_BIT.value(), 0.8F, 0.7F);
+        playSound(BubieSounds.PACK_UP.get(), 0.75F, 1.0F);
         discard();
     }
 
@@ -1262,7 +1635,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
                 drop.setUnlimitedLifetime();
                 drop.setPermanentlyInvulnerable(true);
             }
-            server.playSound(null, blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.NEUTRAL, 0.8F, 1.6F);
+            server.playSound(null, blockPosition(), BubieSounds.SHUTDOWN.get(), SoundSource.NEUTRAL, 0.8F, 1.0F);
             LivingEntity owner = getOwner();
             if (owner instanceof Player player) {
                 player.sendSystemMessage(Component.translatable("bubie.message.shut_down", getDisplayName(),
@@ -1368,27 +1741,32 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        return getStatus() == Status.CHARGING || getStatus() == Status.RESTING ? null : SoundEvents.NOTE_BLOCK_BIT.value();
+        return getStatus() == Status.CHARGING || getStatus() == Status.RESTING ? null : BubieSounds.CHIRP_IDLE.get();
     }
 
     @Override
     public int getAmbientSoundInterval() {
-        return 400;
+        return 360;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.NOTE_BLOCK_BASS.value();
+        return BubieSounds.HURT.get();
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, BlockState state) {
+        playSound(BubieSounds.STEP.get(), 0.14F, 0.9F + random.nextFloat() * 0.2F);
     }
 
     @Override
     protected float getSoundVolume() {
-        return 0.5F;
+        return 0.55F;
     }
 
     @Override
     public float getVoicePitch() {
-        return 1.4F + random.nextFloat() * 0.6F;
+        return getPersonality().pitch * (0.94F + random.nextFloat() * 0.12F);
     }
 
     // ---------------------------------------------------------------- save
@@ -1423,6 +1801,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         tag.putByte("Radius", entityData.get(DATA_RADIUS));
         tag.putInt("Energy", getEnergy());
         tag.put("Look", getSavedLook().save());
+        tag.putString("Firmware", getPersonality().id());
         WorkArea area = getMarkedArea();
         if (area != null) tag.put("Area", area.save());
         if (getChest() != null) tag.putLong("Chest", getChest().asLong());
@@ -1455,6 +1834,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
                 : (byte) (BubieConfig.SPEC.isLoaded() ? BubieConfig.HOME_RADIUS.get() : 8));
         entityData.set(DATA_ENERGY, tag.getIntOr("Energy", 0));
         setLook(tag.contains("Look") ? Look.load(tag.getCompoundOrEmpty("Look")) : Look.DEFAULT);
+        setPersonality(tag.contains("Firmware") ? Personality.byId(tag.getStringOr("Firmware", "")) : Personality.CURIOUS);
         entityData.set(DATA_MAX_ENERGY, BubieConfig.SPEC.isLoaded() ? BubieConfig.MAX_ENERGY.get() : 48000);
         WorkArea area = tag.contains("Area") ? WorkArea.load(tag.getCompoundOrEmpty("Area")) : null;
         entityData.set(DATA_AREA_MIN, area == null ? Optional.empty() : Optional.of(area.min()));

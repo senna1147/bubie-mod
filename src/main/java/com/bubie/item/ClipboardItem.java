@@ -1,6 +1,7 @@
 package com.bubie.item;
 
 import com.bubie.Bubie;
+import com.bubie.BubieSounds;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.Face;
 import com.bubie.entity.Mode;
@@ -133,7 +134,7 @@ public class ClipboardItem extends Item {
         // a Bubie without a job keeps following or staying: the area waits for the job chosen in its menu
         if ((area != null || s.home() != null) && bubie.getJob().works()) bubie.setMode(Mode.WORK);
         bubie.showMood(Face.HAPPY, 40);
-        bubie.playSound(SoundEvents.NOTE_BLOCK_BIT.value(), 0.8F, 1.8F);
+        bubie.playSound(BubieSounds.CHIRP_HAPPY.get(), 0.7F, 1.0F);
         say(player, Component.translatable("bubie.clipboard.applied", bubie.getDisplayName(),
                 Component.translatable(bubie.getJob().key())));
     }

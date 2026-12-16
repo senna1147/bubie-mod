@@ -12,7 +12,10 @@ public enum Outfit {
     NONE("none", OutfitSet.NONE, false, true, "E8DEC9", "DDCBB2", "BFA586"),
     SANTA("santa", OutfitSet.CHRISTMAS, true, false, "C93434", "FFFDF8", "F4BF69"),
     ELF("elf", OutfitSet.CHRISTMAS, true, false, "2F8A4E", "C93434", "F4BF69"),
-    MAID("maid", OutfitSet.MAID, true, false, "FFFDF8", "38333A", "1B181E");
+    MAID("maid", OutfitSet.MAID, true, false, "FFFDF8", "38333A", "1B181E"),
+    WIZARD("wizard", OutfitSet.FANTASY, true, false, "31427A", "1D2547", "F4BF69"),
+    ASTRO("astro", OutfitSet.SPACE, true, false, "F5F3EE", "E87A35", "3E6FA8"),
+    CAT("cat", OutfitSet.CUTE, true, false, "4A4352", "F7A8C4", "F4BF69");
 
     private final String id;
     private final OutfitSet set;
