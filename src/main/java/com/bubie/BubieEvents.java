@@ -6,7 +6,9 @@ import com.bubie.entity.Face;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.util.TriState;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -53,6 +55,21 @@ public final class BubieEvents {
     public static void onPlayerChangeDim(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && BubieBackpack.has(player)) {
             BubieBackpack.syncToAll(player, Face.IDLE);
+        }
+    }
+
+    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            BubieBackpack.clearPlayerState(player);
+        }
+    }
+
+    public static void onItemPickup(ItemEntityPickupEvent.Pre event) {
+        if (event.canPickup() == TriState.FALSE) return;
+        if (event.getPlayer() instanceof ServerPlayer player && BubieBackpack.has(player)) {
+            if (BubieBackpack.tryStoreOverflow(player, event.getItemEntity()) && !event.getItemEntity().isAlive()) {
+                event.setCanPickup(TriState.FALSE);
+            }
         }
     }
 }

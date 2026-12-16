@@ -127,6 +127,9 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
         int x = leftPos, y = topPos;
         BubieUi.casing(g, theme(), x, y, imageWidth, imageHeight);
         BubieUi.screen(g, theme(), x + PANEL_X, y + PANEL_Y, PANEL_W, PANEL_H);
+        for (int sy = y + PANEL_Y + 2; sy < y + PANEL_Y + PANEL_H - 1; sy += 4) {
+            g.fill(x + PANEL_X + 1, sy, x + PANEL_X + PANEL_W - 1, sy + 1, 0x12000000);
+        }
         int open = menu.openSlots();
         for (int i = 0; i < BubieEntity.STORAGE_SLOTS; i++) {
             int sx = x + BubieMenu.GRID_X + (i % 9) * 18, sy = y + BubieMenu.GRID_Y + (i / 9) * 18;
@@ -608,16 +611,31 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
                 () -> minecraft.gui.setScreen(new LookScreen(this, bubie)));
         y += 17;
 
-        // Follow / Stay / Work in one row: the mode is the first thing you reach for. Without a job there is no Work.
+        // Follow / Stay / Work always in one stable row; Work is dimmed with a hint until a job is picked.
         boolean hasJob = bubie.getJob().works();
-        Mode[] modes = hasJob ? Mode.values() : new Mode[]{Mode.FOLLOW, Mode.STAY};
+        Mode[] modes = Mode.values();
         int bw = (w - (modes.length - 1)) / modes.length;
         for (int i = 0; i < modes.length; i++) {
             Mode mode = modes[i];
             int bx = x + i * (bw + 1);
-            fittedButton(g, bx, y, i == modes.length - 1 ? x + w - bx : bw, 13, Component.translatable(mode.key()),
-                    bubie.getMode() == mode, () -> send(BubieCommandPayload.SET_MODE, mode.ordinal()),
-                    tip("mode." + mode.name().toLowerCase()));
+            int mw = i == modes.length - 1 ? x + w - bx : bw;
+            if (mode == Mode.WORK && !hasJob) {
+                g.fill(bx, y, bx + mw, y + 13, theme().screenDeep());
+                g.fill(bx, y + 12, bx + mw, y + 13, theme().screenLine());
+                Component label = Component.translatable(mode.key());
+                int tw = font.width(label);
+                float scale = tw > mw - 4 ? (mw - 4) / (float) tw : 1.0F;
+                g.pose().pushMatrix();
+                g.pose().translate(bx + mw / 2.0F, y + (13 - 8 * scale) / 2.0F);
+                g.pose().scale(scale, scale);
+                g.text(font, label, (int) (-tw / 2.0F), 0, theme().dim(), false);
+                g.pose().popMatrix();
+                tipArea(bx, y, mw, 13, Component.translatable("bubie.ui.no_job"));
+            } else {
+                fittedButton(g, bx, y, mw, 13, Component.translatable(mode.key()),
+                        bubie.getMode() == mode, () -> send(BubieCommandPayload.SET_MODE, mode.ordinal()),
+                        tip("mode." + mode.name().toLowerCase()));
+            }
         }
         y += 17;
         if (!hasJob) y = paragraph(g, Component.translatable("bubie.ui.no_job"), x, y, theme().dim()) + 4;
@@ -650,6 +668,10 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
         BubieUi.bar(g, theme(), x + 1, y, w - 2, 5, bubie.getHealth() / bubie.getMaxHealth(), BubieUi.GREEN);
         y += 8;
         g.text(font, bubie.getEnergy() / 20 / 60 + " min", x, y, theme().accent(), false);
+        Component firmware = Component.translatable(bubie.getPersonality().key());
+        int fwW = font.width(firmware);
+        g.text(font, firmware, x + w - fwW, y, theme().dim(), false);
+        tipArea(x + w - fwW - 1, y - 1, fwW + 2, 10, Component.translatable(bubie.getPersonality().descKey()));
         y += 13;
 
         // the chips, when the list still fits inside the panel

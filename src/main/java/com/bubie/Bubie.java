@@ -170,6 +170,8 @@ public class Bubie {
         NeoForge.EVENT_BUS.addListener(BubieEvents::onPlayerLogin);
         NeoForge.EVENT_BUS.addListener(BubieEvents::onPlayerRespawn);
         NeoForge.EVENT_BUS.addListener(BubieEvents::onPlayerChangeDim);
+        NeoForge.EVENT_BUS.addListener(BubieEvents::onPlayerLogout);
+        NeoForge.EVENT_BUS.addListener(BubieEvents::onItemPickup);
         // Base Blueprint 1.3.0+: a blueprint asks for a helper ("Built by: Bubie" in its menu)
         if (com.bubie.compat.BlueprintCompat.loaded() && classExists("com.baseblueprint.api.HelperBuildEvent")) {
             com.bubie.compat.BlueprintHelper.register();
