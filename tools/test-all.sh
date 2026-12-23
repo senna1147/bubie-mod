@@ -46,7 +46,7 @@ for branch in "${BRANCHES[@]}"; do
     perf=$(sed -nE 's/.*Bubie perf: .* ([0-9.]+) us per Bubie per tick.*/\1 us/p' "$log" | tail -1)
     # A run that finds no test ends well too, so the count has to be there.
     if [ $code -eq 0 ] && [ -n "$tests" ]; then result=ok; cp "$dir"/build/libs/*.jar "$JARS/"
-    else failed=1; grep -nE 'went wrong|error:|FAILED|failed!' "$log" | head -5; fi
+    else failed=1; grep -nE 'went wrong|error:|FAILED|failed!' "$log" | head -5 || true; echo "   See $log"; fi
     rows+=("$branch|$result|${tests:--}|${perf:--}")
 done
 echo; printf '%-16s %-20s %-6s %s\n' BRANCH RESULT TESTS PERF
