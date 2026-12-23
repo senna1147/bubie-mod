@@ -33,8 +33,9 @@ rows=(); failed=0
 for branch in "${BRANCHES[@]}"; do
     name=${branch//\//-}; dir=$WORK/$name; log=$WORK/logs/$name.log; tests=-; perf=-; result=FAILED
     echo "== $branch (log: $log)"
-    if [ -e "$dir/.git" ]; then git -C "$dir" checkout -q --force --detach "$PREFIX$branch"
-    else git worktree prune; git worktree add -q --detach "$dir" "$PREFIX$branch"; fi || { rows+=("$branch|no such branch|-|-"); failed=1; continue; }
+    if [ -e "$dir/.git" ]; then git -C "$dir" -c core.autocrlf=false checkout -q --force --detach "$PREFIX$branch"
+    else git worktree prune; git -c core.autocrlf=false worktree add -q --detach "$dir" "$PREFIX$branch"; fi || { rows+=("$branch|no such branch|-|-"); failed=1; continue; }
+    # (autocrlf is off above: gradlew does not run with Windows line ends.)
     # Gradle 8 does not start on JDK 25, and Minecraft 26 needs it.
     grep -q 'gradle-8' "$dir/gradle/wrapper/gradle-wrapper.properties" && jdk=21 || jdk=25
     home=$(find_jdk $jdk)
