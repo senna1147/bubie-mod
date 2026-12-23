@@ -4,11 +4,11 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.148'
 }
 
-version = "${project.mod_version}-${project.minecraft_version}"
+version = project.mod_version
 group = project.mod_group_id
 
 base {
-    archivesName = project.mod_id
+    archivesName = "${project.mod_id}-neoforge-${project.minecraft_version}"
 }
 
 // Base Blueprint for this Minecraft version: -PblueprintJar=<path>, else a build next door (../base-blueprint-26.3, its

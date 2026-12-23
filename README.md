@@ -149,7 +149,7 @@ Testado com os mods do Bubie Pack carregados (`tools/prepare-pack-test.sh` e `./
 ## Desenvolvimento
 | Comando | O que faz |
 |---|---|
-| `./gradlew build` | Gera `build/libs/bubie-<versão>.jar` |
+| `./gradlew build` | Gera `build/libs/bubie-<loader>-<minecraft>-<versão>.jar` |
 | `./gradlew runClient` | Abre o jogo com o mod |
 | `tools/prepare-pack-test.sh` e `./gradlew runPackGameTest` | Os mesmos testes com os mods do Bubie Pack (Sophisticated, Functional Storage, Create, Mekanism, Mystical Agriculture, Farmer's Delight, All the Ores) |
 | `./gradlew runGameTestServer` | Roda os testes de jogo (lenhador, fazendeiro, escavador, pedreira com água, minerador veio e túnel, ferramenta errada, desligar, combustível) |

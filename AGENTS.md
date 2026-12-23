@@ -76,7 +76,7 @@ Na 1.20.1 as APIs mudam: rede com `SimpleChannel` (não `CustomPacketPayload`/`S
 
 | Comando | O que faz |
 |---|---|
-| `./gradlew build` | Gera `build/libs/bubie-<versão>.jar` |
+| `./gradlew build` | Gera `build/libs/bubie-<loader>-<minecraft>-<versão>.jar` |
 | `./gradlew runClient` | Abre o jogo com o mod |
 | `./gradlew runGameTestServer` | Roda os GameTests (`src/main/java/com/bubie/gametest/`) |
 | `tools/prepare-pack-test.sh` + `./gradlew runPackGameTest` | Os mesmos testes com os mods do Bubie Pack |
