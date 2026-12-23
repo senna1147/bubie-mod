@@ -14,7 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.bubie.fabric.PacketDistributor;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -301,7 +301,7 @@ public class WorldViewScreen extends Screen {
             return;
         }
         net.minecraft.core.Direction dir = AreaDraft.tunnelDir();
-        ClientPacketDistributor.sendToServer(new PickAreaPayload(bubie.getId(), area.min(), area.max(),
+        PacketDistributor.sendToServer(new PickAreaPayload(bubie.getId(), area.min(), area.max(),
                 (byte) (dir == null ? -1 : dir.get3DDataValue())));
         minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
     }
@@ -316,7 +316,7 @@ public class WorldViewScreen extends Screen {
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BASS.value(), 0.6F));
             return;
         }
-        ClientPacketDistributor.sendToServer(new PickTargetPayload(bubie.getId(), kind, at));
+        PacketDistributor.sendToServer(new PickTargetPayload(bubie.getId(), kind, at));
         minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
     }
 

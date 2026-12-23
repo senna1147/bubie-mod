@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.bubie.fabric.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -40,7 +40,7 @@ public class TrackerScreen extends Screen {
     protected void init() {
         left = (width - W) / 2;
         top = Math.max(18, (height - H) / 2 + 6);
-        net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new TrackerRequestPayload());
+        com.bubie.fabric.PacketDistributor.sendToServer(new TrackerRequestPayload());
     }
 
     @Override
@@ -49,7 +49,7 @@ public class TrackerScreen extends Screen {
             onClose();
             return;
         }
-        if (++ticks % 20 == 0) net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new TrackerRequestPayload());
+        if (++ticks % 20 == 0) com.bubie.fabric.PacketDistributor.sendToServer(new TrackerRequestPayload());
     }
 
     private int listHeight() {
@@ -169,7 +169,7 @@ public class TrackerScreen extends Screen {
         int button = event.button();
         if (button == 0 && overFuel(mouseX, mouseY)) {
             playClick();
-            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new WirelessFuelPayload());
+            com.bubie.fabric.PacketDistributor.sendToServer(new WirelessFuelPayload());
             return true;
         }
         if (button == 0) {

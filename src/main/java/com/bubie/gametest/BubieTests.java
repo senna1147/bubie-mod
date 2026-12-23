@@ -1,17 +1,19 @@
 package com.bubie.gametest;
 
 import com.bubie.Bubie;
+import com.bubie.fabric.DeferredRegister;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistrySetupCallback;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistryView;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInstance;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.RegisterGameTestsEvent;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -26,8 +28,8 @@ import java.util.function.Consumer;
  * {@code bubie:<class>.<method>} in lower case (as the old annotation-based tests were).
  */
 public final class BubieTests {
-    static final List<Class<?>> CLASSES = List.of(AccessGameTests.class, AreaGameTests.class, DriveGameTests.class, BubieGameTests.class, BuilderGameTests.class,
-            CourierGameTests.class, DjGameTests.class, DummyGameTests.class, GuardGameTests.class, JobHatGameTests.class, PackCompatGameTests.class, PerfGameTests.class,
+    static final List<Class<?>> CLASSES = List.of(AccessGameTests.class, AreaGameTests.class, DriveGameTests.class, BubieGameTests.class,
+            CourierGameTests.class, DjGameTests.class, DummyGameTests.class, FabricGameTests.class, GuardGameTests.class, JobHatGameTests.class, PackCompatGameTests.class, PerfGameTests.class,
             PickupGameTests.class, SoulGameTests.class, TeamGameTests.class, TrackerGameTests.class, NoJobGameTests.class, TunnelGameTests.class,
             WorldViewGameTests.class, ToolSwapGameTests.class);
 
@@ -42,7 +44,7 @@ public final class BubieTests {
     private BubieTests() {
     }
 
-    public static void register(IEventBus modBus) {
+    public static void register() {
         for (Class<?> type : CLASSES) {
             for (Method method : type.getDeclaredMethods()) {
                 BubieTest test = method.getAnnotation(BubieTest.class);
@@ -54,8 +56,8 @@ public final class BubieTests {
                 TESTS.add(new Entry(Identifier.fromNamespaceAndPath(Bubie.MOD_ID, name), test));
             }
         }
-        FUNCTIONS.register(modBus);
-        modBus.addListener(BubieTests::onRegisterTests);
+        FUNCTIONS.register();
+        DynamicRegistrySetupCallback.EVENT.register(BubieTests::onRegisterTests);
     }
 
     private static void invoke(Method method, GameTestHelper helper) {
@@ -70,9 +72,13 @@ public final class BubieTests {
         }
     }
 
-    private static void onRegisterTests(RegisterGameTestsEvent event) {
-        Holder<TestEnvironmentDefinition<?>> environment = event.registerEnvironment(
-                Identifier.fromNamespaceAndPath(Bubie.MOD_ID, "default"), new TestEnvironmentDefinition.AllOf());
+    /** Test instances are data: they go in with the world's other data-driven registries. */
+    private static void onRegisterTests(DynamicRegistryView registries) {
+        Registry<TestEnvironmentDefinition<?>> environments = registries.getOptional(Registries.TEST_ENVIRONMENT).orElse(null);
+        Registry<GameTestInstance> instances = registries.getOptional(Registries.TEST_INSTANCE).orElse(null);
+        if (environments == null || instances == null) return;
+        Holder<TestEnvironmentDefinition<?>> environment = Registry.registerForHolder(environments, Bubie.id("default"),
+                new TestEnvironmentDefinition.AllOf());
         for (Entry e : TESTS) {
             ResourceKey<Consumer<GameTestHelper>> function = ResourceKey.create(Registries.TEST_FUNCTION, e.id());
             // sky access: no barrier ceiling over the structure (roofs and trees grow above it); 8 blocks of
@@ -80,7 +86,7 @@ public final class BubieTests {
             TestData<Holder<TestEnvironmentDefinition<?>>> data = new TestData<>(environment, net.minecraft.world.level.Level.OVERWORLD,
                     Identifier.fromNamespaceAndPath(Bubie.MOD_ID, e.test().template()), e.test().timeoutTicks(), e.test().setupTicks(), e.test().required(),
                     net.minecraft.world.level.block.Rotation.NONE, false, 1, 1, true, 8);
-            event.registerTest(e.id(), new FunctionGameTestInstance(function, data));
+            Registry.register(instances, e.id(), new FunctionGameTestInstance(function, data));
         }
     }
 }

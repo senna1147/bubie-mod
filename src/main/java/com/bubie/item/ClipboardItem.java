@@ -6,6 +6,7 @@ import com.bubie.entity.BubieEntity;
 import com.bubie.entity.Face;
 import com.bubie.entity.Mode;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Capabilities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -21,7 +22,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.capabilities.Capabilities;
 
 import javax.annotation.Nullable;
 import java.util.List;

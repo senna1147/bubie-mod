@@ -2,12 +2,12 @@ package com.bubie.network;
 
 import com.bubie.Bubie;
 import com.bubie.entity.BubieEntity;
+import com.bubie.fabric.IPayloadContext;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** The name typed over the title of a Bubie's menu (empty: back to plain "Bubie"). */
 public record RenamePayload(int entityId, String name) implements CustomPacketPayload {

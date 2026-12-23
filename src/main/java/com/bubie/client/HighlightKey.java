@@ -12,28 +12,15 @@ import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.bubie.fabric.PacketDistributor;
 
 /** Client key handlers: Alt+B highlight, P pet Bubie, V carry/put down Bubie on back (MC 26.3). */
-@EventBusSubscriber(modid = Bubie.MOD_ID, value = Dist.CLIENT)
 public final class HighlightKey {
     private HighlightKey() {
     }
 
-    @SubscribeEvent
-    static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
-        BubieBackpack.clearClientViews();
-    }
-
-    @SubscribeEvent
-    static void onTick(ClientTickEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
-        boolean held = mc.player != null && mc.gui.screen() == null && ClientSetup.HIGHLIGHT.isDown();
+    static void onTick(Minecraft mc) {
+        boolean held = mc.player != null && mc.gui.screen() == null && ClientSetup.highlighting();
         BubieEntity.highlightFor = held ? mc.player.getUUID() : null;
 
         while (ClientSetup.PET.consumeClick()) {
@@ -41,7 +28,7 @@ public final class HighlightKey {
             BubieEntity target = findLookedAtBubie(mc);
             if (target != null) {
                 mc.player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
-                ClientPacketDistributor.sendToServer(new PetBubiePayload(target.getId()));
+                PacketDistributor.sendToServer(new PetBubiePayload(target.getId()));
             }
         }
 
@@ -49,12 +36,12 @@ public final class HighlightKey {
             if (mc.player == null || mc.level == null || mc.gui.screen() != null) continue;
             if (BubieBackpack.clientView(mc.player.getId()) != null) {
                 mc.player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
-                ClientPacketDistributor.sendToServer(new CarryBubiePayload(-1));
+                PacketDistributor.sendToServer(new CarryBubiePayload(-1));
             } else {
                 BubieEntity target = findLookedAtBubie(mc);
                 if (target != null) {
                     mc.player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
-                    ClientPacketDistributor.sendToServer(new CarryBubiePayload(target.getId()));
+                    PacketDistributor.sendToServer(new CarryBubiePayload(target.getId()));
                 }
             }
         }

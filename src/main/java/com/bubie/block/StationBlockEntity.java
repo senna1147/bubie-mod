@@ -23,12 +23,12 @@ import com.bubie.data.Inv;
 import net.minecraft.world.ItemStackWithSlot;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.bubie.fabric.IItemHandler;
+import com.bubie.fabric.Capabilities;
+import com.bubie.fabric.EnergyStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import com.bubie.fabric.ItemStackHandler;
 
 import javax.annotation.Nullable;
 
@@ -39,14 +39,14 @@ public class StationBlockEntity extends BlockEntity implements MenuProvider {
     /** Bubie energy given per 10 ticks to each Bubie at home (full battery in about a minute). */
     private static final int CHARGE_PER_CYCLE = 400;
 
-    private final ItemStacksResourceHandler items = new ItemStacksResourceHandler(STORAGE + 1) {
+    private final ItemStackHandler items = new ItemStackHandler(STORAGE + 1) {
         @Override
-        public boolean isValid(int slot, ItemResource resource) {
-            return slot != FUEL || isStationFuel(resource.toStack());
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return slot != FUEL || isStationFuel(stack);
         }
 
         @Override
-        protected void onContentsChanged(int slot, ItemStack previous) {
+        protected void onContentsChanged(int slot) {
             setChanged();
         }
     };
@@ -54,59 +54,69 @@ public class StationBlockEntity extends BlockEntity implements MenuProvider {
      * What pipes, hoppers, funnels and Bubies see: the fuel slot first (insert only, so coal sent by a pipe tops it
      * up before anything else), then the 27 storage slots.
      */
-    private final ResourceHandler<ItemResource> storage = new ResourceHandler<>() {
+    private final IItemHandler storage = new IItemHandler() {
         private int real(int slot) {
             return slot == 0 ? FUEL : slot - 1;
         }
 
         @Override
-        public int size() {
+        public int getSlots() {
             return STORAGE + 1;
         }
 
         @Override
-        public ItemResource getResource(int slot) {
-            return items.getResource(real(slot));
+        public ItemStack getStackInSlot(int slot) {
+            return items.getStackInSlot(real(slot));
         }
 
         @Override
-        public long getAmountAsLong(int slot) {
-            return items.getAmountAsLong(real(slot));
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return items.insertItem(real(slot), stack, simulate);
         }
 
         @Override
-        public long getCapacityAsLong(int slot, ItemResource resource) {
-            return items.getCapacityAsLong(real(slot), resource);
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return slot == 0 ? ItemStack.EMPTY : items.extractItem(real(slot), amount, simulate);
         }
 
         @Override
-        public boolean isValid(int slot, ItemResource resource) {
-            return items.isValid(real(slot), resource);
+        public int getSlotLimit(int slot) {
+            return items.getSlotLimit(real(slot));
         }
 
         @Override
-        public int insert(int slot, ItemResource resource, int amount, TransactionContext tx) {
-            return items.insert(real(slot), resource, amount, tx);
-        }
-
-        @Override
-        public int extract(int slot, ItemResource resource, int amount, TransactionContext tx) {
-            return slot == 0 ? 0 : items.extract(real(slot), resource, amount, tx);
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return items.isItemValid(real(slot), stack);
         }
     };
-    /** Accepts FE from cables; only the station itself spends it. */
-    private final class StationEnergy extends SimpleEnergyHandler {
+    /** The same slots, in the same order, for Fabric's Transfer API. */
+    private final Storage<ItemVariant> itemStorage = Capabilities.storage(items, pipeOrder(), FUEL);
+
+    private static int[] pipeOrder() {
+        int[] order = new int[STORAGE + 1];
+        order[0] = FUEL;
+        for (int i = 1; i <= STORAGE; i++) order[i] = i - 1;
+        return order;
+    }
+
+    /** Accepts energy from cables; only the station itself spends it. */
+    private final class StationEnergy extends EnergyStorage {
         StationEnergy() {
             super(FE_CAPACITY, 4000, 0);
         }
 
         @Override
-        protected void onEnergyChanged(int previous) {
+        protected void onEnergyChanged() {
             setChanged();
         }
 
         int stored() {
             return energy;
+        }
+
+        void set(int amount) {
+            energy = amount;
+            setChanged();
         }
 
         void use(int amount) {
@@ -157,7 +167,7 @@ public class StationBlockEntity extends BlockEntity implements MenuProvider {
         super(Bubie.STATION_BE.get(), pos, state);
     }
 
-    public ItemStacksResourceHandler items() {
+    public ItemStackHandler items() {
         return items;
     }
 
@@ -166,14 +176,18 @@ public class StationBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public void setStack(int slot, ItemStack stack) {
-        items.set(slot, ItemResource.of(stack), stack.getCount());
+        items.setStackInSlot(slot, stack);
     }
 
-    public ResourceHandler<ItemResource> storageHandler() {
+    public IItemHandler storageHandler() {
         return storage;
     }
 
-    public EnergyHandler energy() {
+    public Storage<ItemVariant> itemStorage() {
+        return itemStorage;
+    }
+
+    public EnergyStorage energy() {
         return energy;
     }
 
@@ -276,11 +290,11 @@ public class StationBlockEntity extends BlockEntity implements MenuProvider {
         // the layout item handlers used ("Items": {Items: [{Slot, ...}], Size}), so older stations load
         ValueOutput saved = out.child("Items");
         ValueOutput.TypedOutputList<ItemStackWithSlot> list = saved.list("Items", ItemStackWithSlot.CODEC);
-        for (int i = 0; i < items.size(); i++) {
+        for (int i = 0; i < items.getSlots(); i++) {
             ItemStack stack = stackIn(i);
             if (!stack.isEmpty()) list.add(new ItemStackWithSlot(i, stack));
         }
-        saved.putInt("Size", items.size());
+        saved.putInt("Size", items.getSlots());
         out.putInt("Energy", energy.stored());
         out.putInt("FuelBuffer", fuelBuffer);
     }
@@ -288,9 +302,9 @@ public class StationBlockEntity extends BlockEntity implements MenuProvider {
     @Override
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
-        for (int i = 0; i < items.size(); i++) items.set(i, ItemResource.EMPTY, 0);
+        for (int i = 0; i < items.getSlots(); i++) items.setStackInSlot(i, ItemStack.EMPTY);
         in.childOrEmpty("Items").listOrEmpty("Items", ItemStackWithSlot.CODEC).forEach(entry -> {
-            if (entry.slot() >= 0 && entry.slot() < items.size()) setStack(entry.slot(), entry.stack());
+            if (entry.slot() >= 0 && entry.slot() < items.getSlots()) setStack(entry.slot(), entry.stack());
         });
         energy.set(Math.min(FE_CAPACITY, Math.max(0, in.getIntOr("Energy", 0))));
         fuelBuffer = in.getIntOr("FuelBuffer", 0);
@@ -299,7 +313,7 @@ public class StationBlockEntity extends BlockEntity implements MenuProvider {
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (level == null) return;
-        for (int i = 0; i < items.size(); i++) {
+        for (int i = 0; i < items.getSlots(); i++) {
             net.minecraft.world.Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stackIn(i));
         }
     }

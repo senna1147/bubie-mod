@@ -18,7 +18,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.bubie.fabric.PacketDistributor;
 
 import javax.annotation.Nullable;
 

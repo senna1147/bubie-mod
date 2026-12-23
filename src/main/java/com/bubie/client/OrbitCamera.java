@@ -3,8 +3,10 @@ package com.bubie.client;
 import com.bubie.Bubie;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Capabilities;
 import com.bubie.job.WorldTargets;
 import net.minecraft.client.CameraType;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
@@ -14,20 +16,13 @@ import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Marker;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
-import net.neoforged.neoforge.client.event.RenderPlayerEvent;
-import net.neoforged.neoforge.client.event.ViewportEvent;
 
 import javax.annotation.Nullable;
 
@@ -37,7 +32,6 @@ import javax.annotation.Nullable;
  * never added to the world), so it costs the server nothing and works with Sodium and shaders. The pose is set every
  * frame from a continuous clock, so the motion is smooth at any frame rate.
  */
-@EventBusSubscriber(modid = Bubie.MOD_ID, value = Dist.CLIENT)
 public final class OrbitCamera {
     public enum Phase { OFF, OUT, ORBIT, IN }
 
@@ -54,6 +48,7 @@ public final class OrbitCamera {
 
         Eye(Level level, float eyeHeight) {
             super(net.minecraft.world.entity.EntityTypes.MARKER, level);
+            setId(BubieItemRenderer.DISPLAY_ID); // it is never added to a level, which would give it one
             this.eyeHeight = eyeHeight;
             refreshDimensions();
         }
@@ -248,8 +243,8 @@ public final class OrbitCamera {
 
     // ---------------------------------------------------------------- every frame
 
-    @SubscribeEvent
-    static void onFrame(RenderFrameEvent.Pre event) {
+    /** Before each frame is drawn (GameRendererMixin). */
+    public static void onFrame(DeltaTracker delta) {
         if (phase == Phase.OFF || eye == null) return;
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
@@ -275,7 +270,7 @@ public final class OrbitCamera {
                 viewPitch = pitch;
             }
             case IN -> {
-                float partial = event.getPartialTick().getGameTimeDeltaPartialTick(true);
+                float partial = delta.getGameTimeDeltaPartialTick(true);
                 double t = Math.min(1.0, elapsed / IN_SECONDS);
                 fly(fromPos, fromYaw, fromPitch, player.getEyePosition(partial), player.getYRot(), player.getXRot(), t);
                 if (t >= 1.0) {
@@ -335,29 +330,25 @@ public final class OrbitCamera {
 
     // ---------------------------------------------------------------- game hooks
 
-    @SubscribeEvent
-    static void onFov(ViewportEvent.ComputeFov event) {
-        if (phase != Phase.OFF) event.setFOV(FOV);
+    /** The field of view to draw with (CameraMixin). */
+    public static float fov(float normal) {
+        return phase != Phase.OFF ? FOV : normal;
     }
 
-    /** Hides the player's own body while the camera is still inside or right behind its head. */
-    @SubscribeEvent
-    static void onRenderPlayer(RenderPlayerEvent.Pre event) {
-        if (phase == Phase.OFF) return;
+    /** Hides the player's own body while the camera is still inside or right behind its head (EntityRenderDispatcherMixin). */
+    public static boolean hides(net.minecraft.client.renderer.entity.state.AvatarRenderState avatar) {
+        if (phase == Phase.OFF) return false;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null && event.getRenderState() instanceof net.minecraft.client.renderer.entity.state.AvatarRenderState avatar && avatar.id == mc.player.getId() && pos.distanceToSqr(mc.player.getEyePosition()) < HIDE_PLAYER_WITHIN * HIDE_PLAYER_WITHIN) {
-            event.setCanceled(true);
-        }
+        return mc.player != null && avatar.id == mc.player.getId()
+                && pos.distanceToSqr(mc.player.getEyePosition()) < HIDE_PLAYER_WITHIN * HIDE_PLAYER_WITHIN;
     }
 
     /**
      * Ends the view on damage, on a dimension change or when the Bubie is gone. A Bubie that walks more than 12 blocks
      * away keeps being shown; the screen then asks the player to come closer before a click counts.
      */
-    @SubscribeEvent
-    static void onTick(ClientTickEvent.Post event) {
+    static void onTick(Minecraft mc) {
         if (phase == Phase.OFF) return;
-        Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         BubieEntity b = bubie;
         if (player == null || mc.level == null || eye == null || eye.level() != mc.level || b == null || b.isRemoved()
@@ -367,10 +358,5 @@ public final class OrbitCamera {
         }
         startHealth = player.getHealth();
         b.previewUntil = Long.MAX_VALUE;
-    }
-
-    @SubscribeEvent
-    static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
-        stop();
     }
 }

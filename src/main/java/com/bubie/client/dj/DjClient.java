@@ -1,13 +1,8 @@
 package com.bubie.client.dj;
 
-import com.bubie.Bubie;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.Dj;
 import net.minecraft.client.Minecraft;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -17,7 +12,6 @@ import java.util.Map;
  * Plays what every nearby Bubie DJ is playing: starts a {@link DjSound} when a Bubie's track changes and stops it
  * when the Bubie stops or leaves. The server knows how long each disc lasts.
  */
-@EventBusSubscriber(modid = Bubie.MOD_ID, value = Dist.CLIENT)
 public final class DjClient {
     private static final double HEAR = 48;
 
@@ -26,9 +20,7 @@ public final class DjClient {
     private DjClient() {
     }
 
-    @SubscribeEvent
-    static void tick(ClientTickEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
+    public static void tick(Minecraft mc) {
         if (mc.level == null || mc.player == null) {
             PLAYING.values().forEach(sound -> mc.getSoundManager().stop(sound));
             PLAYING.clear();

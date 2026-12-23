@@ -12,8 +12,8 @@
     "R": "minecraft:redstone",
     "W": "minecraft:black_wool",
     "H": {
-      "neoforge:ingredient_type": "neoforge:components",
-      "items": "bubie:hard_drive",
+      "fabric:type": "fabric:components",
+      "base": "bubie:hard_drive",
       "components": {
         "!minecraft:container": {}
       }

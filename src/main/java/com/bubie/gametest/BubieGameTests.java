@@ -561,7 +561,7 @@ public class BubieGameTests {
         floor(helper, Blocks.STONE);
         BubieEntity bubie = helper.spawn(Bubie.BUBIE_ENTITY.get(), new BlockPos(7, 1, 7));
         net.minecraft.server.level.ServerPlayer player =
-                net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(helper.getLevel());
+                com.bubie.fabric.FakePlayerFactory.getMinecraft(helper.getLevel());
         float before = bubie.getHealth();
         helper.assertTrue(!bubie.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(player), 100.0F),
                 "a player's sword does nothing");

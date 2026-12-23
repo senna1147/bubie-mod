@@ -1,9 +1,9 @@
 package com.bubie;
 
+import com.bubie.fabric.DeferredHolder;
+import com.bubie.fabric.DeferredRegister;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Custom retro CRT robot sounds for the Bubie (synthesized via tools/gen_sounds.py). */
 public final class BubieSounds {

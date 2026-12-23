@@ -11,6 +11,10 @@ import com.bubie.entity.JobType;
 import com.bubie.entity.MineMode;
 import com.bubie.entity.Status;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Capabilities;
+import com.bubie.fabric.IItemHandler;
+import com.bubie.fabric.ItemHandlerHelper;
+import com.bubie.fabric.Tags;
 import com.bubie.item.ChipType;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
@@ -36,9 +40,6 @@ import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -795,7 +796,7 @@ public class JobRunner {
         if (stateTicks % 6 == 1) {
             bubie.swingForAttack(InteractionHand.MAIN_HAND);
             if (!harvest) {
-                var sound = state.getSoundType(level, target, bubie);
+                var sound = state.getSoundType();
                 level.playSound(null, target, sound.getHitSound(), SoundSource.NEUTRAL, sound.getVolume() * 0.4F, sound.getPitch() * 0.6F);
             }
         }
@@ -1057,7 +1058,7 @@ public class JobRunner {
             return;
         }
         if (!approach(depositPos)) return;
-        ResourceHandler<ItemResource> source = handler(depositPos);
+        IItemHandler source = handler(depositPos);
         if (source == null) {
             rest(Status.NO_CHEST, 100);
             return;
@@ -1065,7 +1066,7 @@ public class JobRunner {
         boolean took = false;
         for (Map.Entry<Item, Integer> want : job.shoppingList().entrySet()) {
             int need = want.getValue() - bubie.count(want.getKey());
-            for (int slot = 0; slot < source.size() && need > 0; slot++) {
+            for (int slot = 0; slot < source.getSlots() && need > 0; slot++) {
                 if (!Inv.get(source, slot).is(want.getKey())) continue;
                 ItemStack got = Inv.extract(source, slot, Math.min(need, 64), false);
                 if (got.isEmpty()) continue;
@@ -1122,7 +1123,7 @@ public class JobRunner {
             return;
         }
         if (!approach(depositPos)) return;
-        ResourceHandler<ItemResource> source = handler(depositPos);
+        IItemHandler source = handler(depositPos);
         if (source == null) {
             toolWantedState = null;
             rest(Status.NO_CHEST, 100);
@@ -1231,10 +1232,10 @@ public class JobRunner {
     }
 
     /** The chest slot with the best usable tool that breaks this block; -1 if there is none. */
-    private int findTool(ResourceHandler<ItemResource> source, BlockState wanted) {
+    private int findTool(IItemHandler source, BlockState wanted) {
         int bestSlot = -1;
         float bestScore = -1.0F;
-        for (int slot = 0; slot < source.size(); slot++) {
+        for (int slot = 0; slot < source.getSlots(); slot++) {
             ItemStack stack = Inv.get(source, slot);
             if (stack.isEmpty() || !stack.isCorrectToolForDrops(wanted)) continue;
             float score = toolScore(stack, wanted);
@@ -1259,11 +1260,11 @@ public class JobRunner {
     }
 
     @Nullable
-    private ResourceHandler<ItemResource> handler(BlockPos pos) {
+    private IItemHandler handler(BlockPos pos) {
         // The face toward the Bubie first: some blocks (Mekanism bins, sided machines) give nothing for "no side".
         Vec3 from = bubie.position().subtract(Vec3.atCenterOf(pos));
         Direction facing = Direction.getApproximateNearest(from.x, from.y, from.z);
-        ResourceHandler<ItemResource> handler = Inv.at(level(), pos, facing);
+        IItemHandler handler = Inv.at(level(), pos, facing);
         if (handler == null) handler = Inv.at(level(), pos, null);
         for (Direction dir : Direction.values()) {
             if (handler != null) break;
@@ -1328,7 +1329,7 @@ public class JobRunner {
     private boolean depositInto(BlockPos pos, boolean everything) {
         bubie.getNavigation().stop();
         bubie.lookAtBlock(pos);
-        ResourceHandler<ItemResource> target = handler(pos);
+        IItemHandler target = handler(pos);
         if (target == null) return true;
         boolean moved = false, leftover = false;
         Map<Item, Integer> kept = new HashMap<>();

@@ -13,8 +13,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import com.bubie.fabric.ItemStackHandler;
 
 import javax.annotation.Nullable;
 
@@ -39,15 +38,15 @@ public class WirelessFuelMenu extends AbstractContainerMenu {
 
     public static WirelessFuelMenu fromNetwork(int id, Inventory inventory, RegistryFriendlyByteBuf buf) {
         BlockPos pos = buf.readBlockPos();
-        return new WirelessFuelMenu(id, inventory, new ItemStacksResourceHandler(StationBlockEntity.STORAGE + 1) {
+        return new WirelessFuelMenu(id, inventory, new ItemStackHandler(StationBlockEntity.STORAGE + 1) {
             @Override
-            public boolean isValid(int slot, ItemResource resource) {
-                return slot != StationBlockEntity.FUEL || StationBlockEntity.isStationFuel(resource.toStack());
+            public boolean isItemValid(int slot, ItemStack stack) {
+                return slot != StationBlockEntity.FUEL || StationBlockEntity.isStationFuel(stack);
             }
         }, new SimpleContainerData(4), pos, null);
     }
 
-    private WirelessFuelMenu(int id, Inventory inventory, ItemStacksResourceHandler items, ContainerData data, BlockPos pos,
+    private WirelessFuelMenu(int id, Inventory inventory, ItemStackHandler items, ContainerData data, BlockPos pos,
                              @Nullable ServerLevel stationLevel) {
         super(Bubie.WIRELESS_FUEL_MENU.get(), id);
         this.data = data;

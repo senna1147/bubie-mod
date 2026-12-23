@@ -1,6 +1,7 @@
 package com.bubie.job;
 
 import com.bubie.entity.BubieEntity;
+import com.bubie.fabric.Tags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -21,7 +22,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -399,7 +399,7 @@ final class Access {
                 || state.is(BlockTags.SUBSTRATE_OVERWORLD) || state.is(BlockTags.SAND) || state.is(Blocks.GRAVEL)
                 || state.is(Blocks.CLAY) || state.is(BlockTags.TERRACOTTA) || state.is(Blocks.SANDSTONE)
                 || state.is(Blocks.RED_SANDSTONE) || state.is(Blocks.SNOW_BLOCK) || state.is(Blocks.SOUL_SAND)
-                || state.is(Blocks.SOUL_SOIL) || state.is(Tags.BlockItems.ORES.block());
+                || state.is(Blocks.SOUL_SOIL) || state.is(Tags.Blocks.ORES);
         // not cobblestone: it is what players (and the Builder) build with
     }
 

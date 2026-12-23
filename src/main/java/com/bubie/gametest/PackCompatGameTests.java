@@ -18,12 +18,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import com.bubie.fabric.IEnergyStorage;
 import com.bubie.data.Inv;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.bubie.fabric.IItemHandler;
 
 import static com.bubie.gametest.BubieGameTests.FIELD;
 import static com.bubie.gametest.BubieGameTests.floor;
@@ -45,16 +42,16 @@ public class PackCompatGameTests {
     }
 
     private static boolean skip(GameTestHelper helper, String mod) {
-        if (ModList.get().isLoaded(mod)) return false;
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded(mod)) return false;
         helper.succeed();
         return true;
     }
 
     private static int count(GameTestHelper helper, BlockPos rel, Item item) {
-        ResourceHandler<ItemResource> handler = Inv.at(helper.getLevel(), helper.absolutePos(rel), null);
+        IItemHandler handler = Inv.at(helper.getLevel(), helper.absolutePos(rel), null);
         int n = 0;
         if (handler != null) {
-            for (int i = 0; i < handler.size(); i++) if (Inv.get(handler, i).is(item)) n += Inv.get(handler, i).getCount();
+            for (int i = 0; i < handler.getSlots(); i++) if (Inv.get(handler, i).is(item)) n += Inv.get(handler, i).getCount();
         }
         return n;
     }
@@ -74,7 +71,7 @@ public class PackCompatGameTests {
         // storage out of order, with a gap, so a sort has work to do
         bubie.storage().setItem(3, new ItemStack(Items.DIRT, 10));
         bubie.storage().setItem(5, new ItemStack(Items.COBBLESTONE, 7));
-        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(helper.getLevel());
+        var player = com.bubie.fabric.FakePlayerFactory.getMinecraft(helper.getLevel());
         var menu = new com.bubie.menu.BubieMenu(1, player.getInventory(), bubie);
         player.containerMenu = menu;
         try {
@@ -103,8 +100,8 @@ public class PackCompatGameTests {
         BubieEntity bubie = helper.spawn(Bubie.BUBIE_ENTITY.get(), new BlockPos(5, 1, 5));
         bubie.setEnergy(40000);
         ItemStack tool = new ItemStack(item("mekanism:atomic_disassembler"));
-        EnergyHandler energy = Inv.energy(tool);
-        helper.assertTrue(energy != null && energy.getAmountAsLong() == 0, "a new disassembler starts empty");
+        IEnergyStorage energy = Inv.energy(tool);
+        helper.assertTrue(energy != null && energy.getEnergyStored() == 0, "a new disassembler starts empty");
         bubie.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, tool);
         bubie.setJob(JobType.QUARRY);
         bubie.setArea(WorkArea.of(helper.absolutePos(new BlockPos(3, 0, 3)), helper.absolutePos(new BlockPos(7, 0, 7))));
@@ -213,7 +210,7 @@ public class PackCompatGameTests {
         floor(helper, Blocks.STONE);
         BlockPos station = new BlockPos(7, 1, 7);
         helper.setBlock(station, Bubie.STATION.get());
-        EnergyHandler energy = helper.getLevel().getCapability(Capabilities.Energy.BLOCK, helper.absolutePos(station), Direction.UP);
+        IEnergyStorage energy = com.bubie.fabric.Capabilities.energy(helper.getLevel(), helper.absolutePos(station), Direction.UP);
         helper.assertTrue(energy != null && Inv.insertEnergy(energy, 1, true) > 0, "the station takes FE");
         int got = 0;
         for (int i = 0; i < 50; i++) got += Inv.insertEnergy(energy, 100_000, false); // a cable pushes every tick
@@ -225,7 +222,7 @@ public class PackCompatGameTests {
         bubie.setEnergy(0);
         helper.succeedWhen(() -> {
             helper.assertTrue(bubie.getEnergy() >= 2000, "charged from FE, energy " + bubie.getEnergy());
-            helper.assertTrue(energy.getAmountAsLong() < stored, "the station spent FE");
+            helper.assertTrue(energy.getEnergyStored() < stored, "the station spent FE");
         });
     }
 
@@ -235,7 +232,7 @@ public class PackCompatGameTests {
         floor(helper, Blocks.STONE);
         BlockPos pos = new BlockPos(7, 1, 7);
         helper.setBlock(pos, Bubie.STATION.get());
-        ResourceHandler<ItemResource> handler = Inv.at(helper.getLevel(), helper.absolutePos(pos), Direction.UP);
+        IItemHandler handler = Inv.at(helper.getLevel(), helper.absolutePos(pos), Direction.UP);
         helper.assertTrue(handler != null, "the station has an item handler");
         Inv.insert(handler, new ItemStack(Items.REDSTONE, 10), false);
         Inv.insert(handler, new ItemStack(Items.OAK_LOG, 10), false);
@@ -251,7 +248,7 @@ public class PackCompatGameTests {
     /** Mods that capture mobs (Ender IO soul vials and others) must leave Bubies alone. */
     @BubieTest(template = FIELD, timeoutTicks = 20)
     public static void cannotBeCaptured(GameTestHelper helper) {
-        helper.assertTrue(Bubie.BUBIE_ENTITY.get().builtInRegistryHolder().is(net.neoforged.neoforge.common.Tags.EntityTypes.CAPTURING_NOT_SUPPORTED),
+        helper.assertTrue(Bubie.BUBIE_ENTITY.get().builtInRegistryHolder().is(com.bubie.fabric.Tags.EntityTypes.CAPTURING_NOT_SUPPORTED),
                 "bubie:bubie is in #c:capturing_not_supported");
         helper.succeed();
     }
@@ -261,10 +258,10 @@ public class PackCompatGameTests {
         if (skip(helper, mod)) return;
         floor(helper, Blocks.STONE);
         ItemStack stack = new ItemStack(item(battery));
-        EnergyHandler cell = Inv.energy(stack);
+        IEnergyStorage cell = Inv.energy(stack);
         helper.assertTrue(cell != null, battery + " stores FE");
-        for (int i = 0; i < 200 && cell.getAmountAsLong() < cell.getCapacityAsLong(); i++) Inv.insertEnergy(cell, Integer.MAX_VALUE, false);
-        long full = cell.getAmountAsLong();
+        for (int i = 0; i < 200 && cell.getEnergyStored() < cell.getMaxEnergyStored(); i++) Inv.insertEnergy(cell, Integer.MAX_VALUE, false);
+        long full = cell.getEnergyStored();
         helper.assertTrue(full > 0, battery + " took a charge");
         BubieEntity bubie = helper.spawn(Bubie.BUBIE_ENTITY.get(), new BlockPos(7, 1, 7));
         bubie.setMode(Mode.STAY);
@@ -273,10 +270,10 @@ public class PackCompatGameTests {
         helper.assertTrue(BubieEntity.isFuel(stack), "the fuel slot takes " + battery);
         helper.succeedWhen(() -> {
             ItemStack in = bubie.extra().getItem(BubieEntity.FUEL_SLOT);
-            EnergyHandler now = Inv.energy(in);
+            IEnergyStorage now = Inv.energy(in);
             helper.assertTrue(in.is(item(battery)), "the battery stays in the slot");
             helper.assertTrue(bubie.getEnergy() > 0, "charged from the battery, energy " + bubie.getEnergy());
-            helper.assertTrue(now != null && now.getAmountAsLong() < full, "the battery gave FE");
+            helper.assertTrue(now != null && now.getEnergyStored() < full, "the battery gave FE");
         });
     }
 

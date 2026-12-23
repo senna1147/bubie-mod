@@ -1,9 +1,13 @@
 package com.bubie.job;
 
-import com.bubie.Bubie;
 import com.bubie.entity.BubieEntity;
+import com.bubie.fabric.Capabilities;
+import com.bubie.fabric.FakePlayerFactory;
+import com.bubie.fabric.Tags;
 import com.bubie.item.ChipType;
 import com.mojang.authlib.GameProfile;
+import net.fabricmc.fabric.api.entity.FakePlayer;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -15,27 +19,21 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
-import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 import javax.annotation.Nullable;
-import java.util.Iterator;
 import java.util.UUID;
 
 /**
  * Breaks and places blocks for a Bubie through a fake player that carries the owner's UUID, so block protection
- * (FTB Chunks claims, spawn protection mods, BreakEvent listeners) treats the Bubie as its owner. Drops go straight
+ * (FTB Chunks claims, spawn protection mods, block event listeners) treats the Bubie as its owner. Drops go straight
  * into the Bubie's storage.
  */
-@EventBusSubscriber(modid = Bubie.MOD_ID)
 public final class BlockBreaker {
     @Nullable
     private static BubieEntity capturing;
@@ -62,10 +60,10 @@ public final class BlockBreaker {
     }
 
     /** Mining progress per tick with this tool, as a player standing where the Bubie stands would get. */
-    /** An electric tool (it holds Forge Energy) whose battery is empty. */
+    /** An electric tool (it stores energy) whose battery is empty. */
     public static boolean outOfEnergy(ItemStack tool) {
         var energy = com.bubie.data.Inv.energy(tool);
-        return energy != null && energy.getAmountAsLong() == 0;
+        return energy != null && energy.getEnergyStored() == 0;
     }
 
     public static float progressPerTick(BubieEntity bubie, BlockPos pos, BlockState state, ItemStack tool) {
@@ -102,8 +100,9 @@ public final class BlockBreaker {
         FakePlayer player = player(bubie, ItemStack.EMPTY);
         try {
             BlockState state = bubie.level().getBlockState(pos);
-            InteractionResult result = state.useWithoutItem(bubie.level(), player,
-                    new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+            BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+            if (!mayUse(player, (ServerLevel) bubie.level(), hit)) return false;
+            InteractionResult result = state.useWithoutItem(bubie.level(), player, hit);
             collectLoose(bubie, new AABB(pos).inflate(1.5));
             return result.consumesAction();
         } finally {
@@ -119,8 +118,9 @@ public final class BlockBreaker {
         if (one.isEmpty()) return false;
         FakePlayer player = player(bubie, one);
         try {
-            InteractionResult result = one.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
-                    new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false)));
+            BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+            InteractionResult result = mayUse(player, (ServerLevel) bubie.level(), hit)
+                    ? one.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit)) : InteractionResult.FAIL;
             ItemStack left = player.getMainHandItem();
             if (!left.isEmpty()) {
                 ItemStack rest = bubie.insert(left);
@@ -145,7 +145,7 @@ public final class BlockBreaker {
     /** With a Smelting Chip, raw ores come out smelted (for extra energy). */
     public static ItemStack processed(BubieEntity bubie, ItemStack stack) {
         if (bubie.chipCount(ChipType.SMELTING) == 0) return stack;
-        if (!stack.is(Tags.Items.RAW_MATERIALS) && !stack.is(Tags.BlockItems.ORES.item())) return stack;
+        if (!stack.is(Tags.Items.RAW_MATERIALS) && !stack.is(Tags.Items.ORES)) return stack;
         ServerLevel level = (ServerLevel) bubie.level();
         SingleRecipeInput input = new SingleRecipeInput(stack);
         return level.recipeAccess().getRecipeFor(RecipeType.SMELTING, input, level)
@@ -159,16 +159,20 @@ public final class BlockBreaker {
                 .orElse(stack);
     }
 
-    @SubscribeEvent
-    static void onDrops(BlockDropsEvent event) {
+    /**
+     * What a block the Bubie is breaking drops goes straight into its storage (BlockMixin). Returns what is left to
+     * drop in the world, or null when this is not a Bubie's doing.
+     */
+    @Nullable
+    public static ItemStack capture(Level level, ItemStack drop) {
         BubieEntity bubie = capturing;
-        if (bubie == null || !(event.getBreaker() instanceof FakePlayer)) return;
-        Iterator<ItemEntity> it = event.getDrops().iterator();
-        while (it.hasNext()) {
-            ItemEntity drop = it.next();
-            ItemStack rest = bubie.insert(processed(bubie, drop.getItem()));
-            if (rest.isEmpty()) it.remove();
-            else drop.setItem(rest);
-        }
+        if (bubie == null || bubie.level() != level || drop.isEmpty()
+                || !((ServerLevel) level).getGameRules().get(GameRules.BLOCK_DROPS)) return null;
+        return bubie.insert(processed(bubie, drop));
+    }
+
+    /** Whether a claim or protection mod lets this player click here: they all listen to Fabric's block use event. */
+    static boolean mayUse(FakePlayer player, ServerLevel level, BlockHitResult hit) {
+        return UseBlockCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND, hit) != InteractionResult.FAIL;
     }
 }

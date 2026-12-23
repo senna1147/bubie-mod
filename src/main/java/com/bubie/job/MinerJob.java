@@ -3,13 +3,13 @@ package com.bubie.job;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.MineMode;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Tags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.Tags;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -63,7 +63,7 @@ public class MinerJob extends Job {
     }
 
     private static boolean isOre(BlockState state) {
-        return state.is(Tags.BlockItems.ORES.block());
+        return state.is(Tags.Blocks.ORES);
     }
 
     private boolean exposed(ServerLevel level, BlockPos pos) {

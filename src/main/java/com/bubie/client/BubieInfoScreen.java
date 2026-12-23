@@ -18,7 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.PacketDistributor;
+import com.bubie.fabric.PacketDistributor;
 
 import javax.annotation.Nullable;
 import java.text.NumberFormat;
@@ -49,13 +49,13 @@ public class BubieInfoScreen extends Screen {
 
     @Override
     protected void init() {
-        net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new BubieInfoRequestPayload(bubieUuid));
+        com.bubie.fabric.PacketDistributor.sendToServer(new BubieInfoRequestPayload(bubieUuid));
     }
 
     @Override
     public void tick() {
         if (++ticks % 20 == 0) {
-            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new BubieInfoRequestPayload(bubieUuid));
+            com.bubie.fabric.PacketDistributor.sendToServer(new BubieInfoRequestPayload(bubieUuid));
         }
     }
 

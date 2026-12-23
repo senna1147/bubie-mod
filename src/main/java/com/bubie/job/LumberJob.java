@@ -2,6 +2,7 @@ package com.bubie.job;
 
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Tags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -15,7 +16,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.Tags;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -53,7 +53,7 @@ public class LumberJob extends Job {
         BlockState below = level.getBlockState(pos.below());
         if (below.is(BlockTags.LOGS)) return false;
         // the ground a tree grows on: dirt, grass, podzol, mycelium, moss, mud (what #dirt held before 26.1)
-        if (!below.is(BlockTags.SUBSTRATE_OVERWORLD) && !below.is(Tags.BlockItems.STONES.block()) && !below.is(BlockTags.SAND)) return false;
+        if (!below.is(BlockTags.SUBSTRATE_OVERWORLD) && !below.is(Tags.Blocks.STONES) && !below.is(BlockTags.SAND)) return false;
         return tree(level, pos) != null;
     }
 
@@ -91,7 +91,7 @@ public class LumberJob extends Job {
             for (Direction dir : Direction.values()) {
                 BlockPos n = pos.relative(dir);
                 BlockState s = level.getBlockState(n);
-                if (s.is(BlockTags.PLANKS) || s.is(Tags.BlockItems.GLASS_BLOCKS.block()) || s.is(BlockTags.DOORS)
+                if (s.is(BlockTags.PLANKS) || s.is(Tags.Blocks.GLASS_BLOCKS) || s.is(BlockTags.DOORS)
                         || level.getBlockEntity(n) != null) {
                     return null; // built by someone
                 }

@@ -1,13 +1,13 @@
 package com.bubie.network;
 
 import com.bubie.Bubie;
+import com.bubie.fabric.IPayloadContext;
+import com.bubie.fabric.PacketDistributor;
 import com.bubie.item.WirelessStationItem;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
  * Client to server, once a second while the Wireless Station's screen is open: "what is my Station tracking?". The

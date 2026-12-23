@@ -1,6 +1,7 @@
 package com.bubie.block;
 
 import com.bubie.entity.BubieEntity;
+import com.bubie.fabric.Menus;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -119,7 +120,7 @@ public class StationBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (level.getBlockEntity(pos) instanceof StationBlockEntity station && player instanceof ServerPlayer sp) {
-            sp.openMenu(station, buf -> buf.writeBlockPos(pos));
+            Menus.open(sp, station, buf -> buf.writeBlockPos(pos));
         }
         return InteractionResult.CONSUME;
     }

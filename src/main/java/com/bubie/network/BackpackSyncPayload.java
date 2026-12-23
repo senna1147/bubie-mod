@@ -2,11 +2,11 @@ package com.bubie.network;
 
 import com.bubie.Bubie;
 import com.bubie.entity.BubieBackpack;
+import com.bubie.fabric.IPayloadContext;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Server to client: updates the 3D Bubie rendered on a player's back. */
 public record BackpackSyncPayload(int playerId, boolean present, int packedLook, int faceId) implements CustomPacketPayload {

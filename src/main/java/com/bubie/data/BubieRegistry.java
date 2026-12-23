@@ -22,7 +22,7 @@ public class BubieRegistry extends SavedData {
             CompoundTag.CODEC.xmap(BubieRegistry::load, r -> r.save(new CompoundTag()));
     private static final net.minecraft.world.level.saveddata.SavedDataType<BubieRegistry> TYPE =
             new net.minecraft.world.level.saveddata.SavedDataType<>(
-                    net.minecraft.resources.Identifier.fromNamespaceAndPath(com.bubie.Bubie.MOD_ID, "registry"), BubieRegistry::new, CODEC);
+                    net.minecraft.resources.Identifier.fromNamespaceAndPath(com.bubie.Bubie.MOD_ID, "registry"), BubieRegistry::new, CODEC, null);
     private final Map<UUID, Set<UUID>> byOwner = new HashMap<>();
     private final Map<UUID, Sighting> sightings = new HashMap<>();
 

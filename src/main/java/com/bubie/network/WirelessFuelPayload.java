@@ -2,6 +2,8 @@ package com.bubie.network;
 
 import com.bubie.Bubie;
 import com.bubie.block.StationBlockEntity;
+import com.bubie.fabric.IPayloadContext;
+import com.bubie.fabric.Menus;
 import com.bubie.item.WirelessStationItem;
 import com.bubie.menu.WirelessChunks;
 import com.bubie.menu.WirelessFuelMenu;
@@ -14,7 +16,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
  * Client to server, from the Fuel button on the Wireless Station's screen: open the linked Station's fuel slot,
@@ -49,7 +50,7 @@ public record WirelessFuelPayload() implements CustomPacketPayload {
             WirelessChunks.release(player);
             return notThere(player);
         }
-        player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new WirelessFuelMenu(id, inventory, level, station),
+        Menus.open(player, new SimpleMenuProvider((id, inventory, p) -> new WirelessFuelMenu(id, inventory, level, station),
                 Component.translatable("bubie.ui.wireless_fuel")), buf -> buf.writeBlockPos(pos));
         return true;
     }

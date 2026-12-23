@@ -66,7 +66,7 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
 
     private void send(int command, int value) {
         BubieEntity bubie = menu.bubie();
-        if (bubie != null) net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new BubieCommandPayload(bubie.getId(), command, value));
+        if (bubie != null) com.bubie.fabric.PacketDistributor.sendToServer(new BubieCommandPayload(bubie.getId(), command, value));
     }
 
     /** The window follows the shell colour of the Bubie it shows. */
@@ -183,7 +183,7 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
         if (!renaming()) return;
         BubieEntity bubie = menu.bubie();
         if (save && bubie != null) {
-            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new RenamePayload(bubie.getId(), nameBox.getValue()));
+            com.bubie.fabric.PacketDistributor.sendToServer(new RenamePayload(bubie.getId(), nameBox.getValue()));
         }
         nameBox.setFocused(false);
         nameBox.setVisible(false);
@@ -376,6 +376,7 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
         if (stage == null || stage.level() != minecraft.level) {
             stage = Bubie.BUBIE_ENTITY.get().create(minecraft.level, net.minecraft.world.entity.EntitySpawnReason.LOAD);
             if (stage == null) return;
+            stage.setId(BubieItemRenderer.DISPLAY_ID);
         }
         stage.showAsItem(bubie.getLook(), job, bubie.getMainHandItem());
         stage.tickCount = (int) (Util.getMillis() / 50L);

@@ -1,6 +1,7 @@
 package com.bubie;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import com.bubie.fabric.ModConfigSpec;
+import net.fabricmc.loader.api.FabricLoader;
 
 /** Client config (config/bubie-client.toml): choices of each player on their own computer. */
 public final class BubieClientConfig {
@@ -20,5 +21,9 @@ public final class BubieClientConfig {
     }
 
     private BubieClientConfig() {
+    }
+
+    public static void load() {
+        SPEC.load(FabricLoader.getInstance().getConfigDir().resolve("bubie-client.toml"));
     }
 }

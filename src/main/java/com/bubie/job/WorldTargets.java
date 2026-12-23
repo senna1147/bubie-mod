@@ -6,6 +6,7 @@ import com.bubie.entity.BubieEntity;
 import com.bubie.entity.Face;
 import com.bubie.entity.Mode;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Capabilities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;

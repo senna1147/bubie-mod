@@ -11,12 +11,12 @@ import com.bubie.entity.JobType;
 import com.bubie.entity.MineMode;
 import com.bubie.entity.Mode;
 import com.bubie.entity.Personality;
+import com.bubie.fabric.IPayloadContext;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** A button in the Bubie's menu, sent to the server. */
 public record BubieCommandPayload(int entityId, int command, int value) implements CustomPacketPayload {

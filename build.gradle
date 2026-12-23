@@ -1,131 +1,100 @@
 plugins {
-    id 'java-library'
+    id 'net.fabricmc.fabric-loom' version '1.20-SNAPSHOT'
     id 'idea'
-    id 'net.neoforged.moddev' version '2.0.148'
 }
 
-version = "${project.mod_version}-${project.minecraft_version}"
+version = project.mod_version
 group = project.mod_group_id
 
 base {
-    archivesName = project.mod_id
+    archivesName = "${project.mod_id}-fabric-${project.minecraft_version}"
 }
 
-// Base Blueprint for this Minecraft version: -PblueprintJar=<path>, else a build next door (../base-blueprint-26.3, its
-// mc-26.3 branch), else the released file from CurseForge (Base Blueprint 1.4.0 for 26.3).
-def blueprintLocal = project.hasProperty('blueprintJar') ? files(project.property('blueprintJar'))
-        : fileTree('../base-blueprint-26.3/build/libs') { include 'baseblueprint-*-26.3.jar' }
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
-
-neoForge {
-    version = project.neo_version
+loom {
+    accessWidenerPath = file('src/main/resources/bubie.accesswidener')
 
     runs {
         client {
-            client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             // Jade asserts every plugin's config translations under -ea; players never run with assertions.
-            jvmArgument '-da'
+            vmArg '-da'
             if (project.hasProperty('quickPlay')) {
-                programArguments.addAll '--quickPlaySingleplayer', project.property('quickPlay').toString()
+                programArgs '--quickPlaySingleplayer', project.property('quickPlay').toString()
             }
-        }
-        server {
-            server()
-            programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-        // ./gradlew runShots : DEV ONLY, builds scenes with Bubies at work and saves screenshots (client/ShotDirector)
-        shots {
-            client()
-            systemProperty 'bubie.shots', 'true'
-            // -PdjShots: only the DJ scene (face, menu tab)
-            if (project.hasProperty('djShots')) systemProperty 'bubie.djshots', project.property('djShots').toString()
-            // -PhatShots: only the profession hats and the Dummy's log
-            if (project.hasProperty('hatShots')) systemProperty 'bubie.hatshots', project.property('hatShots').toString()
-            jvmArgument '-da'
-            programArguments.addAll('--quickPlaySingleplayer', 'Shots', '--width', '1920', '--height', '1080')
-        }
-        // ./gradlew runPackGameTest : the same tests with the Bubie Pack's mods loaded (tools/prepare-pack-test.sh first)
-        packGameTest {
-            type = "gameTestServer"
-            gameDirectory = project.file('runs/pack-test')
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            jvmArgument '-Xmx4G'
-        }
-        // ./gradlew runLogos : DEV ONLY, renders the 3D logo squares (client/LogoScreen); then python tools/crop_logos.py
-        logos {
-            client()
-            systemProperty 'bubie.logos', 'true'
-            jvmArgument '-da'
-            programArguments.addAll('--quickPlaySingleplayer', 'Shots', '--width', '1920', '--height', '1080')
         }
         // ./gradlew runGameTestServer : runs every @GameTest and exits (non-zero on failure)
         gameTestServer {
-            type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            if (project.hasProperty('jfr')) jvmArgument '-XX:StartFlightRecording=filename=' + project.property('jfr') + ',settings=profile'
-        }
-    }
-
-    mods {
-        "${project.mod_id}" {
-            sourceSet(sourceSets.main)
+            server()
+            name 'Game Test Server'
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get()}/gametest-report.xml"
+            runDir 'run/gametest'
         }
     }
 }
 
 repositories {
-    mavenLocal()
-    mavenCentral()
-    // Jade at the exact version shipped in Bubie Pack (CurseForge file id).
-    maven {
-        url = 'https://cursemaven.com'
-        content { includeGroup 'curse.maven' }
-    }
-    maven {
-        url = 'https://api.modrinth.com/maven'
-        content { includeGroup 'maven.modrinth' }
+    // Jade, for the tooltip integration
+    exclusiveContent {
+        forRepository {
+            maven { url = 'https://api.modrinth.com/maven' }
+        }
+        filter { includeGroup 'maven.modrinth' }
     }
 }
 
 dependencies {
-    // Optional integration: compiled against, never required at runtime (see compat/jade).
-    compileOnly 'maven.modrinth:jade:26.3.5+neoforge'
-    runtimeOnly 'maven.modrinth:jade:26.3.5+neoforge'
-    // Optional: the Builder job reads Base Blueprint's plan (see compat/BlueprintCompat). Loaded in dev for the tests.
-    if (!blueprintLocal.isEmpty()) {
-        compileOnly blueprintLocal
-        runtimeOnly blueprintLocal
-    } else {
-        compileOnly 'curse.maven:base-blueprint-1809447:9807300'   // Base Blueprint 1.4.0 for 26.3
-        runtimeOnly 'curse.maven:base-blueprint-1809447:9807300'
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    // @Nullable: Minecraft on NeoForge brings it along, on Fabric it does not
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+
+    // The energy API Fabric's tech mods share: a small library inside the jar, so nobody has to install it.
+    include api("teamreborn:energy:${energy_version}") {
+        transitive = false
     }
+
+    // Optional integration: compiled against, never required at runtime (see compat/jade).
+    // -PnoJade builds without it (when api.modrinth.com cannot be reached).
+    if (!project.hasProperty('noJade')) {
+        compileOnly "maven.modrinth:jade:${jade_version}"
+        localRuntime "maven.modrinth:jade:${jade_version}"
+    }
+}
+
+if (project.hasProperty('noJade')) {
+    sourceSets.main.java.exclude 'com/bubie/compat/jade/**'
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.release = 25
 }
 
 var modMetadata = [
-        mod_id                 : mod_id,
-        mod_name               : mod_name,
-        mod_version            : mod_version,
-        mod_license            : mod_license,
-        mod_authors            : mod_authors,
-        mod_description        : mod_description,
-        minecraft_version_range: minecraft_version_range,
-        neo_version_range      : neo_version_range,
-        loader_version_range   : loader_version_range,
+        mod_id           : mod_id,
+        mod_name         : mod_name,
+        mod_version      : mod_version,
+        mod_license      : mod_license,
+        mod_authors      : mod_authors,
+        mod_description  : mod_description,
+        minecraft_version: minecraft_version,
+        loader_version   : loader_version_min,
 ]
 processResources {
     inputs.properties modMetadata
-    filesMatching('META-INF/neoforge.mods.toml') {
+    filesMatching('fabric.mod.json') {
         expand modMetadata
     }
 }
 
-tasks.named('compileJava', JavaCompile).configure {
-    options.compilerArgs += ['-Xmaxerrs', '5000']
+jar {
+    from('LICENSE') {
+        rename { "${it}_${project.mod_id}" }
+    }
 }

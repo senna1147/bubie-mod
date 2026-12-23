@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.bubie.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BlockMixin",
+    "ItemEntityMixin"
+  ],
+  "client": [
+    "client.CameraMixin",
+    "client.EntityRenderDispatcherMixin",
+    "client.GameRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

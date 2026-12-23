@@ -1,0 +1,4 @@
+accessWidener v2 official
+
+# the Bubie item draws the Bubie folded into it (BubieClient)
+accessible field net/minecraft/client/renderer/special/SpecialModelRenderers ID_MAPPER Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;

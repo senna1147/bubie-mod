@@ -104,14 +104,14 @@ public class LookScreen extends Screen {
     }
 
     private void save() {
-        net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(
+        com.bubie.fabric.PacketDistributor.sendToServer(
                 new BubieCommandPayload(bubie.getId(), BubieCommandPayload.SET_LOOK, look.pack()));
         if (personality != bubie.getPersonality()) {
-            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(
+            com.bubie.fabric.PacketDistributor.sendToServer(
                     new BubieCommandPayload(bubie.getId(), BubieCommandPayload.SET_PERSONALITY, personality.ordinal()));
         }
         if (!draftName.trim().equals(initialName)) {
-            net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(
+            com.bubie.fabric.PacketDistributor.sendToServer(
                     new RenamePayload(bubie.getId(), draftName));
         }
         onClose();

@@ -5,8 +5,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import com.bubie.fabric.ItemStackHandler;
 
 import javax.annotation.Nullable;
 
@@ -20,14 +19,14 @@ import javax.annotation.Nullable;
  */
 public class FixedSlot extends Slot {
     @Nullable
-    private final ItemStacksResourceHandler handler;
+    private final ItemStackHandler handler;
     @Nullable
     private final Container backing;
     @Nullable
     private ItemStack last;
     private int lastCount;
 
-    public FixedSlot(ItemStacksResourceHandler handler, int index, int x, int y) {
+    public FixedSlot(ItemStackHandler handler, int index, int x, int y) {
         super(new SimpleContainer(0), index, x, y);
         this.handler = handler;
         this.backing = null;
@@ -55,7 +54,7 @@ public class FixedSlot extends Slot {
         int slot = getContainerSlot();
         if (handler != null) {
             last = null;
-            handler.set(slot, ItemResource.of(stack), stack.getCount());
+            handler.setStackInSlot(slot, stack);
         } else {
             backing.setItem(slot, stack);
             backing.setChanged();
@@ -79,7 +78,7 @@ public class FixedSlot extends Slot {
     @Override
     public boolean mayPlace(ItemStack stack) {
         int slot = getContainerSlot();
-        return handler != null ? handler.isValid(slot, ItemResource.of(stack)) : backing.canPlaceItem(slot, stack);
+        return handler != null ? handler.isItemValid(slot, stack) : backing.canPlaceItem(slot, stack);
     }
 
     @Override
@@ -97,7 +96,7 @@ public class FixedSlot extends Slot {
         if (handler != null) {
             if (last != null && last.getCount() != lastCount) {
                 int slot = getContainerSlot();
-                handler.set(slot, ItemResource.of(last), last.getCount());
+                handler.setStackInSlot(slot, last);
                 lastCount = last.getCount();
             }
             last = null;

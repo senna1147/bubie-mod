@@ -15,10 +15,6 @@ import net.minecraft.util.ARGB;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import javax.annotation.Nullable;
 
@@ -27,7 +23,6 @@ import javax.annotation.Nullable;
  * areas of your Bubies nearby; and for ten seconds after "Show in world" in a Bubie menu, that Bubie area (all the
  * while in its 3D view, plus the block under the mouse).
  */
-@EventBusSubscriber(modid = Bubie.MOD_ID, value = Dist.CLIENT)
 public final class AreaPreview {
     private AreaPreview() {
     }
@@ -42,9 +37,7 @@ public final class AreaPreview {
     }
 
     /** Once a tick, as gizmos: the game keeps drawing them every frame until the next tick. */
-    @SubscribeEvent
-    static void onTick(ClientTickEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
+    static void onTick(Minecraft mc) {
         LocalPlayer player = mc.player;
         if (player == null || mc.level == null) return;
         ItemStack clipboard = clipboard(player);

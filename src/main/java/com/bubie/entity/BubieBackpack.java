@@ -6,10 +6,13 @@ import com.bubie.BubieSounds;
 import com.bubie.BubieTriggers;
 import com.bubie.data.BubieRegistry;
 import com.bubie.data.Nbt;
+import com.bubie.fabric.PacketDistributor;
 import com.bubie.item.ChipItem;
 import com.bubie.item.ChipType;
 import com.bubie.item.DriveItem;
 import com.bubie.network.BackpackSyncPayload;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,11 +43,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.util.Map;
@@ -52,18 +50,21 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Lets a player carry one Bubie on their back like a living CRT companion (MC 26.3 NeoForge).
- * While powered, grants Firmware + Universal + Chip + Drive overflow passives.
+ * Lets a player carry one Bubie on their back like a living CRT companion.
+ *
+ * <p>Full state (inventory, drive, chips, energy, look, firmware) is stored safely in a player attachment
+ * ({@code copyOnDeath}, survives dimension changes and logouts). While powered, the carried Bubie grants:
+ * <ul>
+ *   <li><b>Firmware perk:</b> Shy = subtle health regen even when hungry; Energetic = light speed boost;
+ *       Curious = short item/XP magnet + extended ore radar; Cozy = auto-torch in darkness from Bubie storage.</li>
+ *   <li><b>Universal perks:</b> Emergency SOS shield below 2 hearts, low-durability tool warning, overflow pickup
+ *       into the Bubie's Drive storage, Creeper radar, and rare-ore sniffing.</li>
+ *   <li><b>Chip synergy:</b> Efficiency lowers battery drain, Range widens radar/magnet, Speed boosts Shy/Energetic.</li>
+ * </ul>
  */
 public final class BubieBackpack {
-    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
-            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Bubie.MOD_ID);
-
-    public static final DeferredHolder<AttachmentType<?>, AttachmentType<CompoundTag>> ATTACHMENT =
-            ATTACHMENTS.register("backpack", () -> AttachmentType.builder(() -> new CompoundTag())
-                    .serialize(CompoundTag.CODEC.fieldOf("data"), tag -> !tag.isEmpty())
-                    .copyOnDeath()
-                    .build());
+    public static final AttachmentType<CompoundTag> ATTACHMENT = AttachmentRegistry.create(Bubie.id("backpack"),
+            builder -> builder.initializer(CompoundTag::new).persistent(CompoundTag.CODEC).copyOnDeath());
 
     private static final Identifier SPEED_MOD_ID = Bubie.id("backpack_speed");
 
@@ -86,8 +87,13 @@ public final class BubieBackpack {
     private BubieBackpack() {
     }
 
+    /** Loads this class, which registers the attachment, while mods are being set up. */
+    public static void init() {
+    }
+
     public static boolean has(Player player) {
-        return !player.getData(ATTACHMENT).isEmpty();
+        CompoundTag tag = player.getAttached(ATTACHMENT);
+        return tag != null && !tag.isEmpty();
     }
 
     @Nullable
@@ -127,7 +133,7 @@ public final class BubieBackpack {
         CompoundTag tag = new CompoundTag();
         bubie.writeBubieData(tag);
         if (bubie.hasCustomName()) tag.putString("CustomName", bubie.getCustomName().getString());
-        player.setData(ATTACHMENT, tag);
+        player.setAttached(ATTACHMENT, tag);
         bubie.discard();
         player.level().playSound(null, player.blockPosition(), BubieSounds.PACK_UP.get(), SoundSource.PLAYERS, 0.7F, 1.08F);
         applySpeedModifier(player, tag);
@@ -137,7 +143,7 @@ public final class BubieBackpack {
     }
 
     public static boolean putDown(ServerPlayer player) {
-        CompoundTag tag = player.getData(ATTACHMENT);
+        CompoundTag tag = player.getAttachedOrCreate(ATTACHMENT);
         if (tag.isEmpty()) return false;
         ServerLevel server = player.level();
         BubieEntity bubie = Bubie.BUBIE_ENTITY.get().create(server, EntitySpawnReason.TRIGGERED);
@@ -159,7 +165,7 @@ public final class BubieBackpack {
         BubieRegistry.get(server.getServer()).add(player.getUUID(), bubie.getUUID());
         bubie.reportToTrackerNow();
         bubie.showMood(Face.HAPPY, 40);
-        player.setData(ATTACHMENT, new CompoundTag());
+        player.setAttached(ATTACHMENT, new CompoundTag());
         removeSpeedModifier(player);
         server.playSound(null, bubie.blockPosition(), BubieSounds.CHIRP_HAPPY.get(), SoundSource.NEUTRAL,
                 0.75F, bubie.getPersonality().pitch);
@@ -169,7 +175,7 @@ public final class BubieBackpack {
 
     public static void syncTo(ServerPlayer carrier, ServerPlayer viewer, Face face) {
         if (viewer.connection == null) return;
-        CompoundTag tag = carrier.getData(ATTACHMENT);
+        CompoundTag tag = carrier.getAttachedOrCreate(ATTACHMENT);
         boolean present = !tag.isEmpty();
         int look = present && tag.contains("Look") ? Look.load(tag.getCompoundOrEmpty("Look")).pack() : Look.DEFAULT.pack();
         PacketDistributor.sendToPlayer(viewer, new BackpackSyncPayload(carrier.getId(), present, look, face.ordinal()));
@@ -177,7 +183,7 @@ public final class BubieBackpack {
 
     public static void syncToAll(ServerPlayer carrier, Face face) {
         if (carrier.connection == null) return;
-        CompoundTag tag = carrier.getData(ATTACHMENT);
+        CompoundTag tag = carrier.getAttachedOrCreate(ATTACHMENT);
         boolean present = !tag.isEmpty();
         int look = present && tag.contains("Look") ? Look.load(tag.getCompoundOrEmpty("Look")).pack() : Look.DEFAULT.pack();
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(carrier,
@@ -189,7 +195,7 @@ public final class BubieBackpack {
             if (player.tickCount % 20 == 0) removeSpeedModifier(player);
             return;
         }
-        CompoundTag tag = player.getData(ATTACHMENT);
+        CompoundTag tag = player.getAttachedOrCreate(ATTACHMENT);
         boolean powered = hasEnergy(tag);
 
         if (powered && player.tickCount % 5 == 0 && !player.isSpectator()
@@ -265,7 +271,7 @@ public final class BubieBackpack {
     public static boolean trySubtleRegen(Player player, long now) {
         if (!has(player) || !player.isAlive() || player.isSpectator()) return false;
         if (player.getHealth() >= player.getMaxHealth()) return false;
-        CompoundTag tag = player.getData(ATTACHMENT);
+        CompoundTag tag = player.getAttachedOrCreate(ATTACHMENT);
         if (!hasEnergy(tag) || firmware(tag) != Personality.SHY) return false;
         int speedChips = chipCount(tag, player.registryAccess(), ChipType.SPEED);
         long interval = Math.max(140L, 220L - speedChips * 40L);
@@ -286,7 +292,7 @@ public final class BubieBackpack {
     public static boolean tryEmergencySos(Player player) {
         if (!has(player) || !player.isAlive() || player.isSpectator() || player.isCreative()) return false;
         if (player.getHealth() <= 0.0F || player.getHealth() > 4.0F) return false;
-        CompoundTag tag = player.getData(ATTACHMENT);
+        CompoundTag tag = player.getAttachedOrCreate(ATTACHMENT);
         long now = player.level().getGameTime();
         UUID id = player.getUUID();
         if (now - LAST_SOS.getOrDefault(id, -10000L) < 2400) return false;
@@ -316,7 +322,7 @@ public final class BubieBackpack {
     public static boolean tryAutoTorch(Player player) {
         if (!has(player) || player.isSpectator() || !player.onGround()) return false;
         if (!(player.level() instanceof ServerLevel level)) return false;
-        CompoundTag tag = player.getData(ATTACHMENT);
+        CompoundTag tag = player.getAttachedOrCreate(ATTACHMENT);
         if (!hasEnergy(tag) || firmware(tag) != Personality.COZY) return false;
         BlockPos pos = player.blockPosition();
         if (!level.getBlockState(pos).isAir()) return false;
@@ -370,7 +376,7 @@ public final class BubieBackpack {
         UUID id = player.getUUID();
         if (now - LAST_TOOL_WARN.getOrDefault(id, -10000L) < 600) return false;
 
-        CompoundTag tag = player.getData(ATTACHMENT);
+        CompoundTag tag = player.getAttachedOrCreate(ATTACHMENT);
         LAST_TOOL_WARN.put(id, now);
         player.level().playSound(null, player.blockPosition(), BubieSounds.ALERT.get(), SoundSource.PLAYERS, 0.55F, 1.35F);
         player.sendOverlayMessage(Component.translatable("bubie.backpack.low_tool", bubieName(tag), held.getHoverName()));
@@ -382,7 +388,7 @@ public final class BubieBackpack {
         if (!has(player) || itemEntity.hasPickUpDelay() || !itemEntity.isAlive()) return false;
         ItemStack ground = itemEntity.getItem();
         if (ground.isEmpty() || hasRoomInPlayerInventory(player.getInventory(), ground)) return false;
-        CompoundTag tag = player.getData(ATTACHMENT);
+        CompoundTag tag = player.getAttachedOrCreate(ATTACHMENT);
         if (!hasEnergy(tag)) return false;
 
         int moved = insertIntoSavedStorage(tag, player.registryAccess(), ground);

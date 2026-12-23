@@ -18,8 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.bubie.fabric.IItemHandler;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -101,9 +100,9 @@ public class CourierJob extends Job {
         if (isDestination(level, pos, state)) return false;
         BlockEntity be = level.getBlockEntity(pos);
         if (be == null || be instanceof StationBlockEntity) return false;
-        ResourceHandler<ItemResource> source = source(level, pos);
+        IItemHandler source = source(level, pos);
         if (source == null) return false;
-        for (int slot = 0; slot < source.size(); slot++) {
+        for (int slot = 0; slot < source.getSlots(); slot++) {
             ItemStack stack = Inv.extract(source, slot, 64, true);
             if (!stack.isEmpty() && amountWanted(level, stack.getItem()) > 0) return true;
         }
@@ -121,15 +120,15 @@ public class CourierJob extends Job {
     }
 
     @Nullable
-    static ResourceHandler<ItemResource> source(ServerLevel level, BlockPos pos) {
-        ResourceHandler<ItemResource> handler = Inv.at(level, pos, Direction.DOWN);
+    static IItemHandler source(ServerLevel level, BlockPos pos) {
+        IItemHandler handler = Inv.at(level, pos, Direction.DOWN);
         return handler != null ? handler : Inv.at(level, pos, null);
     }
 
     /** Insert-side capability for sorting destinations (top/null, never bottom extract-only furnace output). */
     @Nullable
-    static ResourceHandler<ItemResource> destinationHandler(ServerLevel level, BlockPos pos) {
-        ResourceHandler<ItemResource> handler = Inv.at(level, pos, null);
+    static IItemHandler destinationHandler(ServerLevel level, BlockPos pos) {
+        IItemHandler handler = Inv.at(level, pos, null);
         return handler != null ? handler : Inv.at(level, pos, Direction.UP);
     }
 
@@ -139,11 +138,11 @@ public class CourierJob extends Job {
         if (isSorting()) {
             return pos.equals(source()) ? takeForSorting(level, pos) : sortInto(level, pos);
         }
-        ResourceHandler<ItemResource> source = source(level, pos);
+        IItemHandler source = source(level, pos);
         if (source == null) return false;
         wantedAt = -RECHECK; // count again from scratch
         boolean took = false;
-        for (int slot = 0; slot < source.size(); slot++) {
+        for (int slot = 0; slot < source.getSlots(); slot++) {
             ItemStack peek = Inv.extract(source, slot, 64, true);
             if (peek.isEmpty()) continue;
             int want = Math.min(peek.getCount(), amountWanted(level, peek.getItem()));
@@ -191,9 +190,9 @@ public class CourierJob extends Job {
             }
         }
         if (need == null) return null;
-        ResourceHandler<ItemResource> dest = Inv.at(level, chest, null);
+        IItemHandler dest = Inv.at(level, chest, null);
         if (dest != null) {
-            for (int slot = 0; slot < dest.size(); slot++) {
+            for (int slot = 0; slot < dest.getSlots(); slot++) {
                 ItemStack s = Inv.get(dest, slot);
                 if (!s.isEmpty() && need.containsKey(s.getItem())) need.merge(s.getItem(), -s.getCount(), Integer::sum);
             }
@@ -244,7 +243,7 @@ public class CourierJob extends Job {
 
     /** The container at pos, if it is one a Sorter may put things into. */
     @Nullable
-    private ResourceHandler<ItemResource> destination(ServerLevel level, BlockPos pos) {
+    private IItemHandler destination(ServerLevel level, BlockPos pos) {
         if (pos.equals(source()) || isSourceHalf(level, pos)) return null;
         BlockEntity be = level.getBlockEntity(pos);
         if (be == null || be instanceof StationBlockEntity) return null;
@@ -340,7 +339,7 @@ public class CourierJob extends Job {
         double bestDist = Double.MAX_VALUE;
         for (BlockPos pos : containers) {
             if (isRefused(pos, now)) continue;
-            ResourceHandler<ItemResource> handler = destinationHandler(level, pos);
+            IItemHandler handler = destinationHandler(level, pos);
             if (handler == null) continue;
             int rank = rank(handler, load, frames.getOrDefault(pos, List.of()));
             if (rank < 0 || rank > bestRank) continue;
@@ -358,7 +357,7 @@ public class CourierJob extends Job {
      * How well a container suits the load: 1 when its Item Frame asks for one of the items, 2 when it already holds
      * one, 3 when it is empty and has no frame at all, -1 when none of the load belongs there or nothing fits.
      */
-    private static int rank(ResourceHandler<ItemResource> handler, List<ItemStack> load, List<ItemStack> filters) {
+    private static int rank(IItemHandler handler, List<ItemStack> load, List<ItemStack> filters) {
         boolean framed = !filters.isEmpty();
         boolean empty = handlerEmpty(handler);
         int best = -1;
@@ -376,7 +375,7 @@ public class CourierJob extends Job {
         return best;
     }
 
-    private static boolean canInsertAny(ResourceHandler<ItemResource> handler, ItemStack stack) {
+    private static boolean canInsertAny(IItemHandler handler, ItemStack stack) {
         return Inv.insert(handler, stack.copyWithCount(1), true).isEmpty();
     }
 
@@ -387,16 +386,16 @@ public class CourierJob extends Job {
         return false;
     }
 
-    private static boolean holds(ResourceHandler<ItemResource> handler, ItemStack stack) {
-        for (int slot = 0; slot < handler.size(); slot++) {
+    private static boolean holds(IItemHandler handler, ItemStack stack) {
+        for (int slot = 0; slot < handler.getSlots(); slot++) {
             ItemStack in = Inv.get(handler, slot);
             if (!in.isEmpty() && ItemStack.isSameItemSameComponents(in, stack)) return true;
         }
         return false;
     }
 
-    private static boolean handlerEmpty(ResourceHandler<ItemResource> handler) {
-        for (int slot = 0; slot < handler.size(); slot++) {
+    private static boolean handlerEmpty(IItemHandler handler) {
+        for (int slot = 0; slot < handler.getSlots(); slot++) {
             if (!Inv.get(handler, slot).isEmpty()) return false;
         }
         return true;
@@ -404,10 +403,10 @@ public class CourierJob extends Job {
 
     /** The source has at least one item the area has a home for. */
     private boolean sourceHasSomething(ServerLevel level, BlockPos pos) {
-        ResourceHandler<ItemResource> handler = source(level, pos);
+        IItemHandler handler = source(level, pos);
         if (handler == null) return false;
         long now = level.getGameTime();
-        for (int slot = 0; slot < handler.size(); slot++) {
+        for (int slot = 0; slot < handler.getSlots(); slot++) {
             ItemStack stack = Inv.extract(handler, slot, 64, true);
             if (!stack.isEmpty() && hasDestination(level, stack, now)) return true;
         }
@@ -418,7 +417,7 @@ public class CourierJob extends Job {
         List<ItemStack> one = List.of(stack);
         for (BlockPos pos : containers) {
             if (isRefused(pos, now)) continue;
-            ResourceHandler<ItemResource> handler = destinationHandler(level, pos);
+            IItemHandler handler = destinationHandler(level, pos);
             if (handler != null && rank(handler, one, frames.getOrDefault(pos, List.of())) >= 0) return true;
         }
         return false;
@@ -426,7 +425,7 @@ public class CourierJob extends Job {
 
     /** Whether this container is somewhere any of the carried items belongs. */
     private boolean carriesSomethingFor(ServerLevel level, BlockPos pos) {
-        ResourceHandler<ItemResource> handler = destinationHandler(level, pos);
+        IItemHandler handler = destinationHandler(level, pos);
         if (handler == null) return false;
         return rank(handler, carried(), frames.getOrDefault(pos, List.of())) >= 0;
     }
@@ -443,10 +442,10 @@ public class CourierJob extends Job {
 
     /** SORT: takes one kind of item its area can take from the source chest, an armful at a time. */
     private boolean takeForSorting(ServerLevel level, BlockPos pos) {
-        ResourceHandler<ItemResource> handler = source(level, pos);
+        IItemHandler handler = source(level, pos);
         if (handler == null) return false;
         long now = level.getGameTime();
-        for (int slot = 0; slot < handler.size(); slot++) {
+        for (int slot = 0; slot < handler.getSlots(); slot++) {
             ItemStack peek = Inv.extract(handler, slot, SORT_TRIP, true);
             if (peek.isEmpty() || !hasDestination(level, peek, now)) continue;
             ItemStack got = Inv.extract(handler, slot, SORT_TRIP, false);
@@ -460,7 +459,7 @@ public class CourierJob extends Job {
 
     /** SORT: files the load into this container, opening its lid, and remembers it when something did not fit. */
     private boolean sortInto(ServerLevel level, BlockPos pos) {
-        ResourceHandler<ItemResource> handler = destinationHandler(level, pos);
+        IItemHandler handler = destinationHandler(level, pos);
         if (handler == null) return false;
         List<ItemStack> filters = frames.getOrDefault(pos, List.of());
         boolean moved = false, leftover = false;

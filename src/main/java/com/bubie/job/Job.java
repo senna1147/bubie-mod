@@ -2,6 +2,7 @@ package com.bubie.job;
 
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Tags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -111,7 +112,7 @@ public abstract class Job {
 
     /** Cobblestone and friends: what the Bubie uses to plug water and lava before it digs next to them. */
     public static boolean isFiller(ItemStack stack) {
-        return stack.is(net.neoforged.neoforge.common.Tags.BlockItems.COBBLESTONES.item())
+        return stack.is(com.bubie.fabric.Tags.Items.COBBLESTONES)
                 || stack.is(net.minecraft.world.item.Items.DIRT)
                 || stack.is(net.minecraft.world.item.Items.NETHERRACK)
                 || stack.is(net.minecraft.world.item.Items.COBBLED_DEEPSLATE)
