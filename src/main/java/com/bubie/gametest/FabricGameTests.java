@@ -5,6 +5,7 @@ import com.bubie.block.StationBlockEntity;
 import com.bubie.entity.BubieEntity;
 import com.bubie.fabric.ModConfigSpec;
 import com.bubie.job.BlockBreaker;
+import com.bubie.menu.FixedSlot;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
@@ -76,6 +77,21 @@ public class FabricGameTests {
             helper.assertTrue(station.items().getStackInSlot(StationBlockEntity.FUEL).getCount() == 5, "the fuel stayed");
             helper.succeed();
         });
+    }
+
+    /** A stack grown in the Station's fuel slot (as shift-clicking does) stays grown. */
+    @GameTest(template = FIELD, timeoutTicks = 20)
+    public static void stationFuelSlotKeepsStackedRedstone(GameTestHelper helper) {
+        BlockPos at = new BlockPos(7, 1, 7);
+        helper.setBlock(at, Bubie.STATION.get());
+        StationBlockEntity station = helper.getBlockEntity(at);
+        FixedSlot slot = new FixedSlot(station.items(), StationBlockEntity.FUEL, 0, 0);
+        slot.set(new ItemStack(Items.REDSTONE, 4));
+        slot.getItem().setCount(12);
+        slot.setChanged();
+        int count = station.items().getStackInSlot(StationBlockEntity.FUEL).getCount();
+        helper.assertTrue(count == 12, "stacked redstone kept, got " + count);
+        helper.succeed();
     }
 
     /** Energy put in inside a transaction that is given up does not stay. */
