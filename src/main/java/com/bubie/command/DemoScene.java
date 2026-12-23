@@ -147,7 +147,7 @@ public final class DemoScene {
         BlockPos p = at(x, y, z);
         cmd(player, "summon minecraft:text_display " + (p.getX() + 0.5) + " " + p.getY() + " " + (p.getZ() + 0.5)
                 + " {billboard:\"center\",Tags:[\"" + TAG + "\"],background:1711276032,"
-                + "text:'{\"translate\":\"" + key + "\",\"color\":\"#F5BE68\"}'}");
+                + "text:{translate:\"" + key + "\",color:\"#F5BE68\"}}");
     }
 
     private void flatten() {

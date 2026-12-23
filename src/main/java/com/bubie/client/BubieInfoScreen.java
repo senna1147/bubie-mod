@@ -229,7 +229,7 @@ public class BubieInfoScreen extends Screen {
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
         double mouseX = event.x(), mouseY = event.y();
         int button = event.button();
-        if (button == 0 && mouseX >= backX && mouseX < backX + backW && mouseY >= backY && mouseY < backY + backH) {
+        if (button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && mouseX >= backX && mouseX < backX + backW && mouseY >= backY && mouseY < backY + backH) {
             if (minecraft != null) {
                 minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
             }

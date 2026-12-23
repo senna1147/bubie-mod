@@ -112,7 +112,7 @@ public class StationScreen extends AbstractContainerScreen<StationMenu> {
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
         double mouseX = event.x(), mouseY = event.y();
         int button = event.button();
-        if (button == 0) {
+        if (button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
             for (TrackerList.RowHit hit : infoHits) {
                 if (!hit.contains(mouseX, mouseY)) continue;
                 playClick();

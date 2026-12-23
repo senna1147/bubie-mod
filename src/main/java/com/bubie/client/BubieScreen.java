@@ -376,6 +376,7 @@ public class BubieScreen extends AbstractContainerScreen<BubieMenu> {
         if (stage == null || stage.level() != minecraft.level) {
             stage = Bubie.BUBIE_ENTITY.get().create(minecraft.level, net.minecraft.world.entity.EntitySpawnReason.LOAD);
             if (stage == null) return;
+            stage.setId(BubieItemRenderer.DISPLAY_ID);
         }
         stage.showAsItem(bubie.getLook(), job, bubie.getMainHandItem());
         stage.tickCount = (int) (Util.getMillis() / 50L);

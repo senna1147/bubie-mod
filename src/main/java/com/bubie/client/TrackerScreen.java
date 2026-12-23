@@ -167,12 +167,12 @@ public class TrackerScreen extends Screen {
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
         double mouseX = event.x(), mouseY = event.y();
         int button = event.button();
-        if (button == 0 && overFuel(mouseX, mouseY)) {
+        if (button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && overFuel(mouseX, mouseY)) {
             playClick();
             net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new WirelessFuelPayload());
             return true;
         }
-        if (button == 0) {
+        if (button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
             for (TrackerList.RowHit hit : infoHits) {
                 if (!hit.contains(mouseX, mouseY)) continue;
                 playClick();

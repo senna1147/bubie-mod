@@ -39,6 +39,8 @@ import java.util.function.Consumer;
  */
 public final class BubieItemRenderer implements SpecialModelRenderer<BubieItemRenderer.Data> {
     private static final int CACHE = 64;
+    /** The entity id of Bubies that are only drawn (in items and menus): real ones are above 0. */
+    static final int DISPLAY_ID = -1147;
     private static final CameraRenderState CAMERA = new CameraRenderState();
 
     /** What an item holds: its saved look, job and tool (any may be missing on a new Bubie). */
@@ -118,6 +120,7 @@ public final class BubieItemRenderer implements SpecialModelRenderer<BubieItemRe
         if (cached != null) return cached;
         BubieEntity bubie = Bubie.BUBIE_ENTITY.get().create(level, EntitySpawnReason.LOAD);
         if (bubie == null) return null;
+        bubie.setId(DISPLAY_ID); // never added to a level, which would give it one; the renderers ask for it
         Look look = data.look() != null ? Look.load(data.look()) : Look.DEFAULT;
         ItemStack tool = data.tool() != null ? Nbt.parseStack(level.registryAccess(), data.tool()) : ItemStack.EMPTY;
         bubie.showAsItem(look, data.job(), tool);

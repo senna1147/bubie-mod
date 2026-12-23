@@ -78,7 +78,7 @@ public class WirelessFuelScreen extends AbstractContainerScreen<WirelessFuelMenu
 
     @Override
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0 && overBack(event.x(), event.y()) && minecraft != null && minecraft.player != null) {
+        if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && overBack(event.x(), event.y()) && minecraft != null && minecraft.player != null) {
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
             InteractionHand hand = linkedHand();
             minecraft.player.closeContainer();

@@ -54,6 +54,7 @@ public final class OrbitCamera {
 
         Eye(Level level, float eyeHeight) {
             super(net.minecraft.world.entity.EntityTypes.MARKER, level);
+            setId(BubieItemRenderer.DISPLAY_ID); // it is never added to a level, which would give it one
             this.eyeHeight = eyeHeight;
             refreshDimensions();
         }
