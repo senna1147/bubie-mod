@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import com.bubie.fabric.PacketDistributor;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -167,12 +168,12 @@ public class TrackerScreen extends Screen {
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
         double mouseX = event.x(), mouseY = event.y();
         int button = event.button();
-        if (button == 0 && overFuel(mouseX, mouseY)) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT && overFuel(mouseX, mouseY)) {
             playClick();
             com.bubie.fabric.PacketDistributor.sendToServer(new WirelessFuelPayload());
             return true;
         }
-        if (button == 0) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT) {
             for (TrackerList.RowHit hit : infoHits) {
                 if (!hit.contains(mouseX, mouseY)) continue;
                 playClick();

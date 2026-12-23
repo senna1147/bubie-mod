@@ -15,6 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import com.bubie.fabric.PacketDistributor;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -217,7 +218,7 @@ public class WorldViewScreen extends Screen {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         double mx = event.x(), my = event.y();
-        if (event.button() != 0) return super.mouseClicked(event, doubleClick);
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(event, doubleClick);
         if (minusX >= 0 && over(mx, my, minusX, buttonsY)) {
             changeDepth(-1);
             return true;
@@ -244,7 +245,7 @@ public class WorldViewScreen extends Screen {
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
         double mx = event.x(), my = event.y();
-        if (event.button() != 0 || press == Press.NONE) return super.mouseDragged(event, dx, dy);
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT || press == Press.NONE) return super.mouseDragged(event, dx, dy);
         dragged = Math.max(dragged, Math.hypot(mx - pressX, my - pressY));
         if (press == Press.CAMERA && dragged >= CLICK_SLOP) OrbitCamera.rotate(dx, dy);
         if (press == Press.AREA) {
@@ -256,7 +257,7 @@ public class WorldViewScreen extends Screen {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (event.button() != 0 || press == Press.NONE) return super.mouseReleased(event);
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT || press == Press.NONE) return super.mouseReleased(event);
         Press was = press;
         press = Press.NONE;
         if (was == Press.AREA) {

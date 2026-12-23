@@ -6,6 +6,7 @@ import com.bubie.entity.Look;
 import com.bubie.entity.Mode;
 import com.bubie.entity.Status;
 import com.bubie.item.WirelessStationItem;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -154,7 +155,7 @@ public class BubieCamScreen extends Screen {
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
         double mouseX = event.x(), mouseY = event.y();
         int button = event.button();
-        if (button == 0 && mouseX >= btnX() && mouseX < btnX() + BTN && mouseY >= btnY() && mouseY < btnY() + BTN) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT && mouseX >= btnX() && mouseX < btnX() + BTN && mouseY >= btnY() && mouseY < btnY() + BTN) {
             if (minecraft != null) {
                 minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
             }

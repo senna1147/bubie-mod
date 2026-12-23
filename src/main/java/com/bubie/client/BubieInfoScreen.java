@@ -19,6 +19,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import com.bubie.fabric.PacketDistributor;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import javax.annotation.Nullable;
 import java.text.NumberFormat;
@@ -229,7 +230,7 @@ public class BubieInfoScreen extends Screen {
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
         double mouseX = event.x(), mouseY = event.y();
         int button = event.button();
-        if (button == 0 && mouseX >= backX && mouseX < backX + backW && mouseY >= backY && mouseY < backY + backH) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT && mouseX >= backX && mouseX < backX + backW && mouseY >= backY && mouseY < backY + backH) {
             if (minecraft != null) {
                 minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
             }

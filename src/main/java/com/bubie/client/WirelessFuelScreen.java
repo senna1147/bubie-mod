@@ -2,6 +2,7 @@ package com.bubie.client;
 
 import com.bubie.item.WirelessStationItem;
 import com.bubie.menu.WirelessFuelMenu;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -78,7 +79,7 @@ public class WirelessFuelScreen extends AbstractContainerScreen<WirelessFuelMenu
 
     @Override
     public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0 && overBack(event.x(), event.y()) && minecraft != null && minecraft.player != null) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && overBack(event.x(), event.y()) && minecraft != null && minecraft.player != null) {
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
             InteractionHand hand = linkedHand();
             minecraft.player.closeContainer();
