@@ -1,6 +1,6 @@
 # Contribuindo com o Bubie
 
-Bugs e sugestões vão nas [issues](https://github.com/yay99857/bubie-mod/issues). Pull requests são bem-vindos; para
+Bugs e sugestões vão nas [issues](https://github.com/senna1147/bubie-mod/issues). Pull requests são bem-vindos; para
 mudanças grandes, abra uma issue antes para combinar o caminho.
 
 ## Branches
@@ -9,6 +9,14 @@ mudanças grandes, abra uma issue antes para combinar o caminho.
 | `main` | 1.21.1 | NeoForge | 21 |
 | `mc-26.3` | 26.3 | NeoForge | 25 |
 | `forge-1.20.1` | 1.20.1 | Forge | 17 |
+| `fabric-1.21.1` | 1.21.1 | Fabric | 21 |
+| `fabric-26.3` | 26.3 | Fabric | 25 |
+| `fabric-1.20.1` | 1.20.1 | Fabric | 17 |
+
+No máximo três versões do Minecraft ao mesmo tempo: 1.21.1 e 1.20.1 fixas, mais uma vaga para a mais nova (hoje 26.3).
+Para entrar uma, sai uma.
+
+O GitHub Actions compila e roda os GameTests em toda branch, a cada push. PR com teste vermelho não entra.
 
 Todo desenvolvimento começa na `main`. As outras branches recebem a `main` só em versões `X.Y.0` (ou num hotfix de crash
 que também as afete), numa rodada única de port e testes. Abra o PR contra a `main`.

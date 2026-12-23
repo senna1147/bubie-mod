@@ -4,7 +4,7 @@ Bubie is a small CRT robot in a hoodie that lives in your base and does the bori
 
 ![Seven Bubies dressed up in Edit my Bubie](https://media.forgecdn.net/attachments/2376/574/bubie_lineup-png.png)
 
-Available for Minecraft 26.3 and 1.21.1 (NeoForge) and 1.20.1 (Forge).
+Available for Minecraft 26.3 and 1.21.1 (NeoForge or Fabric) and 1.20.1 (Forge or Fabric).
 
 ## Getting started
 
@@ -85,19 +85,21 @@ Drop any music disc in the DJ tab and it puts on **3D glowing DJ headphones**, i
 
 ## Compatibility
 
-No dependencies. It also works with Sophisticated Storage, Functional Storage, Create vaults, Mekanism bins, AE2 (Storage Bus), FE cables (Voltaic Dynamics, Mekanism, Powah, Flux Networks, Pipez), Farmer's Delight, Mystical Agriculture, Jade, JEI and EMI.
+No dependencies on NeoForge and Forge; on Fabric it needs Fabric API. It also works with Sophisticated Storage, Functional Storage, Create vaults, Mekanism bins, AE2 (Storage Bus), FE cables (Voltaic Dynamics, Mekanism, Powah, Flux Networks, Pipez), Farmer's Delight, Mystical Agriculture, Jade, JEI and EMI.
 
 On servers, Bubies break blocks as their owner, so FTB Chunks claims are respected, and FTB Teams teammates can command them.
 
 For a full modpack built around Bubie, see [Bubie Pack](https://www.curseforge.com/minecraft/modpacks/bubie-pack).
 
-| Minecraft | Loader | Bubie |
+| Minecraft | Loaders | Support |
 |---|---|---|
-| 1.21.1 | NeoForge | 3.1.0 |
-| 26.3 | NeoForge | 3.1.0 |
-| 1.20.1 | Forge | 3.1.0 |
+| 1.21.1 | NeoForge, Fabric | Main version: gets everything first |
+| 1.20.1 | Forge, Fabric | Big updates (3.2, 4.0) and serious fixes |
+| 26.3 | NeoForge, Fabric | Big updates (3.2, 4.0) and serious fixes |
 
-Found a bug or have an idea? Open an issue on [GitHub](https://github.com/yay99857/bubie-mod/issues).
+The Builder job needs Base Blueprint, which has no Fabric version, so it is not in the Fabric builds.
+
+Found a bug or have an idea? Open an issue on [GitHub](https://github.com/senna1147/bubie-mod/issues).
 
 ## Português (Brasil)
 
