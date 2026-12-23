@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": [
+    "${mod_authors}"
+  ],
+  "contact": {
+    "sources": "https://github.com/senna1147/bubie-mod",
+    "issues": "https://github.com/senna1147/bubie-mod/issues"
+  },
+  "license": "${mod_license}",
+  "icon": "bubie_logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.bubie.Bubie"
+    ],
+    "client": [
+      "com.bubie.client.BubieClient"
+    ],
+    "jade": [
+      "com.bubie.compat.jade.BubieJadePlugin"
+    ],
+    "fabric-gametest": [
+      "com.bubie.gametest.AccessGameTests",
+      "com.bubie.gametest.AreaGameTests",
+      "com.bubie.gametest.BubieGameTests",
+      "com.bubie.gametest.CourierGameTests",
+      "com.bubie.gametest.DjGameTests",
+      "com.bubie.gametest.DriveGameTests",
+      "com.bubie.gametest.DummyGameTests",
+      "com.bubie.gametest.GuardGameTests",
+      "com.bubie.gametest.JobHatGameTests",
+      "com.bubie.gametest.NoJobGameTests",
+      "com.bubie.gametest.PackCompatGameTests",
+      "com.bubie.gametest.PerfGameTests",
+      "com.bubie.gametest.PickupGameTests",
+      "com.bubie.gametest.SoulGameTests",
+      "com.bubie.gametest.TeamGameTests",
+      "com.bubie.gametest.ToolSwapGameTests",
+      "com.bubie.gametest.TrackerGameTests",
+      "com.bubie.gametest.TunnelGameTests",
+      "com.bubie.gametest.WorldViewGameTests"
+    ]
+  },
+  "mixins": [
+    "bubie.mixins.json"
+  ],
+  "accessWidener": "bubie.accesswidener",
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

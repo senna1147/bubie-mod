@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.bubie.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockMixin",
+    "ItemEntityMixin"
+  ],
+  "client": [
+    "client.GameRendererMixin",
+    "client.KeyMappingMixin",
+    "client.PlayerRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

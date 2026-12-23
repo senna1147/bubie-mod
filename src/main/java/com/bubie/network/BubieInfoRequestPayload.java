@@ -3,14 +3,14 @@ package com.bubie.network;
 import com.bubie.Bubie;
 import com.bubie.data.BubieRegistry;
 import com.bubie.entity.BubieEntity;
+import com.bubie.fabric.IPayloadContext;
+import com.bubie.fabric.PacketDistributor;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import java.util.UUID;
 

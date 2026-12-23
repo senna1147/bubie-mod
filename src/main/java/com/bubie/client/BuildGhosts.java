@@ -1,6 +1,5 @@
 package com.bubie.client;
 
-import com.bubie.Bubie;
 import com.bubie.BubieClientConfig;
 import com.bubie.compat.BlueprintCompat;
 import com.bubie.entity.BubieEntity;
@@ -8,6 +7,7 @@ import com.bubie.entity.JobType;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
@@ -24,12 +24,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -40,7 +34,6 @@ import java.util.Map;
  * block goes there, so the player can build along: the Bubie plans against the world, so a block the player places
  * is one it no longer has to. Needs Base Blueprint 1.4+.
  */
-@EventBusSubscriber(modid = Bubie.MOD_ID, value = Dist.CLIENT)
 public final class BuildGhosts {
     private static final int REFRESH_TICKS = 10, MAX_GHOSTS = 3000;
     private static final double SEE = 64, DRAW = 48;
@@ -60,9 +53,7 @@ public final class BuildGhosts {
     private BuildGhosts() {
     }
 
-    @SubscribeEvent
-    static void onTick(ClientTickEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
+    static void onTick(Minecraft mc) {
         LocalPlayer player = mc.player;
         if (player == null || mc.level == null || !BlueprintCompat.loaded() || !BubieClientConfig.BUILD_GHOSTS.get()) {
             ghosts = Map.of();
@@ -102,14 +93,12 @@ public final class BuildGhosts {
         return null;
     }
 
-    @SubscribeEvent
-    static void onRender(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+    static void onRender(WorldRenderContext context) {
         Map<BlockPos, Ghost> all = ghosts;
         Minecraft mc = Minecraft.getInstance();
         if (all.isEmpty() || mc.level == null) return;
-        Vec3 cam = event.getCamera().getPosition();
-        PoseStack pose = event.getPoseStack();
+        Vec3 cam = context.camera().getPosition();
+        PoseStack pose = context.matrixStack();
         RenderType sheet = Sheets.translucentCullBlockSheet();
         VertexConsumer faded = new Faded(BUFFERS.getBuffer(sheet), ALPHA);
         BlockRenderDispatcher blocks = mc.getBlockRenderer();
@@ -140,13 +129,11 @@ public final class BuildGhosts {
     }
 
     /** Over the crosshair: which block goes in the ghost you aim at, and whose base it is. */
-    @SubscribeEvent
-    static void onHud(RenderGuiEvent.Post event) {
+    static void onHud(GuiGraphics g) {
         BlockPos aim = hovered;
         Ghost ghost = aim == null ? null : ghosts.get(aim);
         Minecraft mc = Minecraft.getInstance();
         if (ghost == null || mc.screen != null || mc.options.hideGui) return;
-        GuiGraphics g = event.getGuiGraphics();
         Component text = Component.translatable("bubie.ghost.place", ghost.block().getName(), ghost.bubie());
         g.drawCenteredString(mc.font, text, g.guiWidth() / 2, g.guiHeight() / 2 - 24, 0xFFF4BF69);
     }

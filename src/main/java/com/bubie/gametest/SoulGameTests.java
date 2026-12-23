@@ -24,12 +24,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Tests for Marco 1 interactions: hand-feeding redstone and shift-spam greetings. */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class SoulGameTests {
     private static final BlockPos SPOT = new BlockPos(4, 1, 4);
 
@@ -244,11 +240,11 @@ public class SoulGameTests {
 
         CompoundTag tag = new CompoundTag();
         bubie.writeBubieData(tag);
-        player.setData(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
+        player.setAttached(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
         helper.assertTrue(com.bubie.entity.BubieBackpack.has(player), "player should report carrying a Bubie");
 
         BubieEntity restored = Bubie.BUBIE_ENTITY.get().create(helper.getLevel());
-        restored.readBubieData(player.getData(com.bubie.entity.BubieBackpack.ATTACHMENT));
+        restored.readBubieData(player.getAttachedOrCreate(com.bubie.entity.BubieBackpack.ATTACHMENT));
         helper.assertTrue(restored.getSavedLook().outfitType() == Outfit.ASTRO
                         && restored.getPersonality() == Personality.ENERGETIC
                         && restored.getEnergy() == 9876,
@@ -265,14 +261,14 @@ public class SoulGameTests {
         bubie.setEnergy(2000);
         CompoundTag tag = new CompoundTag();
         bubie.writeBubieData(tag);
-        player.setData(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
+        player.setAttached(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
         player.getFoodData().setFoodLevel(0);
         player.setHealth(10.0F);
 
         boolean healed = com.bubie.entity.BubieBackpack.trySubtleRegen(player, helper.getLevel().getGameTime() + 500L);
         helper.assertTrue(healed, "Shy backpack should trigger subtle regen when hurt");
         helper.assertTrue(player.getHealth() == 11.0F, "Shy backpack should heal +1 HP (got " + player.getHealth() + ")");
-        helper.assertTrue(player.getData(com.bubie.entity.BubieBackpack.ATTACHMENT).getInt("Energy") < 2000,
+        helper.assertTrue(player.getAttachedOrCreate(com.bubie.entity.BubieBackpack.ATTACHMENT).getInt("Energy") < 2000,
                 "Shy regen should consume a small amount of Bubie energy");
         com.bubie.entity.BubieBackpack.clearPlayerState(player);
         helper.succeed();
@@ -312,14 +308,14 @@ public class SoulGameTests {
         bubie.extra().setItem(1, new ItemStack(Bubie.CHIPS.get(com.bubie.item.ChipType.EFFICIENCY).get()));
         CompoundTag tag = new CompoundTag();
         bubie.writeBubieData(tag);
-        player.setData(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
+        player.setAttached(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
         player.setHealth(3.0F);
 
         boolean triggered = com.bubie.entity.BubieBackpack.tryEmergencySos(player);
         helper.assertTrue(triggered, "Emergency SOS should trigger at 1.5 hearts");
         helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.ABSORPTION),
                 "Emergency SOS should grant Absorption shield");
-        int energyAfter = player.getData(com.bubie.entity.BubieBackpack.ATTACHMENT).getInt("Energy");
+        int energyAfter = player.getAttachedOrCreate(com.bubie.entity.BubieBackpack.ATTACHMENT).getInt("Energy");
         helper.assertTrue(energyAfter > 30000 && energyAfter < 40000,
                 "Efficiency Chip should reduce SOS drain (energyAfter=" + energyAfter + ")");
         com.bubie.entity.BubieBackpack.clearPlayerState(player);
@@ -336,7 +332,7 @@ public class SoulGameTests {
         bubie.insert(new ItemStack(Items.TORCH, 4));
         CompoundTag tag = new CompoundTag();
         bubie.writeBubieData(tag);
-        player.setData(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
+        player.setAttached(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
 
         BlockPos spot = SPOT.east(3);
         BlockPos abs = helper.absolutePos(spot);
@@ -358,7 +354,7 @@ public class SoulGameTests {
         bubie.setEnergy(5000);
         CompoundTag tag = new CompoundTag();
         bubie.writeBubieData(tag);
-        player.setData(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
+        player.setAttached(com.bubie.entity.BubieBackpack.ATTACHMENT, tag);
 
         // Fill every main inventory slot so the player has zero room
         for (int i = 0; i < player.getInventory().items.size(); i++) {
@@ -376,7 +372,7 @@ public class SoulGameTests {
         helper.assertTrue(!drop.isAlive(), "Ground diamond stack should be completely consumed");
 
         BubieEntity restored = Bubie.BUBIE_ENTITY.get().create(helper.getLevel());
-        restored.readBubieData(player.getData(com.bubie.entity.BubieBackpack.ATTACHMENT));
+        restored.readBubieData(player.getAttachedOrCreate(com.bubie.entity.BubieBackpack.ATTACHMENT));
         helper.assertTrue(restored.count(Items.DIAMOND) == 5,
                 "Restored Bubie should hold the 5 overflow diamonds (got " + restored.count(Items.DIAMOND) + ")");
         com.bubie.entity.BubieBackpack.clearPlayerState(player);

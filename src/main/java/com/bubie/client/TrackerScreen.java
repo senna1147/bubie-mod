@@ -1,5 +1,6 @@
 package com.bubie.client;
 
+import com.bubie.fabric.PacketDistributor;
 import com.bubie.item.WirelessStationItem;
 import com.bubie.network.StationBubiesPayload;
 import com.bubie.network.TrackerRequestPayload;
@@ -11,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.HashSet;

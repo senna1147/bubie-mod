@@ -1,27 +1,20 @@
 package com.bubie.command;
 
-import com.bubie.Bubie;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * {@code /bubie demo}: says what the demo does to the world around you; {@code /bubie demo confirm} builds it
  * ({@link DemoScene}). Needs cheats (permission level 2), like other world-changing commands.
  */
-@EventBusSubscriber(modid = Bubie.MOD_ID)
 public final class BubieCommands {
     private BubieCommands() {
     }
 
-    @SubscribeEvent
-    static void register(RegisterCommandsEvent event) {
-        CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("bubie")
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("demo")

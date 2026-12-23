@@ -12,16 +12,12 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * How much server time Bubies cost: 12 of them digging the same field (3 players' worth with the default limit),
  * measured over 30 s. Prints the average per Bubie per tick; fails above 0.5 ms, a tenth of a whole tick's budget
  * for all twelve together being 6 ms.
  */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class PerfGameTests {
     private static final int BUBIES = 12, MEASURE = 600, WARMUP = 40;
 

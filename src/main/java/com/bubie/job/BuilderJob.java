@@ -3,6 +3,7 @@ package com.bubie.job;
 import com.bubie.compat.BlueprintCompat;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.WorkArea;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -12,10 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.BlockSnapshot;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.event.EventHooks;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -131,14 +130,12 @@ public class BuilderJob extends Job {
         ItemStack one = bubie.takeOne(s -> s.is(block.asItem()));
         if (one.isEmpty()) return false;
         FakePlayer player = BlockBreaker.player(bubie, ItemStack.EMPTY);
-        BlockSnapshot snapshot = BlockSnapshot.create(level.dimension(), level, pos);
-        if (!level.setBlock(pos, block.defaultBlockState(), Block.UPDATE_ALL)
-                || EventHooks.onBlockPlace(player, snapshot, Direction.UP)) {
-            snapshot.restore(Block.UPDATE_ALL);
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+        if (!BlockBreaker.mayUse(player, level, hit) || !level.setBlock(pos, block.defaultBlockState(), Block.UPDATE_ALL)) {
             bubie.insert(one);
             return false;
         }
-        SoundType sound = block.defaultBlockState().getSoundType(level, pos, bubie);
+        SoundType sound = block.defaultBlockState().getSoundType();
         level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1) / 2F, sound.getPitch() * 0.8F);
         steps.remove(pos);
         return true;

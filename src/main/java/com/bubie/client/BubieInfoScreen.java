@@ -5,6 +5,7 @@ import com.bubie.entity.JobType;
 import com.bubie.entity.Look;
 import com.bubie.entity.Mode;
 import com.bubie.entity.Status;
+import com.bubie.fabric.PacketDistributor;
 import com.bubie.item.WirelessStationItem;
 import com.bubie.network.BubieInfoPayload;
 import com.bubie.network.BubieInfoRequestPayload;
@@ -18,7 +19,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
 import java.text.NumberFormat;

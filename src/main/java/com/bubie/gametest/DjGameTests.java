@@ -11,12 +11,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The DJ on the server: the disc in its slot, and what clients are told to play. */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class DjGameTests {
     private static BubieEntity dj(GameTestHelper helper) {
         BubieGameTests.floor(helper, Blocks.STONE);

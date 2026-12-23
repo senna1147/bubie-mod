@@ -4,15 +4,13 @@ import com.bubie.Bubie;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.Mode;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.FakePlayerFactory;
 import com.bubie.job.WorldTargets;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.UUID;
 
@@ -20,8 +18,6 @@ import java.util.UUID;
  * Picking a chest, a Station or a work area in the 3D "Show in world" view: the server side ({@link WorldTargets}),
  * with the same rules as the Clipboard and the menu.
  */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class WorldViewGameTests {
     private static final BlockPos AT = new BlockPos(7, 1, 7), CHEST = new BlockPos(2, 1, 2), STATION = new BlockPos(12, 1, 2);
 

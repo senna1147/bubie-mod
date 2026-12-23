@@ -17,12 +17,8 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Bubies working together: the courier, shared targets, and getting stuck. */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class TeamGameTests {
     @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 1200)
     public static void courierEmptiesChestsAndFurnaceOutputs(GameTestHelper helper) {

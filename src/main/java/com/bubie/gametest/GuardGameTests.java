@@ -15,12 +15,8 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The Guard job and the Program Chip that the advanced jobs may need. */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class GuardGameTests {
     @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 600)
     public static void guardFightsTheZombieButNotTheCreeper(GameTestHelper helper) {

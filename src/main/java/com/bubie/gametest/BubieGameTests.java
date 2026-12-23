@@ -23,14 +23,10 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Run with ./gradlew runGameTestServer (exits non-zero when a test fails). Template "field": 16×10×16 of air over stone. */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class BubieGameTests {
-    static final String FIELD = "field";
+    static final String FIELD = "bubie:field";
     static final BlockPos CHEST = new BlockPos(2, 1, 2);
 
     static void floor(GameTestHelper helper, Block block) {
@@ -571,7 +567,7 @@ public class BubieGameTests {
         floor(helper, Blocks.STONE);
         BubieEntity bubie = helper.spawn(Bubie.BUBIE_ENTITY.get(), new BlockPos(7, 1, 7));
         net.minecraft.server.level.ServerPlayer player =
-                net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(helper.getLevel());
+                com.bubie.fabric.FakePlayerFactory.getMinecraft(helper.getLevel());
         float before = bubie.getHealth();
         helper.assertTrue(!bubie.hurt(helper.getLevel().damageSources().playerAttack(player), 100.0F),
                 "a player's sword does nothing");

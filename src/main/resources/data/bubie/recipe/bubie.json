@@ -20,10 +20,13 @@
       "item": "minecraft:black_wool"
     },
     "H": {
-      "type": "neoforge:components",
-      "items": "bubie:hard_drive",
-      "components": {},
-      "strict": true
+      "fabric:type": "fabric:components",
+      "base": {
+        "item": "bubie:hard_drive"
+      },
+      "components": {
+        "!minecraft:container": {}
+      }
     }
   },
   "result": {

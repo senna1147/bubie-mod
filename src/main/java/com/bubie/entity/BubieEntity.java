@@ -12,12 +12,16 @@ import com.bubie.entity.ai.BubieSocialGoal;
 import com.bubie.entity.ai.FollowOwnerGoal;
 import com.bubie.entity.ai.RestGoal;
 import com.bubie.entity.ai.WorkGoal;
+import com.bubie.fabric.Capabilities;
+import com.bubie.fabric.Menus;
+import com.bubie.fabric.Tags;
 import com.bubie.item.BubieItem;
 import com.bubie.item.ChipItem;
 import com.bubie.item.ChipType;
 import com.bubie.item.ClipboardItem;
 import com.bubie.job.JobRunner;
 import com.bubie.menu.BubieMenu;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,12 +38,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -66,9 +70,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.util.FakePlayer;
 
 import javax.annotation.Nullable;
 import java.lang.management.ManagementFactory;
@@ -1322,7 +1323,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
     /** What the fuel slot takes: anything that burns, or any item that stores FE (batteries, pocket accumulators). */
     public static boolean isFuel(ItemStack stack) {
         if (fuelValue(stack) > 0) return true;
-        var energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        var energy = Capabilities.energy(stack);
         return energy != null && energy.canExtract();
     }
 
@@ -1332,7 +1333,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
     private void burnFuel() {
         if (!BubieConfig.REQUIRE_ENERGY.get()) return;
         ItemStack fuel = extra().getItem(FUEL_SLOT);
-        var battery = fuel.getCapability(Capabilities.EnergyStorage.ITEM);
+        var battery = Capabilities.energy(extra(), FUEL_SLOT);
         if (battery != null && battery.canExtract()) {
             int need = Math.min(BATTERY_RATE, getMaxEnergy() - getEnergy());
             int fePer = BubieConfig.FE_PER_ENERGY.get();
@@ -1351,7 +1352,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
         int value = fuelValue(fuel);
         // a block of redstone holds more than a full battery: it goes in once half of it fits
         if (value > 0 && getMaxEnergy() - getEnergy() >= Math.min(value, getMaxEnergy() / 2)) {
-            ItemStack remainder = fuel.getCraftingRemainingItem();
+            ItemStack remainder = fuel.getRecipeRemainder();
             fuel.shrink(1);
             if (fuel.isEmpty() && !remainder.isEmpty()) extra().setItem(FUEL_SLOT, remainder);
             extra().setChanged();
@@ -1591,7 +1592,7 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
             return InteractionResult.CONSUME;
         }
         if (player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(new SimpleMenuProvider(
+            Menus.open(serverPlayer, new SimpleMenuProvider(
                     (id, inv, p) -> new BubieMenu(id, inv, this), getDisplayName()), buf -> buf.writeVarInt(getId()));
         }
         return InteractionResult.CONSUME;

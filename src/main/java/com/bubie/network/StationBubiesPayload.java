@@ -2,6 +2,7 @@ package com.bubie.network;
 
 import com.bubie.Bubie;
 import com.bubie.data.BubieRegistry;
+import com.bubie.fabric.IPayloadContext;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.Utf8String;
@@ -12,7 +13,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import java.util.ArrayList;
 import java.util.List;

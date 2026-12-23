@@ -1,6 +1,5 @@
 package com.bubie.gametest;
 
-import com.bubie.Bubie;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.JobType;
 import net.minecraft.core.BlockPos;
@@ -12,8 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Player report (2.3.2): "sometimes they don't pick up items that are even in front of them".
@@ -27,8 +24,6 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * could.</li>
  * </ol>
  */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class PickupGameTests {
     private static final BlockPos START = new BlockPos(4, 1, 4);
 

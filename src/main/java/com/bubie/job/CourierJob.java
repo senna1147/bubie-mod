@@ -5,6 +5,9 @@ import com.bubie.entity.BubieEntity;
 import com.bubie.entity.CourierMode;
 import com.bubie.entity.JobType;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Capabilities;
+import com.bubie.fabric.IItemHandler;
+import com.bubie.fabric.ItemHandlerHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -17,9 +20,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -122,15 +122,15 @@ public class CourierJob extends Job {
 
     @Nullable
     static IItemHandler source(ServerLevel level, BlockPos pos) {
-        IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.DOWN);
-        return handler != null ? handler : level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null);
+        IItemHandler handler = Capabilities.items(level, pos, Direction.DOWN);
+        return handler != null ? handler : Capabilities.items(level, pos, null);
     }
 
     /** Insert-side capability for sorting destinations (top/null, never bottom extract-only furnace output). */
     @Nullable
     static IItemHandler destinationHandler(ServerLevel level, BlockPos pos) {
-        IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null);
-        return handler != null ? handler : level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.UP);
+        IItemHandler handler = Capabilities.items(level, pos, null);
+        return handler != null ? handler : Capabilities.items(level, pos, Direction.UP);
     }
 
     /** Takes as much as it can carry (and the builder needs) from the container. */
@@ -191,7 +191,7 @@ public class CourierJob extends Job {
             }
         }
         if (need == null) return null;
-        IItemHandler dest = level.getCapability(Capabilities.ItemHandler.BLOCK, chest, null);
+        IItemHandler dest = Capabilities.items(level, chest, null);
         if (dest != null) {
             for (int slot = 0; slot < dest.getSlots(); slot++) {
                 ItemStack s = dest.getStackInSlot(slot);

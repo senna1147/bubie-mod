@@ -6,6 +6,7 @@ import com.bubie.entity.JobType;
 import com.bubie.entity.MineMode;
 import com.bubie.entity.Status;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.FakePlayerFactory;
 import com.bubie.job.TunnelPlan;
 import com.bubie.job.WorldTargets;
 import com.mojang.authlib.GameProfile;
@@ -17,15 +18,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.UUID;
 
 /** The Miner's branch tunnel: its plan in each direction, the direction drawn in the 3D view, and digging it. */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class TunnelGameTests {
     /** 10 long on X, 5 wide on Z, at Y 0. */
     private static final WorkArea AREA = WorkArea.of(new BlockPos(0, 0, 0), new BlockPos(9, 1, 4));

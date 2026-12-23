@@ -1,8 +1,8 @@
 package com.bubie.client;
 
-import com.bubie.Bubie;
 import com.bubie.entity.BubieBackpack;
 import com.bubie.entity.BubieEntity;
+import com.bubie.fabric.PacketDistributor;
 import com.bubie.network.CarryBubiePayload;
 import com.bubie.network.PetBubiePayload;
 import net.minecraft.client.Minecraft;
@@ -11,36 +11,21 @@ import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Client key handlers:
  * - Hold Alt+B ("show my Bubies") to outline your Bubies through walls.
  * - Press P ("pet Bubie") while looking at a nearby Bubie to pet it with an empty hand.
  */
-@EventBusSubscriber(modid = Bubie.MOD_ID, value = Dist.CLIENT)
 public final class HighlightKey {
     private HighlightKey() {
     }
 
-    @SubscribeEvent
-    static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
-        BubieBackpack.clearClientViews();
-    }
-
-    @SubscribeEvent
-    static void onTick(ClientTickEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
-        boolean held = mc.player != null && mc.screen == null && ClientSetup.HIGHLIGHT.isDown();
+    static void onTick(Minecraft mc) {
+        boolean held = mc.player != null && mc.screen == null && Keys.isDown(ClientSetup.HIGHLIGHT);
         BubieEntity.highlightFor = held ? mc.player.getUUID() : null;
 
-        while (ClientSetup.PET.consumeClick()) {
-            if (mc.player == null || mc.level == null || mc.screen != null) continue;
+        if (Keys.consumeClick(ClientSetup.PET) && mc.player != null && mc.level != null) {
             BubieEntity target = findLookedAtBubie(mc);
             if (target != null) {
                 mc.player.swing(InteractionHand.MAIN_HAND);
@@ -48,8 +33,7 @@ public final class HighlightKey {
             }
         }
 
-        while (ClientSetup.CARRY.consumeClick()) {
-            if (mc.player == null || mc.level == null || mc.screen != null) continue;
+        if (Keys.consumeClick(ClientSetup.CARRY) && mc.player != null && mc.level != null) {
             if (BubieBackpack.clientView(mc.player.getId()) != null) {
                 mc.player.swing(InteractionHand.MAIN_HAND);
                 PacketDistributor.sendToServer(new CarryBubiePayload(-1));

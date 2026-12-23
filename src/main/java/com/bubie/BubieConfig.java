@@ -1,9 +1,10 @@
 package com.bubie;
 
+import com.bubie.fabric.ModConfigSpec;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.MinecraftServer;
-import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Server config (world/serverconfig/bubie-server.toml): balance and limits. */
+/** Server config (config/bubie-server.toml): balance and limits. A server sends its values to the players who join. */
 public final class BubieConfig {
     public static final ModConfigSpec SPEC;
 
@@ -57,6 +58,11 @@ public final class BubieConfig {
     }
 
     private BubieConfig() {
+    }
+
+    /** Reads the file: as the game starts, before each world and on {@code /reload}. */
+    public static void load() {
+        SPEC.load(FabricLoader.getInstance().getConfigDir().resolve("bubie-server.toml"));
     }
 
     /** How many Bubies one player may have switched on in this world. */

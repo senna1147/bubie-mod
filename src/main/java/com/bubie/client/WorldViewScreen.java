@@ -2,6 +2,7 @@ package com.bubie.client;
 
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.PacketDistributor;
 import com.bubie.job.TunnelPlan;
 import com.bubie.job.WorldTargets;
 import com.bubie.network.PickAreaPayload;
@@ -13,7 +14,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
 import java.util.List;

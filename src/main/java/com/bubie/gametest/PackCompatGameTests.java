@@ -6,6 +6,10 @@ import com.bubie.entity.BubieEntity;
 import com.bubie.entity.JobType;
 import com.bubie.entity.Mode;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Capabilities;
+import com.bubie.fabric.IEnergyStorage;
+import com.bubie.fabric.IItemHandler;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,12 +23,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.energy.IEnergyStorage;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-import net.neoforged.neoforge.items.IItemHandler;
 
 import static com.bubie.gametest.BubieGameTests.FIELD;
 import static com.bubie.gametest.BubieGameTests.floor;
@@ -34,8 +32,6 @@ import static com.bubie.gametest.BubieGameTests.floor;
  * mines, power for its station. A test whose mod is missing passes at once, so these run in any setup; to really
  * exercise them, run tools/prepare-pack-test.sh and ./gradlew runPackGameTest.
  */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class PackCompatGameTests {
     private static final BlockPos BOX = new BlockPos(2, 1, 2);
 
@@ -48,13 +44,13 @@ public class PackCompatGameTests {
     }
 
     private static boolean skip(GameTestHelper helper, String mod) {
-        if (ModList.get().isLoaded(mod)) return false;
+        if (FabricLoader.getInstance().isModLoaded(mod)) return false;
         helper.succeed();
         return true;
     }
 
     private static int count(GameTestHelper helper, BlockPos rel, Item item) {
-        IItemHandler handler = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(rel), null);
+        IItemHandler handler = Capabilities.items(helper.getLevel(), helper.absolutePos(rel), null);
         int n = 0;
         if (handler != null) {
             for (int i = 0; i < handler.getSlots(); i++) if (handler.getStackInSlot(i).is(item)) n += handler.getStackInSlot(i).getCount();
@@ -77,7 +73,7 @@ public class PackCompatGameTests {
         // storage out of order, with a gap, so a sort has work to do
         bubie.storage().setItem(3, new ItemStack(Items.DIRT, 10));
         bubie.storage().setItem(5, new ItemStack(Items.COBBLESTONE, 7));
-        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(helper.getLevel());
+        var player = com.bubie.fabric.FakePlayerFactory.getMinecraft(helper.getLevel());
         var menu = new com.bubie.menu.BubieMenu(1, player.getInventory(), bubie);
         player.containerMenu = menu;
         try {
@@ -122,7 +118,7 @@ public class PackCompatGameTests {
         BubieEntity bubie = helper.spawn(Bubie.BUBIE_ENTITY.get(), new BlockPos(5, 1, 5));
         bubie.setEnergy(40000);
         ItemStack tool = new ItemStack(item("mekanism:atomic_disassembler"));
-        IEnergyStorage energy = tool.getCapability(Capabilities.EnergyStorage.ITEM);
+        IEnergyStorage energy = Capabilities.energy(tool);
         helper.assertTrue(energy != null && energy.getEnergyStored() == 0, "a new disassembler starts empty");
         bubie.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, tool);
         bubie.setJob(JobType.QUARRY);
@@ -232,7 +228,7 @@ public class PackCompatGameTests {
         floor(helper, Blocks.STONE);
         BlockPos station = new BlockPos(7, 1, 7);
         helper.setBlock(station, Bubie.STATION.get());
-        IEnergyStorage energy = helper.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, helper.absolutePos(station), Direction.UP);
+        IEnergyStorage energy = Capabilities.energy(helper.getLevel(), helper.absolutePos(station), Direction.UP);
         helper.assertTrue(energy != null && energy.canReceive(), "the station takes FE");
         int got = 0;
         for (int i = 0; i < 50; i++) got += energy.receiveEnergy(100_000, false); // a cable pushes every tick
@@ -254,10 +250,10 @@ public class PackCompatGameTests {
         floor(helper, Blocks.STONE);
         BlockPos pos = new BlockPos(7, 1, 7);
         helper.setBlock(pos, Bubie.STATION.get());
-        IItemHandler handler = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(pos), Direction.UP);
+        IItemHandler handler = Capabilities.items(helper.getLevel(), helper.absolutePos(pos), Direction.UP);
         helper.assertTrue(handler != null, "the station has an item handler");
-        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(handler, new ItemStack(Items.REDSTONE, 10), false);
-        net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(handler, new ItemStack(Items.OAK_LOG, 10), false);
+        com.bubie.fabric.ItemHandlerHelper.insertItemStacked(handler, new ItemStack(Items.REDSTONE, 10), false);
+        com.bubie.fabric.ItemHandlerHelper.insertItemStacked(handler, new ItemStack(Items.OAK_LOG, 10), false);
         StationBlockEntity station = helper.getBlockEntity(pos);
         helper.assertTrue(station.items().getStackInSlot(StationBlockEntity.FUEL).is(Items.REDSTONE), "redstone in the fuel slot");
         helper.assertTrue(handler.extractItem(0, 1, true).isEmpty(), "fuel can't be pulled out by pipes");
@@ -270,7 +266,7 @@ public class PackCompatGameTests {
     /** Mods that capture mobs (Ender IO soul vials and others) must leave Bubies alone. */
     @GameTest(template = FIELD, timeoutTicks = 20)
     public static void cannotBeCaptured(GameTestHelper helper) {
-        helper.assertTrue(Bubie.BUBIE_ENTITY.get().is(net.neoforged.neoforge.common.Tags.EntityTypes.CAPTURING_NOT_SUPPORTED),
+        helper.assertTrue(Bubie.BUBIE_ENTITY.get().is(com.bubie.fabric.Tags.EntityTypes.CAPTURING_NOT_SUPPORTED),
                 "bubie:bubie is in #c:capturing_not_supported");
         helper.succeed();
     }
@@ -280,7 +276,7 @@ public class PackCompatGameTests {
         if (skip(helper, mod)) return;
         floor(helper, Blocks.STONE);
         ItemStack stack = new ItemStack(item(battery));
-        IEnergyStorage cell = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        IEnergyStorage cell = Capabilities.energy(stack);
         helper.assertTrue(cell != null, battery + " stores FE");
         for (int i = 0; i < 200 && cell.getEnergyStored() < cell.getMaxEnergyStored(); i++) cell.receiveEnergy(Integer.MAX_VALUE, false);
         int full = cell.getEnergyStored();
@@ -292,7 +288,7 @@ public class PackCompatGameTests {
         helper.assertTrue(BubieEntity.isFuel(stack), "the fuel slot takes " + battery);
         helper.succeedWhen(() -> {
             ItemStack in = bubie.extra().getItem(BubieEntity.FUEL_SLOT);
-            IEnergyStorage now = in.getCapability(Capabilities.EnergyStorage.ITEM);
+            IEnergyStorage now = Capabilities.energy(in);
             helper.assertTrue(in.is(item(battery)), "the battery stays in the slot");
             helper.assertTrue(bubie.getEnergy() > 0, "charged from the battery, energy " + bubie.getEnergy());
             helper.assertTrue(now != null && now.getEnergyStored() < full, "the battery gave FE");

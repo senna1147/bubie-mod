@@ -2,13 +2,13 @@ package com.bubie.job;
 
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Tags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.Tags;
 
 import javax.annotation.Nullable;
 import java.util.Map;

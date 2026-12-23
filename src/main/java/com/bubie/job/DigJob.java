@@ -3,6 +3,7 @@ package com.bubie.job;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.DigFilter;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Tags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -10,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BrushableBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.Tags;
 
 /** Digger: sand, gravel, dirt and clay in the area, layer by layer from the top (filters in the menu). */
 public class DigJob extends Job {

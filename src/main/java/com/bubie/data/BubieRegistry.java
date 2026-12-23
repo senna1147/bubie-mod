@@ -95,7 +95,7 @@ public class BubieRegistry extends SavedData {
 
     public static BubieRegistry get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
-                new SavedData.Factory<>(BubieRegistry::new, BubieRegistry::load), NAME);
+                new SavedData.Factory<>(BubieRegistry::new, BubieRegistry::load, null), NAME);
     }
 
     public int count(UUID owner) {

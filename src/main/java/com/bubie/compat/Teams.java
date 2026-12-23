@@ -1,6 +1,6 @@
 package com.bubie.compat;
 
-import net.neoforged.fml.ModList;
+import net.fabricmc.loader.api.FabricLoader;
 
 import java.lang.reflect.Method;
 import java.util.UUID;
@@ -14,7 +14,7 @@ public final class Teams {
     }
 
     public static boolean sameTeam(UUID a, UUID b) {
-        if (broken || a == null || b == null || !ModList.get().isLoaded("ftbteams")) return false;
+        if (broken || a == null || b == null || !FabricLoader.getInstance().isModLoaded("ftbteams")) return false;
         try {
             if (!ready) {
                 Class<?> cls = Class.forName("dev.ftb.mods.ftbteams.api.FTBTeamsAPI");

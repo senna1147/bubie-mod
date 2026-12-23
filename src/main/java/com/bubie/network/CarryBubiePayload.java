@@ -3,13 +3,13 @@ package com.bubie.network;
 import com.bubie.Bubie;
 import com.bubie.entity.BubieBackpack;
 import com.bubie.entity.BubieEntity;
+import com.bubie.fabric.IPayloadContext;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Client to server: pick up a Bubie onto the player's back (entityId >= 0) or put down the carried one (-1). */
 public record CarryBubiePayload(int entityId) implements CustomPacketPayload {

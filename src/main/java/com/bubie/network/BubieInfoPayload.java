@@ -4,6 +4,7 @@ import com.bubie.Bubie;
 import com.bubie.data.BubieRegistry;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.Mode;
+import com.bubie.fabric.IPayloadContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.Utf8String;
@@ -11,7 +12,6 @@ import net.minecraft.network.VarInt;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;

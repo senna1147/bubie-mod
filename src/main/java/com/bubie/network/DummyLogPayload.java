@@ -2,10 +2,10 @@ package com.bubie.network;
 
 import com.bubie.Bubie;
 import com.bubie.entity.DamageLog;
+import com.bubie.fabric.IPayloadContext;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import java.util.List;
 

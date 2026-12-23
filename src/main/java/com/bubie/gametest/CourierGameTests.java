@@ -15,12 +15,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The Courier's two modes: emptying the area into its chest (GATHER) and filing its chest into the area (SORT). */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class CourierGameTests {
 
     @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 2400)

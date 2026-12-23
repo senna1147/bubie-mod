@@ -1,18 +1,13 @@
 package com.bubie.gametest;
 
-import com.bubie.Bubie;
 import com.bubie.entity.Look;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.io.DataInputStream;
 import java.io.InputStream;
 
 /** The profession hat: the look flag that turns it off, and its atlas. */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class JobHatGameTests {
 
     /**

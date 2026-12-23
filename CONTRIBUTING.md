@@ -9,9 +9,18 @@ mudanças grandes, abra uma issue antes para combinar o caminho.
 | `main` | 1.21.1 | NeoForge | 21 |
 | `mc-26.3` | 26.3 | NeoForge | 25 |
 | `forge-1.20.1` | 1.20.1 | Forge | 17 |
+| `fabric-1.21.1` | 1.21.1 | Fabric | 21 |
 
 Todo desenvolvimento começa na `main`. As outras branches recebem a `main` só em versões `X.Y.0` (ou num hotfix de crash
 que também as afete), numa rodada única de port e testes. Abra o PR contra a `main`.
+
+## O port Fabric (`fabric-1.21.1`)
+- `com.bubie.fabric` tem as mesmas classes que a `main` usa do NeoForge (`IItemHandler`, `DeferredRegister`,
+  `ModConfigSpec`, `PacketDistributor`...), feitas sobre a Fabric API. Ao trazer a `main`, quase sempre basta trocar o import.
+- Eventos são registrados em `Bubie`, `BubieEvents` e `BubieClient`; o que a Fabric API não cobre está em `com.bubie.mixin`.
+- A única dependência obrigatória é a Fabric API. A API de energia (Team Reborn Energy) vai dentro do jar.
+- O Construtor fica fora da lista de trabalhos: o Base Blueprint não tem versão Fabric (veja `BlueprintCompat`).
+- `-PnoJade` compila sem a integração com o Jade.
 
 ## Regras do código
 - **Nenhuma dependência obrigatória.** O Bubie roda em Minecraft vanilla. Jade, Base Blueprint, FTB Teams, FTB Chunks e
