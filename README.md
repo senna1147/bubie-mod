@@ -143,7 +143,7 @@ Fundição (minérios saem em barra) e Eficiência (−40% de energia). Chips ig
 ## Desenvolvimento
 | Comando | O que faz |
 |---|---|
-| `./gradlew build` | Gera `build/libs/bubie-forge-1.20.1-<versão>.jar` |
+| `./gradlew build` | Gera `build/libs/bubie-<loader>-<minecraft>-<versão>.jar` |
 | `./gradlew runClient` | Abre o jogo com o mod |
 
 | `./gradlew runGameTestServer` | Roda os testes de jogo (lenhador, fazendeiro, escavador, pedreira com água, minerador veio e túnel, ferramenta errada, desligar, combustível) |
