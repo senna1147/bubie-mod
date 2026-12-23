@@ -24,6 +24,7 @@ import com.bubie.menu.WirelessFuelMenu;
 import com.bubie.network.BubieNetwork;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -102,7 +103,7 @@ public class Bubie implements ModInitializer {
     public static final Supplier<MenuType<WirelessFuelMenu>> WIRELESS_FUEL_MENU = MENUS.register("wireless_fuel",
             () -> Menus.create(WirelessFuelMenu::fromNetwork));
 
-    public static final Supplier<CreativeModeTab> TAB = TABS.register("bubie", () -> CreativeModeTab.builder()
+    public static final Supplier<CreativeModeTab> TAB = TABS.register("bubie", () -> FabricItemGroup.builder()
             .title(Component.translatable("itemGroup.bubie"))
             .icon(() -> new ItemStack(BUBIE_ITEM.get()))
             .displayItems((params, out) -> {

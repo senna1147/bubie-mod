@@ -1705,12 +1705,21 @@ public class BubieEntity extends PathfinderMob implements OwnableEntity {
             super.actuallyHurt(source, amount);
             return;
         }
-        float health = getHealth();
+        float health = askedHealth = getHealth();
         super.actuallyHurt(source, amount);
-        // the container has the full damage; health stops at 0, so a hit bigger than its health would read short
-        float landed = damageContainers.isEmpty() ? health - getHealth() : damageContainers.peek().getNewDamage();
+        // what the game asked for, not what it got: health stops at 0, so a hit bigger than its health would read short
+        float landed = health - askedHealth;
         setHealth(getMaxHealth());
         logHit(source, amount, Math.max(0.0F, landed));
+    }
+
+    /** The health last asked for, before it is kept between 0 and the maximum. */
+    private float askedHealth;
+
+    @Override
+    public void setHealth(float health) {
+        askedHealth = health;
+        super.setHealth(health);
     }
 
     private void logHit(DamageSource source, float raw, float landed) {
