@@ -32,6 +32,7 @@
       "com.bubie.gametest.DjGameTests",
       "com.bubie.gametest.DriveGameTests",
       "com.bubie.gametest.DummyGameTests",
+      "com.bubie.gametest.FabricGameTests",
       "com.bubie.gametest.GuardGameTests",
       "com.bubie.gametest.JobHatGameTests",
       "com.bubie.gametest.NoJobGameTests",
