@@ -8,10 +8,10 @@
   ],
   "key": {
     "C": {
-      "tag": "forge:ingots/copper"
+      "tag": "c:copper_ingots"
     },
     "G": {
-      "tag": "forge:glass_panes"
+      "tag": "c:glass_panes"
     },
     "R": {
       "item": "minecraft:redstone"
@@ -20,7 +20,7 @@
       "item": "minecraft:black_wool"
     },
     "H": {
-      "type": "bubie:empty_drive"
+      "fabric:type": "bubie:empty_drive"
     }
   },
   "result": {

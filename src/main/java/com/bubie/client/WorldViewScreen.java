@@ -2,6 +2,7 @@ package com.bubie.client;
 
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.PacketDistributor;
 import com.bubie.job.TunnelPlan;
 import com.bubie.job.WorldTargets;
 import com.bubie.network.PickAreaPayload;

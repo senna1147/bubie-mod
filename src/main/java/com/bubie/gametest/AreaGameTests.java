@@ -16,12 +16,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** Working without a marked area: around the chest (or Station), with the radius from the menu. */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class AreaGameTests {
     @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 1600)
     public static void lumberjackFindsTheTreesAroundItsChest(GameTestHelper helper) {

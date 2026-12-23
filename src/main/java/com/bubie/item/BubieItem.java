@@ -36,17 +36,6 @@ import java.util.List;
  * Click the ground to switch it on; it keeps its inventory, tool, chips, job and area in between.
  */
 public class BubieItem extends Item {
-    /** The item draws the Bubie folded into it, in 3D (see {@link com.bubie.client.BubieItemRenderer}). */
-    @Override
-    public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
-        consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
-            @Override
-            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                return com.bubie.client.BubieItemRenderer.get();
-            }
-        });
-    }
-
     private static final String KEY = "Bubie";
 
     public BubieItem(Properties properties) {

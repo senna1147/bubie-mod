@@ -18,7 +18,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-import net.minecraftforge.network.PacketDistributor;
+import com.bubie.fabric.PacketDistributor;
 
 import javax.annotation.Nullable;
 

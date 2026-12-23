@@ -1,6 +1,5 @@
 package com.bubie.gametest;
 
-import com.bubie.Bubie;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.JobType;
 import net.minecraft.core.BlockPos;
@@ -12,8 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Player report (2.3.2): "sometimes they don't pick up items that are even in front of them".
@@ -27,8 +24,6 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
  * could.</li>
  * </ol>
  */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class PickupGameTests {
     private static final BlockPos START = new BlockPos(4, 1, 4);
 
@@ -56,7 +51,7 @@ public class PickupGameTests {
     }
 
     /** 2.3.2: stands 1.5 blocks from the diamond, never gets it, gives up after 200 ticks. Now: takes it at once. */
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 300)
+    @GameTest(template = BubieGameTests.FIELD, batch = "pickup", timeoutTicks = 300)
     public static void dropRightInFrontIsTaken(GameTestHelper helper) {
         BubieEntity bubie = collector(helper);
         hold(bubie, true); // where the path to the drop stops: no step closer
@@ -68,7 +63,7 @@ public class PickupGameTests {
     }
 
     /** 2.3.2: a drop it once gave up on is ignored forever. Now: tried again 30 s later. */
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 1200)
+    @GameTest(template = BubieGameTests.FIELD, batch = "pickup", timeoutTicks = 1200)
     public static void dropItGaveUpOnIsTriedAgain(GameTestHelper helper) {
         BubieEntity bubie = collector(helper);
         hold(bubie, true); // it cannot get there: it gives up after 200 ticks

@@ -8,19 +8,19 @@
   ],
   "key": {
     "C": {
-      "tag": "forge:ingots/copper"
+      "tag": "c:copper_ingots"
     },
     "G": {
-      "tag": "forge:glass_panes"
+      "tag": "c:glass_panes"
     },
     "R": {
       "item": "minecraft:redstone"
     },
     "H": {
-      "tag": "forge:chests/wooden"
+      "item": "minecraft:chest"
     },
     "I": {
-      "tag": "forge:ingots/iron"
+      "tag": "c:iron_ingots"
     }
   },
   "result": {

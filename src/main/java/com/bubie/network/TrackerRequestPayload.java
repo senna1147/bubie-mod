@@ -4,7 +4,7 @@ import com.bubie.Bubie;
 import com.bubie.item.WirelessStationItem;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import com.bubie.fabric.NetworkEvent;
 
 import java.util.function.Supplier;
 

@@ -1,27 +1,29 @@
 package com.bubie;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.bubie.fabric.ModConfigSpec;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.server.MinecraftServer;
 
-/** Server config (world/serverconfig/bubie-server.toml): balance and limits. */
+/** Server config (config/bubie-server.toml): balance and limits. A server sends its values to the players who join. */
 public final class BubieConfig {
-    public static final ForgeConfigSpec SPEC;
+    public static final ModConfigSpec SPEC;
 
-    public static final ForgeConfigSpec.IntValue MAX_PER_PLAYER;
-    public static final ForgeConfigSpec.IntValue MAX_PER_PLAYER_SINGLEPLAYER;
-    public static final ForgeConfigSpec.BooleanValue REQUIRE_ENERGY;
-    public static final ForgeConfigSpec.IntValue MAX_ENERGY;
-    public static final ForgeConfigSpec.IntValue REDSTONE_ENERGY;
-    public static final ForgeConfigSpec.IntValue FE_PER_ENERGY;
-    public static final ForgeConfigSpec.DoubleValue BREAK_SPEED;
-    public static final ForgeConfigSpec.IntValue AREA_SIZE;
-    public static final ForgeConfigSpec.IntValue SCAN_PER_TICK;
-    public static final ForgeConfigSpec.BooleanValue STATION_LOADS_CHUNKS;
-    public static final ForgeConfigSpec.BooleanValue TELEPORT_WHEN_STUCK;
-    public static final ForgeConfigSpec.IntValue HOME_RADIUS;
-    public static final ForgeConfigSpec.BooleanValue ADVANCED_JOBS_NEED_CHIP;
+    public static final ModConfigSpec.IntValue MAX_PER_PLAYER;
+    public static final ModConfigSpec.IntValue MAX_PER_PLAYER_SINGLEPLAYER;
+    public static final ModConfigSpec.BooleanValue REQUIRE_ENERGY;
+    public static final ModConfigSpec.IntValue MAX_ENERGY;
+    public static final ModConfigSpec.IntValue REDSTONE_ENERGY;
+    public static final ModConfigSpec.IntValue FE_PER_ENERGY;
+    public static final ModConfigSpec.DoubleValue BREAK_SPEED;
+    public static final ModConfigSpec.IntValue AREA_SIZE;
+    public static final ModConfigSpec.IntValue SCAN_PER_TICK;
+    public static final ModConfigSpec.BooleanValue STATION_LOADS_CHUNKS;
+    public static final ModConfigSpec.BooleanValue TELEPORT_WHEN_STUCK;
+    public static final ModConfigSpec.IntValue HOME_RADIUS;
+    public static final ModConfigSpec.BooleanValue ADVANCED_JOBS_NEED_CHIP;
 
     static {
-        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         MAX_PER_PLAYER = b.comment("How many Bubies each player can have placed in the world at once, on a dedicated server.")
                 .defineInRange("maxPerPlayer", 3, 1, 64);
         MAX_PER_PLAYER_SINGLEPLAYER = b.comment("The same limit in a singleplayer world (also while it is open to LAN),",
@@ -56,6 +58,11 @@ public final class BubieConfig {
     }
 
     private BubieConfig() {
+    }
+
+    /** Reads the file: as the game starts, before each world and on {@code /reload}. */
+    public static void load() {
+        SPEC.load(FabricLoader.getInstance().getConfigDir().resolve("bubie-server.toml"));
     }
 
     /** How many Bubies one player may have switched on in this world. */

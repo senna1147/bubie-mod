@@ -8,16 +8,16 @@
   ],
   "key": {
     "Q": {
-      "tag": "forge:gems/quartz"
+      "tag": "c:quartz"
     },
     "G": {
-      "tag": "forge:ingots/gold"
+      "tag": "c:gold_ingots"
     },
     "R": {
       "item": "minecraft:redstone"
     },
     "D": {
-      "tag": "forge:gems/diamond"
+      "tag": "c:diamonds"
     }
   },
   "result": {

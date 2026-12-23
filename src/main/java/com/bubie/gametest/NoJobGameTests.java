@@ -8,12 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** A new Bubie has no job: it only follows or stays until one is picked in its menu. */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class NoJobGameTests {
     private static BubieEntity spawn(GameTestHelper helper) {
         BubieGameTests.floor(helper, Blocks.STONE);

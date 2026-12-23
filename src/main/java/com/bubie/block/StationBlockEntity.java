@@ -3,7 +3,13 @@ package com.bubie.block;
 import com.bubie.Bubie;
 import com.bubie.BubieConfig;
 import com.bubie.entity.BubieEntity;
+import com.bubie.fabric.Capabilities;
+import com.bubie.fabric.EnergyStorage;
+import com.bubie.fabric.IItemHandler;
+import com.bubie.fabric.ItemStackHandler;
 import com.bubie.menu.StationMenu;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -21,13 +27,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.EnergyStorage;
-import net.minecraftforge.energy.IEnergyStorage;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemStackHandler;
 
 import javax.annotation.Nullable;
 
@@ -88,17 +87,25 @@ public class StationBlockEntity extends BlockEntity implements MenuProvider {
             return items.isItemValid(real(slot), stack);
         }
     };
-    /** Accepts FE from cables; only the station itself spends it. */
+    /** The same slots, in the same order, for Fabric's Transfer API. */
+    private final Storage<ItemVariant> itemStorage = Capabilities.storage(items, pipeOrder(), FUEL);
+
+    private static int[] pipeOrder() {
+        int[] order = new int[STORAGE + 1];
+        order[0] = FUEL;
+        for (int i = 1; i <= STORAGE; i++) order[i] = i - 1;
+        return order;
+    }
+
+    /** Accepts energy from cables; only the station itself spends it. */
     private final class StationEnergy extends EnergyStorage {
         StationEnergy() {
             super(FE_CAPACITY, 4000, 0);
         }
 
         @Override
-        public int receiveEnergy(int amount, boolean simulate) {
-            int got = super.receiveEnergy(amount, simulate);
-            if (got > 0 && !simulate) setChanged();
-            return got;
+        protected void onEnergyChanged() {
+            setChanged();
         }
 
         void use(int amount) {
@@ -116,8 +123,6 @@ public class StationBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     private final StationEnergy energy = new StationEnergy();
-    private LazyOptional<IItemHandler> storageCap = LazyOptional.of(() -> storage);
-    private LazyOptional<IEnergyStorage> energyCap = LazyOptional.of(() -> energy);
     /** Bubie energy already paid for with burnt fuel. */
     private int fuelBuffer;
     private boolean chunksLoaded;
@@ -160,6 +165,10 @@ public class StationBlockEntity extends BlockEntity implements MenuProvider {
 
     public IItemHandler storageHandler() {
         return storage;
+    }
+
+    public Storage<ItemVariant> itemStorage() {
+        return itemStorage;
     }
 
     public EnergyStorage energy() {
@@ -216,7 +225,7 @@ public class StationBlockEntity extends BlockEntity implements MenuProvider {
         if (burn <= 0) return;
         long feGain = (long) burn * fePer;
         if (space < Math.min(feGain, FE_CAPACITY / 2)) return;
-        ItemStack remainder = fuel.getCraftingRemainingItem();
+        ItemStack remainder = fuel.getRecipeRemainder();
         items.extractItem(FUEL, 1, false);
         if (items.getStackInSlot(FUEL).isEmpty() && !remainder.isEmpty()) items.setStackInSlot(FUEL, remainder);
         fuelBuffer += burn;
@@ -246,7 +255,7 @@ public class StationBlockEntity extends BlockEntity implements MenuProvider {
             ItemStack fuel = items.getStackInSlot(FUEL);
             int burn = com.bubie.entity.BubieEntity.fuelValue(fuel);
             if (burn > 0) {
-                ItemStack remainder = fuel.getCraftingRemainingItem();
+                ItemStack remainder = fuel.getRecipeRemainder();
                 items.extractItem(FUEL, 1, false);
                 if (items.getStackInSlot(FUEL).isEmpty() && !remainder.isEmpty()) items.setStackInSlot(FUEL, remainder);
                 fuelBuffer += burn;
@@ -257,28 +266,6 @@ public class StationBlockEntity extends BlockEntity implements MenuProvider {
         }
         if (given > 0) setChanged();
         return given;
-    }
-
-    /** Pipes, hoppers and cables, on every side: the storage (fuel slot first) and the FE buffer. */
-    @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
-        if (cap == ForgeCapabilities.ITEM_HANDLER) return storageCap.cast();
-        if (cap == ForgeCapabilities.ENERGY) return energyCap.cast();
-        return super.getCapability(cap, side);
-    }
-
-    @Override
-    public void invalidateCaps() {
-        super.invalidateCaps();
-        storageCap.invalidate();
-        energyCap.invalidate();
-    }
-
-    @Override
-    public void reviveCaps() {
-        super.reviveCaps();
-        storageCap = LazyOptional.of(() -> storage);
-        energyCap = LazyOptional.of(() -> energy);
     }
 
     @Override

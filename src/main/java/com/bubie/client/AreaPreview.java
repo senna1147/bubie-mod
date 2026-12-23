@@ -1,6 +1,5 @@
 package com.bubie.client;
 
-import com.bubie.Bubie;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.WorkArea;
 import com.bubie.item.ClipboardItem;
@@ -11,6 +10,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -22,10 +22,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
 
 import javax.annotation.Nullable;
 import java.util.OptionalDouble;
@@ -35,7 +31,6 @@ import java.util.OptionalDouble;
  * areas of your Bubies nearby; and for ten seconds after "Show in world" in a Bubie menu, that Bubie area (all the
  * while in its 3D view, plus the block under the mouse).
  */
-@Mod.EventBusSubscriber(modid = Bubie.MOD_ID, value = Dist.CLIENT)
 public final class AreaPreview {
     // Own buffer, flushed right here: Sodium and Iris wrap the shared one and may never draw lines put in it.
     private static final MultiBufferSource.BufferSource BUFFERS = MultiBufferSource.immediate(new BufferBuilder(1 << 16));
@@ -52,17 +47,15 @@ public final class AreaPreview {
         return null;
     }
 
-    @SubscribeEvent
-    public static void onRender(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+    static void onRender(WorldRenderContext context) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null || mc.level == null) return;
         ItemStack clipboard = clipboard(player);
         long now = mc.level.getGameTime();
 
-        Vec3 cam = event.getCamera().getPosition();
-        PoseStack pose = event.getPoseStack();
+        Vec3 cam = context.camera().getPosition();
+        PoseStack pose = context.matrixStack();
         VertexConsumer lines = BUFFERS.getBuffer(RenderType.lines());
         pose.pushPose();
         pose.translate(-cam.x, -cam.y, -cam.z);

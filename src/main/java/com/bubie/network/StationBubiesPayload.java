@@ -8,8 +8,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.network.PacketDistributor;
+import com.bubie.fabric.NetworkEvent;
+import com.bubie.fabric.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;

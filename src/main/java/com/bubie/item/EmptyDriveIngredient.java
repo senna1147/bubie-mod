@@ -1,30 +1,37 @@
 package com.bubie.item;
 
 import com.bubie.Bubie;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
+import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraftforge.common.crafting.AbstractIngredient;
-import net.minecraftforge.common.crafting.CraftingHelper;
-import net.minecraftforge.common.crafting.IIngredientSerializer;
 
-import javax.annotation.Nullable;
+import java.util.List;
 
 /**
  * Matches only an empty Hard Drive (no items stored on it), so crafting a Bubie never swallows cargo.
  */
-public final class EmptyDriveIngredient extends AbstractIngredient {
+public final class EmptyDriveIngredient implements CustomIngredient {
     public static final EmptyDriveIngredient INSTANCE = new EmptyDriveIngredient();
-    public static final IIngredientSerializer<EmptyDriveIngredient> SERIALIZER = new IIngredientSerializer<>() {
+    public static final CustomIngredientSerializer<EmptyDriveIngredient> SERIALIZER = new CustomIngredientSerializer<>() {
         @Override
-        public EmptyDriveIngredient parse(FriendlyByteBuf buffer) {
+        public ResourceLocation getIdentifier() {
+            return Bubie.id("empty_drive");
+        }
+
+        @Override
+        public EmptyDriveIngredient read(JsonObject json) {
             return INSTANCE;
         }
 
         @Override
-        public EmptyDriveIngredient parse(JsonObject json) {
+        public void write(JsonObject json, EmptyDriveIngredient ingredient) {
+        }
+
+        @Override
+        public EmptyDriveIngredient read(FriendlyByteBuf buffer) {
             return INSTANCE;
         }
 
@@ -34,38 +41,25 @@ public final class EmptyDriveIngredient extends AbstractIngredient {
     };
 
     private EmptyDriveIngredient() {
-        super();
     }
 
     @Override
-    public ItemStack[] getItems() {
-        return new ItemStack[]{new ItemStack(Bubie.HARD_DRIVE.get())};
+    public boolean test(ItemStack stack) {
+        return stack.is(Bubie.HARD_DRIVE.get()) && !DriveItem.hasContents(stack);
     }
 
     @Override
-    public boolean isEmpty() {
-        return false;
+    public List<ItemStack> getMatchingStacks() {
+        return List.of(new ItemStack(Bubie.HARD_DRIVE.get()));
     }
 
     @Override
-    public boolean test(@Nullable ItemStack stack) {
-        return stack != null && stack.is(Bubie.HARD_DRIVE.get()) && !DriveItem.hasContents(stack);
+    public boolean requiresTesting() {
+        return true;
     }
 
     @Override
-    public boolean isSimple() {
-        return false;
-    }
-
-    @Override
-    public IIngredientSerializer<? extends Ingredient> getSerializer() {
+    public CustomIngredientSerializer<?> getSerializer() {
         return SERIALIZER;
-    }
-
-    @Override
-    public JsonElement toJson() {
-        JsonObject json = new JsonObject();
-        json.addProperty("type", CraftingHelper.getID(SERIALIZER).toString());
-        return json;
     }
 }

@@ -4,6 +4,7 @@ import com.bubie.Bubie;
 import com.bubie.data.BubieRegistry;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.Mode;
+import com.bubie.fabric.FakePlayerFactory;
 import com.bubie.item.WirelessStationItem;
 import com.bubie.network.StationBubiesPayload;
 import com.mojang.authlib.GameProfile;
@@ -20,20 +21,15 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 import java.util.UUID;
 
 /** The Station's tracker (where its Bubies are, kept in the world's registry) and the Wireless Station linked to it. */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class TrackerGameTests {
     private static final BlockPos STATION = new BlockPos(7, 1, 7);
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 200)
+    @GameTest(template = BubieGameTests.FIELD, batch = "tracker", timeoutTicks = 200)
     public static void stationTracksTheBubiesLivingThere(GameTestHelper helper) {
         BubieGameTests.floor(helper, Blocks.STONE);
         helper.setBlock(STATION, Bubie.STATION.get());
@@ -65,7 +61,7 @@ public class TrackerGameTests {
         ).thenSucceed();
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    @GameTest(template = BubieGameTests.FIELD, batch = "tracker", timeoutTicks = 40)
     public static void wirelessStationLinksWithAShiftClick(GameTestHelper helper) {
         BubieGameTests.floor(helper, Blocks.STONE);
         helper.setBlock(STATION, Bubie.STATION.get());
@@ -91,7 +87,7 @@ public class TrackerGameTests {
     }
 
     /** The Wireless Station opens its Station's fuel slot from afar: redstone goes in, coal does not, storage stays out of reach. */
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    @GameTest(template = BubieGameTests.FIELD, batch = "tracker", timeoutTicks = 40)
     public static void wirelessStationRefuelsItsStation(GameTestHelper helper) {
         BubieGameTests.floor(helper, Blocks.STONE);
         helper.setBlock(STATION, Bubie.STATION.get());
@@ -137,7 +133,7 @@ public class TrackerGameTests {
     }
 
     /** Putting redstone in a Station fills its internal FE battery without any tech mods and charges a nearby Bubie. */
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 200)
+    @GameTest(template = BubieGameTests.FIELD, batch = "tracker", timeoutTicks = 200)
     public static void stationChargesFromRedstoneWithoutTechMods(GameTestHelper helper) {
         BubieGameTests.floor(helper, Blocks.STONE);
         helper.setBlock(STATION, Bubie.STATION.get());
@@ -153,7 +149,7 @@ public class TrackerGameTests {
     }
 
     /** Placing a Station adopts the player's nearby un-homed Bubies and reports them to the tracker immediately. */
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    @GameTest(template = BubieGameTests.FIELD, batch = "tracker", timeoutTicks = 40)
     public static void stationAutoLinksNearbyBubieOnPlacement(GameTestHelper helper) {
         BubieGameTests.floor(helper, Blocks.STONE);
         ServerPlayer player = FakePlayerFactory.get(helper.getLevel(),
@@ -174,7 +170,7 @@ public class TrackerGameTests {
     }
 
     /** A Station remembered from another world is not its home here: the Bubie never walks to those coordinates. */
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 40)
+    @GameTest(template = BubieGameTests.FIELD, batch = "tracker", timeoutTicks = 40)
     public static void stationFromAnotherDimensionIsNotHome(GameTestHelper helper) {
         BubieGameTests.floor(helper, Blocks.STONE);
         helper.setBlock(STATION, Bubie.STATION.get());

@@ -2,7 +2,7 @@ package com.bubie.network;
 
 import com.bubie.entity.DamageLog;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent;
+import com.bubie.fabric.NetworkEvent;
 
 import java.util.List;
 import java.util.function.Supplier;

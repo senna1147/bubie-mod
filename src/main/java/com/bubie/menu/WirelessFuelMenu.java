@@ -2,6 +2,8 @@ package com.bubie.menu;
 
 import com.bubie.Bubie;
 import com.bubie.block.StationBlockEntity;
+import com.bubie.fabric.IItemHandler;
+import com.bubie.fabric.ItemStackHandler;
 import com.bubie.item.WirelessStationItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -13,8 +15,6 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemStackHandler;
 
 import javax.annotation.Nullable;
 

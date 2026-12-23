@@ -5,10 +5,13 @@ import com.bubie.BubieConfig;
 import com.bubie.BubieSounds;
 import com.bubie.BubieTriggers;
 import com.bubie.data.BubieRegistry;
+import com.bubie.fabric.PacketDistributor;
 import com.bubie.item.ChipItem;
 import com.bubie.item.ChipType;
 import com.bubie.item.DriveItem;
 import com.bubie.network.BackpackSyncPayload;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -37,7 +40,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
 import java.util.Map;
@@ -45,13 +47,26 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Lets a player carry one Bubie on their back like a living CRT companion (Forge 1.20.1).
- * Full state lives in {@code player.getPersistentData().getCompound(NBT_KEY)} and persists across death/respawn.
+ * Lets a player carry one Bubie on their back like a living CRT companion.
+ *
+ * <p>Full state (inventory, drive, chips, energy, look, firmware) is stored safely in a player attachment
+ * ({@code copyOnDeath}, survives dimension changes and logouts). While powered, the carried Bubie grants:
+ * <ul>
+ *   <li><b>Firmware perk:</b> Shy = subtle health regen even when hungry; Energetic = light speed boost;
+ *       Curious = short item/XP magnet + extended ore radar; Cozy = auto-torch in darkness from Bubie storage.</li>
+ *   <li><b>Universal perks:</b> Emergency SOS shield below 2 hearts, low-durability tool warning, overflow pickup
+ *       into the Bubie's Drive storage, Creeper radar, and rare-ore sniffing.</li>
+ *   <li><b>Chip synergy:</b> Efficiency lowers battery drain, Range widens radar/magnet, Speed boosts Shy/Energetic.</li>
+ * </ul>
  */
 public final class BubieBackpack {
-    public static final String NBT_KEY = "BubieBackpack";
+    public static final AttachmentType<CompoundTag> ATTACHMENT = AttachmentRegistry
+            .<CompoundTag>builder().initializer(CompoundTag::new).persistent(CompoundTag.CODEC).copyOnDeath()
+            .buildAndRegister(Bubie.id("backpack"));
+
     private static final UUID SPEED_MOD_UUID = UUID.fromString("b0b1e310-500d-4b00-9c71-b0b1ebac0001");
 
+    /** Client-side display state for each player currently carrying a Bubie. */
     public record ClientView(Look look, Face face, long faceResetAt) {
         public Face activeFace(long now) {
             return faceResetAt > 0 && now > faceResetAt ? Face.IDLE : face;
@@ -71,17 +86,22 @@ public final class BubieBackpack {
     private BubieBackpack() {
     }
 
+    /** Loads this class, which registers the attachment, while mods are being set up. */
+    public static void init() {
+    }
+
     public static boolean has(Player player) {
-        return player.getPersistentData().contains(NBT_KEY) && !player.getPersistentData().getCompound(NBT_KEY).isEmpty();
+        CompoundTag tag = player.getAttached(ATTACHMENT);
+        return tag != null && !tag.isEmpty();
     }
 
+    /** The carried Bubie, saved with the player; empty when there is none. */
     public static CompoundTag getTag(Player player) {
-        return player.getPersistentData().getCompound(NBT_KEY);
+        return player.getAttachedOrCreate(ATTACHMENT);
     }
 
-    public static void setTag(Player player, CompoundTag tag) {
-        if (tag == null || tag.isEmpty()) player.getPersistentData().remove(NBT_KEY);
-        else player.getPersistentData().put(NBT_KEY, tag);
+    public static void setTag(Player player, @Nullable CompoundTag tag) {
+        player.setAttached(ATTACHMENT, tag == null ? new CompoundTag() : tag);
     }
 
     @Nullable

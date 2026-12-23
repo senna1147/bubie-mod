@@ -7,7 +7,7 @@ import com.bubie.entity.Mode;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.NetworkEvent;
+import com.bubie.fabric.NetworkEvent;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;

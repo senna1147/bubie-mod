@@ -1,15 +1,16 @@
 package com.bubie;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import com.bubie.fabric.ModConfigSpec;
+import net.fabricmc.loader.api.FabricLoader;
 
 /** Client config (config/bubie-client.toml): choices of each player on their own computer. */
 public final class BubieClientConfig {
-    public static final ForgeConfigSpec SPEC;
-    public static final ForgeConfigSpec.BooleanValue BUILD_GHOSTS;
-    public static final ForgeConfigSpec.BooleanValue WORLD_VIEW;
+    public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.BooleanValue BUILD_GHOSTS;
+    public static final ModConfigSpec.BooleanValue WORLD_VIEW;
 
     static {
-        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         BUILD_GHOSTS = b.comment("Show what a Bubie Builder still has to place as see-through blocks, so you can build along:",
                         "aim at one to see which block goes there. Off if it clashes with a shader pack.")
                 .define("buildGhosts", true);
@@ -20,5 +21,9 @@ public final class BubieClientConfig {
     }
 
     private BubieClientConfig() {
+    }
+
+    public static void load() {
+        SPEC.load(FabricLoader.getInstance().getConfigDir().resolve("bubie-client.toml"));
     }
 }

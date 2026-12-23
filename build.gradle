@@ -1,99 +1,101 @@
 plugins {
-    id 'java-library'
+    id 'net.fabricmc.fabric-loom-remap' version '1.20-SNAPSHOT'
     id 'idea'
-    id 'net.neoforged.moddev.legacyforge' version '2.0.148'
 }
 
-// Forge 1.20.1 backport of Bubie 2.2.0. Frozen: final version for Forge 1.20.1.
 version = project.mod_version
 group = project.mod_group_id
 
 base {
-    archivesName = "${project.mod_id}-forge-${project.minecraft_version}"
+    archivesName = "${project.mod_id}-fabric-${project.minecraft_version}"
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
 
-legacyForge {
-    version = "${project.minecraft_version}-${project.forge_version}"
+loom {
+    accessWidenerPath = file('src/main/resources/bubie.accesswidener')
 
     runs {
         client {
-            client()
-            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
             // Jade asserts every plugin's config translations under -ea; players never run with assertions.
-            jvmArgument '-da'
+            vmArg '-da'
             if (project.hasProperty('quickPlay')) {
-                programArguments.addAll '--quickPlaySingleplayer', project.property('quickPlay').toString()
+                programArgs '--quickPlaySingleplayer', project.property('quickPlay').toString()
             }
-        }
-        server {
-            server()
-            programArgument '--nogui'
-            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
         }
         // ./gradlew runGameTestServer : runs every @GameTest and exits (non-zero on failure)
         gameTestServer {
-            type = "gameTestServer"
-            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
-        }
-    }
-
-    mods {
-        "${project.mod_id}" {
-            sourceSet(sourceSets.main)
+            server()
+            name 'Game Test Server'
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get()}/gametest-report.xml"
+            runDir 'run/gametest'
         }
     }
 }
 
 repositories {
-    mavenLocal()
-    mavenCentral()
-    maven {
-        url = 'https://api.modrinth.com/maven'
-        content { includeGroup 'maven.modrinth' }
-    }
-    flatDir {
-        dirs '../base-blueprint-forge-1.20.1/build/libs'
-    }
-    maven {
-        url 'https://cursemaven.com'
-        content { includeGroup 'curse.maven' }
+    // Jade, for the tooltip integration
+    exclusiveContent {
+        forRepository {
+            maven { url = 'https://api.modrinth.com/maven' }
+        }
+        filter { includeGroup 'maven.modrinth' }
     }
 }
 
 dependencies {
-    // Optional integration: compiled against, never required at runtime (see compat/jade).
-    modCompileOnly 'maven.modrinth:jade:11.13.3+forge'
-    modRuntimeOnly 'maven.modrinth:jade:11.13.3+forge'
-    // Optional: the Builder job reads Base Blueprint's plan (see compat/BlueprintCompat). Loaded in dev for the tests.
-    if (file('../base-blueprint-forge-1.20.1/build/libs/baseblueprint-forge-1.20.1-1.4.0.jar').exists()) {
-        modCompileOnly 'com.baseblueprint:baseblueprint-forge-1.20.1:1.4.0'
-        modRuntimeOnly 'com.baseblueprint:baseblueprint-forge-1.20.1:1.4.0'
-    } else {
-        modCompileOnly 'curse.maven:base-blueprint-1809447:9826016'
-        modRuntimeOnly 'curse.maven:base-blueprint-1809447:9826016'
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    // @Nullable: Minecraft on NeoForge brings it along, on Fabric it does not
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+
+    // The energy API Fabric's tech mods share: a small library inside the jar, so nobody has to install it.
+    include modApi("teamreborn:energy:${energy_version}") {
+        transitive = false
     }
+
+    // Optional integration: compiled against, never required at runtime (see compat/jade).
+    // -PnoJade builds without it (when api.modrinth.com cannot be reached).
+    if (!project.hasProperty('noJade')) {
+        modCompileOnly "maven.modrinth:jade:${jade_version}"
+        modLocalRuntime "maven.modrinth:jade:${jade_version}"
+    }
+}
+
+if (project.hasProperty('noJade')) {
+    sourceSets.main.java.exclude 'com/bubie/compat/jade/**'
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.release = 17
 }
 
 var modMetadata = [
-        mod_id                 : mod_id,
-        mod_name               : mod_name,
-        mod_version            : mod_version,
-        mod_license            : mod_license,
-        mod_authors            : mod_authors,
-        mod_description        : mod_description,
-        minecraft_version_range: minecraft_version_range,
-        forge_version_range    : forge_version_range,
-        loader_version_range   : loader_version_range,
+        mod_id           : mod_id,
+        mod_name         : mod_name,
+        mod_version      : mod_version,
+        mod_license      : mod_license,
+        mod_authors      : mod_authors,
+        mod_description  : mod_description,
+        minecraft_version: minecraft_version,
+        loader_version   : loader_version_min,
 ]
 processResources {
     inputs.properties modMetadata
-    filesMatching('META-INF/mods.toml') {
+    filesMatching('fabric.mod.json') {
         expand modMetadata
+    }
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${project.mod_id}" }
     }
 }

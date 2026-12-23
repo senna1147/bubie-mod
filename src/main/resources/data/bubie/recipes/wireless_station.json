@@ -11,10 +11,10 @@
       "item": "minecraft:redstone_torch"
     },
     "C": {
-      "tag": "forge:ingots/copper"
+      "tag": "c:copper_ingots"
     },
     "G": {
-      "tag": "forge:glass_panes"
+      "tag": "c:glass_panes"
     },
     "K": {
       "item": "minecraft:compass"

@@ -6,6 +6,7 @@ import com.bubie.entity.BubieEntity;
 import com.bubie.entity.Face;
 import com.bubie.entity.Mode;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Capabilities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 
@@ -22,7 +23,6 @@ import net.minecraft.world.item.TooltipFlag;
 
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import com.bubie.compat.Caps;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -86,7 +86,7 @@ public class ClipboardItem extends Item {
             if (level.getBlockState(pos).is(Bubie.STATION.get())) {
                 write(stack, new Selection(s.a(), s.b(), s.chest(), pos, dim));
                 say(player, Component.translatable("bubie.clipboard.home", pos.getX(), pos.getY(), pos.getZ()));
-            } else if (Caps.items(level, pos, context.getClickedFace()) != null) {
+            } else if (Capabilities.items(level, pos, context.getClickedFace()) != null) {
                 write(stack, new Selection(s.a(), s.b(), pos, s.home(), dim));
                 say(player, Component.translatable("bubie.clipboard.chest", pos.getX(), pos.getY(), pos.getZ()));
             } else {

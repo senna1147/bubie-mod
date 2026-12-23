@@ -3,7 +3,6 @@ package com.bubie.job;
 import com.bubie.BubieConfig;
 import com.bubie.BubieSounds;
 import com.bubie.compat.BlueprintCompat;
-import com.bubie.compat.Caps;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.CourierMode;
 import com.bubie.entity.Face;
@@ -11,6 +10,10 @@ import com.bubie.entity.JobType;
 import com.bubie.entity.MineMode;
 import com.bubie.entity.Status;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Capabilities;
+import com.bubie.fabric.IItemHandler;
+import com.bubie.fabric.ItemHandlerHelper;
+import com.bubie.fabric.Tags;
 import com.bubie.item.ChipType;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
@@ -37,9 +40,6 @@ import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.Tags;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemHandlerHelper;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -796,7 +796,7 @@ public class JobRunner {
         if (stateTicks % 6 == 1) {
             bubie.swing(InteractionHand.MAIN_HAND);
             if (!harvest) {
-                var sound = state.getSoundType(level, target, bubie);
+                var sound = state.getSoundType();
                 level.playSound(null, target, sound.getHitSound(), SoundSource.NEUTRAL, sound.getVolume() * 0.4F, sound.getPitch() * 0.6F);
             }
         }
@@ -1203,7 +1203,7 @@ public class JobRunner {
     static boolean isUsableTool(ItemStack stack) {
         if (stack.isEmpty() || stack.getMaxStackSize() > 1) return false;
         Item item = stack.getItem();
-        if (!(item instanceof DiggerItem) && !(item instanceof ShearsItem) && Caps.energy(stack) == null) return false;
+        if (!(item instanceof DiggerItem) && !(item instanceof ShearsItem) && Capabilities.energy(stack) == null) return false;
         if (stack.isDamageableItem() && stack.getMaxDamage() - stack.getDamageValue() <= 2) return false;
         return !BlockBreaker.outOfEnergy(stack);
     }
@@ -1256,11 +1256,11 @@ public class JobRunner {
         // The face toward the Bubie first: some blocks (Mekanism bins, sided machines) give nothing for "no side".
         Vec3 from = bubie.position().subtract(Vec3.atCenterOf(pos));
         Direction facing = Direction.getNearest(from.x, from.y, from.z);
-        IItemHandler handler = Caps.items(level(), pos, facing);
-        if (handler == null) handler = Caps.items(level(), pos, null);
+        IItemHandler handler = Capabilities.items(level(), pos, facing);
+        if (handler == null) handler = Capabilities.items(level(), pos, null);
         for (Direction dir : Direction.values()) {
             if (handler != null) break;
-            handler = Caps.items(level(), pos, dir);
+            handler = Capabilities.items(level(), pos, dir);
         }
         return handler;
     }

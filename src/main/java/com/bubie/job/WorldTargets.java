@@ -6,12 +6,12 @@ import com.bubie.entity.BubieEntity;
 import com.bubie.entity.Face;
 import com.bubie.entity.Mode;
 import com.bubie.entity.WorkArea;
+import com.bubie.fabric.Capabilities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.Level;
-import com.bubie.compat.Caps;
 
 import javax.annotation.Nullable;
 
@@ -42,7 +42,7 @@ public final class WorldTargets {
             bubie.setHome(pos);
             result = Result.HOME_SET;
         } else if (kind == CHEST) {
-            if (Caps.items(level, pos, null) == null) return Result.NOT_CONTAINER;
+            if (Capabilities.items(level, pos, null) == null) return Result.NOT_CONTAINER;
             bubie.setChest(pos);
             result = Result.CHEST_SET;
         } else {

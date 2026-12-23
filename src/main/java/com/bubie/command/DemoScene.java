@@ -2,7 +2,6 @@ package com.bubie.command;
 
 import com.bubie.Bubie;
 import com.bubie.compat.BlueprintCompat;
-import com.bubie.compat.BlueprintDemo;
 import com.bubie.entity.BubieEntity;
 import com.bubie.entity.CourierMode;
 import com.bubie.entity.JobType;
@@ -306,27 +305,9 @@ public final class DemoScene {
         label(23, 7, 33, "bubie.demo.rock");
     }
 
-    /**
-     * North: a Builder raises a base from its chest, which starts empty; a second Courier carries over from the store
-     * next to it only the planks the plan still needs, and leaves the rest there.
-     */
+    /** The Builder's corner needs Base Blueprint, which has no Fabric version. */
     private boolean builder() {
-        if (!BlueprintCompat.loaded()) return false;
-        BlockPos builderChest = chest(0, -17);
-        chest(6, -17, new ItemStack(Items.SPRUCE_PLANKS, 64), new ItemStack(Items.SPRUCE_PLANKS, 64),
-                new ItemStack(Items.SPRUCE_PLANKS, 64), new ItemStack(Items.COBBLESTONE, 64), new ItemStack(Items.DIRT, 32));
-        BubieEntity builder = bubie(0, -26, JobType.NONE, ItemStack.EMPTY, "");
-        builder.setChest(builderChest);
-        // the door of the base faces where the player stands when handing the plan over
-        double px = player.getX(), py = player.getY(), pz = player.getZ();
-        player.teleportTo(cx + 0.5, g, cz - 18 + 0.5);
-        BlueprintCompat.handOver(builder, player, BlueprintDemo.blueprint());
-        player.teleportTo(px, py, pz);
-        builder.setCustomName(Component.translatable(JobType.BUILDER.key()));
-        BubieEntity feeder = worker(3, -15, JobType.COURIER, ItemStack.EMPTY, area(5, 0, -18, 7, 1, -16), builderChest, " 2");
-        feeder.setCourierMode(CourierMode.GATHER);
-        label(0, 5, -26, "bubie.demo.builder");
-        return true;
+        return false;
     }
 
     /**

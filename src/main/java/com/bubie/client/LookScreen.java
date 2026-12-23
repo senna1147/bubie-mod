@@ -6,6 +6,7 @@ import com.bubie.entity.Look;
 import com.bubie.entity.Outfit;
 import com.bubie.entity.OutfitSet;
 import com.bubie.entity.Personality;
+import com.bubie.fabric.PacketDistributor;
 import com.bubie.network.BubieCommandPayload;
 import com.bubie.network.RenamePayload;
 import net.minecraft.client.gui.GuiGraphics;

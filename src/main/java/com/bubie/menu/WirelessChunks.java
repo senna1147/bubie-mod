@@ -1,12 +1,10 @@
 package com.bubie.menu;
 
-import com.bubie.Bubie;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraftforge.common.world.ForgeChunkManager;
-import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import java.util.Map;
 import java.util.UUID;
@@ -18,6 +16,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * over from before a restart are dropped by {@link com.bubie.block.StationChunks}'s load callback (one per mod).
  */
 public final class WirelessChunks {
+    /** Not saved with the world: no menu survives a restart. */
+    private static final TicketType<UUID> TICKET = TicketType.create("bubie_wireless_fuel", UUID::compareTo);
+
     private record Held(ServerLevel level, ChunkPos chunk) {
     }
 
@@ -30,24 +31,18 @@ public final class WirelessChunks {
     public static void hold(Player player, ServerLevel level, BlockPos station) {
         release(player);
         ChunkPos chunk = new ChunkPos(station);
-        ForgeChunkManager.forceChunk(level, Bubie.MOD_ID, player.getUUID(), chunk.x, chunk.z, true, false);
+        level.getChunkSource().addRegionTicket(TICKET, chunk, 2, player.getUUID());
         HELD.put(player.getUUID(), new Held(level, chunk));
         level.getChunk(chunk.x, chunk.z); // there now, not a few ticks later
     }
 
     public static void release(Player player) {
         Held held = HELD.remove(player.getUUID());
-        if (held != null) {
-            ForgeChunkManager.forceChunk(held.level(), Bubie.MOD_ID, player.getUUID(), held.chunk().x, held.chunk().z, false, false);
-        }
+        if (held != null) held.level().getChunkSource().removeRegionTicket(TICKET, held.chunk(), 2, player.getUUID());
     }
 
     /** Whether a player is holding a Station's chunk open (for the tests). */
     public static boolean holding(Player player) {
         return HELD.containsKey(player.getUUID());
-    }
-
-    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        release(event.getEntity());
     }
 }

@@ -13,12 +13,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** Automatic tool selection from storage (shovel for dirt, pickaxe for stone, spare when worn) and keep rules. */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class ToolSwapGameTests {
 
     private static ItemStack findTool(BubieEntity bubie, Item item) {

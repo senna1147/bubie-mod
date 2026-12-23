@@ -24,12 +24,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** Tests for 3.0.0 interactions, environment reactions, firmware, outfits, and backpack storage. */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class SoulGameTests {
     private static final BlockPos SPOT = new BlockPos(4, 1, 4);
 

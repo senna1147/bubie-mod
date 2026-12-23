@@ -12,8 +12,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.network.NetworkHooks;
+import com.bubie.fabric.NetworkEvent;
+import com.bubie.fabric.Menus;
 
 import java.util.function.Supplier;
 
@@ -56,7 +56,7 @@ public record WirelessFuelPayload() {
             WirelessChunks.release(player);
             return notThere(player);
         }
-        NetworkHooks.openScreen(player, new SimpleMenuProvider((id, inventory, p) -> new WirelessFuelMenu(id, inventory, level, station),
+        Menus.open(player, new SimpleMenuProvider((id, inventory, p) -> new WirelessFuelMenu(id, inventory, level, station),
                 Component.translatable("bubie.ui.wireless_fuel")), buf -> buf.writeBlockPos(pos));
         return true;
     }

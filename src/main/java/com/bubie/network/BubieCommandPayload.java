@@ -13,7 +13,7 @@ import com.bubie.entity.Mode;
 import com.bubie.entity.Personality;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.network.NetworkEvent;
+import com.bubie.fabric.NetworkEvent;
 
 import java.util.function.Supplier;
 

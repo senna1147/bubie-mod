@@ -4,7 +4,7 @@ import com.bubie.Bubie;
 import com.bubie.entity.BubieEntity;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.network.NetworkEvent;
+import com.bubie.fabric.NetworkEvent;
 
 import java.util.function.Supplier;
 

@@ -17,14 +17,10 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.gametest.GameTestHolder;
-import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** Bubies working together: the courier, shared targets, and getting stuck. */
-@GameTestHolder(Bubie.MOD_ID)
-@PrefixGameTestTemplate(false)
 public class TeamGameTests {
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 1200)
+    @GameTest(template = BubieGameTests.FIELD, batch = "team", timeoutTicks = 1200)
     public static void courierEmptiesChestsAndFurnaceOutputs(GameTestHelper helper) {
         BubieGameTests.floor(helper, Blocks.STONE);
         BlockPos store = new BlockPos(12, 1, 12), furnace = new BlockPos(12, 1, 8);
@@ -47,7 +43,7 @@ public class TeamGameTests {
         });
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 2400)
+    @GameTest(template = BubieGameTests.FIELD, batch = "team", timeoutTicks = 2400)
     public static void twoLumberjacksNeverShareATree(GameTestHelper helper) {
         Claims.clear();
         BubieGameTests.floor(helper, Blocks.GRASS_BLOCK);
@@ -79,7 +75,7 @@ public class TeamGameTests {
         });
     }
 
-    @GameTest(template = BubieGameTests.FIELD, timeoutTicks = 600)
+    @GameTest(template = BubieGameTests.FIELD, batch = "team", timeoutTicks = 600)
     public static void boxedInBubieSaysItIsStuck(GameTestHelper helper) {
         BubieGameTests.floor(helper, Blocks.STONE);
         for (int x = 9; x <= 14; x++) for (int z = 9; z <= 14; z++) helper.setBlock(new BlockPos(x, 1, z), Blocks.SAND);

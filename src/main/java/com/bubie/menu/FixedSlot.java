@@ -1,13 +1,13 @@
 package com.bubie.menu;
 
+import com.bubie.fabric.IItemHandler;
+import com.bubie.fabric.IItemHandlerModifiable;
+import com.bubie.fabric.InvWrapper;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.IItemHandlerModifiable;
-import net.minecraftforge.items.wrapper.InvWrapper;
 
 import javax.annotation.Nullable;
 
