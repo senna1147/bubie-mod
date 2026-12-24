@@ -59,7 +59,7 @@ public class WorldViewScreen extends Screen {
 
     @Override
     public void tick() {
-        if (sendAt != 0 && press != Press.AREA && System.nanoTime() >= sendAt) sendArea();
+        if (sendAt != 0 && press != Press.AREA && OrbitCamera.clock.getAsLong() >= sendAt) sendArea();
         if (started && !OrbitCamera.isActive() && minecraft != null) minecraft.setScreen(null);
     }
 
@@ -284,7 +284,7 @@ public class WorldViewScreen extends Screen {
         if (delta == 0 || !AreaDraft.step(delta)) return;
         OrbitCamera.hold();
         // while drawing, letting go of the button sends it; otherwise it goes once the wheel rests
-        if (press != Press.AREA) sendAt = System.nanoTime() + SEND_DELAY_NS;
+        if (press != Press.AREA) sendAt = OrbitCamera.clock.getAsLong() + SEND_DELAY_NS;
         if (minecraft != null) minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.6F, 0.4F));
     }
 

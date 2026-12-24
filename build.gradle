@@ -53,6 +53,27 @@ neoForge {
             jvmArgument '-da'
             programArguments.addAll('--quickPlaySingleplayer', 'Shots', '--width', '1920', '--height', '1080')
         }
+        // ./gradlew runTrailer : DEV ONLY, records the 3.0.0 trailer studio (src/dev: TrailerDirector)
+        trailer {
+            client()
+            systemProperty 'bubie.trailer', 'true'
+            jvmArgument '-da'
+            programArguments.addAll('--quickPlaySingleplayer', project.findProperty('trailerWorld') ?: 'Trailer', '--width', '608', '--height', '1080')
+        }
+        // ./gradlew runTrailerShaders : DEV ONLY, records with Iris, Sodium and Complementary shaders in runs/trailer-shaders
+        trailerShaders {
+            client()
+            gameDirectory = project.file('runs/trailer-shaders')
+            systemProperty 'bubie.trailer', 'true'
+            jvmArgument '-da'
+            programArguments.addAll('--quickPlaySingleplayer', project.findProperty('trailerWorld') ?: 'Trailer', '--width', '608', '--height', '1080')
+        }
+        // ./gradlew runShadersClient : DEV ONLY, interactive client with Iris and the shader pack
+        shadersClient {
+            client()
+            gameDirectory = project.file('runs/trailer-shaders')
+            jvmArgument '-da'
+        }
         // ./gradlew runPackGameTest : the same tests with the Bubie Pack's mods loaded (tools/prepare-pack-test.sh first)
         packGameTest {
             type = "gameTestServer"

@@ -484,8 +484,8 @@ public class LookScreen extends Screen {
         set(next);
     }
 
-    /** For the screenshot director: 0 = appearance, 1 = outfits. */
+    /** For the screenshot director: 0 = appearance, 1 = outfits, 2 = firmware. */
     void selectTab(int index) {
-        tab = Mth.clamp(index, 0, 1);
+        tab = Mth.clamp(index, 0, 2);
     }
 }

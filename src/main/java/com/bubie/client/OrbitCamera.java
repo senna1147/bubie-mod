@@ -65,6 +65,9 @@ public final class OrbitCamera {
         }
     }
 
+    /** The clock its animations follow: real time, except while the trailer is being recorded (it follows the video). */
+    static java.util.function.LongSupplier clock = System::nanoTime;
+
     private static Phase phase = Phase.OFF;
     @Nullable
     private static Eye eye;
@@ -164,7 +167,7 @@ public final class OrbitCamera {
         hovered = null;
         hoveredKind = -1;
         phase = Phase.OUT;
-        phaseStart = lastFrame = System.nanoTime();
+        phaseStart = lastFrame = clock.getAsLong();
     }
 
     /** Esc: fly back to the player's eyes. Pressed again while flying back, it ends at once. */
@@ -176,7 +179,7 @@ public final class OrbitCamera {
             hovered = null;
             hoveredKind = -1;
             phase = Phase.IN;
-            phaseStart = System.nanoTime();
+            phaseStart = clock.getAsLong();
         } else {
             stop();
         }
@@ -258,7 +261,7 @@ public final class OrbitCamera {
             stop();
             return;
         }
-        long now = System.nanoTime();
+        long now = clock.getAsLong();
         double dt = Math.min(0.1, (now - lastFrame) / 1.0E9);
         lastFrame = now;
         double elapsed = (now - phaseStart) / 1.0E9;
