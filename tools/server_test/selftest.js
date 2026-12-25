@@ -6,6 +6,7 @@ import { adopt, bubies } from "../../packs/Bubie_BP/scripts/bubie.js";
 import { cfg } from "../../packs/Bubie_BP/scripts/config.js";
 import * as K from "../../packs/Bubie_BP/scripts/const.js";
 import { inventoryOf } from "../../packs/Bubie_BP/scripts/items.js";
+import { logTypes } from "../../packs/Bubie_BP/scripts/scan.js";
 import { addFuel, ensureStation, stationAt } from "../../packs/Bubie_BP/scripts/station.js";
 
 const Y = 150, SIDE = 48, SAVED = "selftest:saved";
@@ -353,6 +354,20 @@ async function crowd() {
     const look = (when) => log(`${when}: ${standing()} logs standing; chests ${[[18, 0, 14], [18, 0, 18], [12, 0, 34]].map((p) => a.type(...p) + show(box(a.chest(...p))))}; `
         + team.map((b) => K.STATUS_KEYS[b.status] + (b.tool ? "" : "(no tool)") + show(holds(b))).join(" "));
     look("after 600 ticks");
+    if (standing()) {
+        // why is a tree not good enough?
+        const b = team[0], job = b.runner.job, foot = dim().getBlock(a.p(22, 0, 6));
+        let raw;
+        try {
+            raw = dim().getBlocks(new BlockVolume(a.p(20, -2, 4), a.p(44, 9, 28)), { includeTypes: logTypes() }, true).getBlockLocationIterator();
+            raw = [...raw].length;
+        } catch (err) {
+            raw = String(err);
+        }
+        log(`why: ${logTypes().length} kinds of log; the search finds ${raw}; foot ${foot?.typeId} on ${foot?.below()?.typeId}; leaves ${a.type(21, 4, 6)} ${a.type(22, 5, 6)}; `
+            + `target ${job?.isTarget?.(foot)}; tree ${job?.findTree?.(foot.location)?.length}; area ${JSON.stringify(b.workArea)}; tick ${system.currentTick}; `
+            + `scanner ${JSON.stringify({ ...job?.scanner, tiles: job?.scanner?.tiles.length })}; blacklist ${b.runner.blacklist.size}; loose ${b.runner.nearestLooseItem(1e9)?.typeId}`);
+    }
     const t = await until(() => wood() >= logs && quarry(), 5000);
     look("at the end");
     log(`pace: calm ${calm.avg.toFixed(1)} ms a tick (worst ${calm.worst}), 20 Bubies ${busy.avg.toFixed(1)} (worst ${busy.worst}), all of it ${((Date.now() - w0) / (system.currentTick - t0)).toFixed(1)}`);
