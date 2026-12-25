@@ -317,6 +317,9 @@ function ripePermutations() {
     return ripeCrops;
 }
 
+/** @param {string | undefined} id */
+const isFarmSoil = (id) => id === "minecraft:farmland" || id === "minecraft:soul_sand";
+
 export class FarmJob extends JobBase {
     /** @param {import("./bubie.js").Bubie} b @param {import("./area.js").Area} area */
     constructor(b, area) {
@@ -327,13 +330,26 @@ export class FarmJob extends JobBase {
         this.others = new Scanner(area, false);
         this.turn = 0;
         this.none = 0;
+        /** Spots it could not replant for want of a seed, with the crop that stood there. */
+        /** @type {Map<string, {pos: Vector3, crop: string}>} */ this.bare = new Map();
+    }
+
+    /** A bare spot it has the seed for by now, or null. */
+    nextBare() {
+        for (const [k, spot] of this.bare) {
+            const here = blockAt(this.dim, spot.pos);
+            if (!here) continue;
+            if (!here.isAir || !isFarmSoil(here.below()?.typeId)) this.bare.delete(k); // planted by someone, or trampled
+            else if (this.b.count(CROPS[spot.crop][2]) > 0) return spot;
+        }
+        return null;
     }
 
     get plugsFluids() { return false; } // farms need their water
     /** @param {import("@minecraft/server").ItemStack} stack */
     keep(stack) { return SEEDS.has(stack.typeId) ? 16 : 0; }
     /** @param {import("@minecraft/server").Block} block */
-    isHarvest(block) { return block.typeId === BERRY; }
+    isHarvest(block) { return block.typeId === BERRY || block.isAir; }
 
     /** @param {import("./runner.js").Runner} runner */
     next(runner) {
@@ -342,6 +358,8 @@ export class FarmJob extends JobBase {
             const block = blockAt(this.dim, p);
             return block && this.isTarget(block) ? p : null;
         };
+        const spot = this.bare.size ? this.nextBare() : null;
+        if (spot && !runner.blacklisted(spot.pos) && !takenByOther(this.dim.id, spot.pos, this.b.id)) return spot.pos;
         this.turn ^= 1;
         const r = this.turn
             ? this.scanFor(runner, { includePermutations: ripePermutations() }, 16, accept, this.scanner)
@@ -360,6 +378,10 @@ export class FarmJob extends JobBase {
     /** @param {Block} block */
     isTarget(block) {
         const id = block.typeId;
+        if (block.isAir) {
+            const spot = this.bare.get(key(block.location));
+            return !!spot && this.b.count(CROPS[spot.crop][2]) > 0;
+        }
         const crop = CROPS[id];
         if (crop) return Number(safe(() => block.permutation.getState(crop[0])) ?? 0) >= crop[1];
         if (id === BERRY) return Number(safe(() => block.permutation.getState(/** @type {any} */ ("growth"))) ?? 0) >= 7;
@@ -382,6 +404,17 @@ export class FarmJob extends JobBase {
     perform(block) {
         const b = this.b;
         const id = block.typeId;
+        const spot = block.isAir ? this.bare.get(key(block.location)) : undefined;
+        if (spot) {
+            this.bare.delete(key(spot.pos));
+            const seed = b.takeOne((t) => t === CROPS[spot.crop][2]);
+            if (!seed) return false;
+            if (!safe(() => (block.setType(spot.crop), true), false)) {
+                b.give(seed);
+                return false;
+            }
+            return true;
+        }
         if (id === BERRY) {
             // pick the berries without breaking the bush
             const picked = safe(() => (block.setPermutation(block.permutation.withState("growth", 3)), true), false);
@@ -416,6 +449,7 @@ export class FarmJob extends JobBase {
         const seed = b.takeOne((t) => t === crop[2]);
         if (!seed) {
             b.setStatus(Status.NO_SEEDS);
+            if (this.bare.size < 256) this.bare.set(key(pos), { pos, crop: id }); // the next harvest may bring one
             return true;
         }
         if (!safe(() => (here.setPermutation(replant), true), false)) b.give(seed);

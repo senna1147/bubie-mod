@@ -7,6 +7,5 @@ after, 20 Bubies at once, and the world closed and opened again. It is never par
 
 It bundles the tests into a copy of the behavior pack, makes a world of its own and starts the server twice.
 
-Not run yet. Done on 1.26.71.1 so far (2026-12-25), with a small probe instead: the entity, Station and block files load
-without errors; pushes move a Bubie and it steps up a block; it survives 1000 damage; its name, look and cargo are there
-after a restart.
+Without a player near, nothing moves in the outermost chunks of a ticking area, so the scenes keep one chunk more loaded
+on each side. `again.sh` repeats the whole thing, for what only fails now and then.

@@ -162,3 +162,25 @@ test("dummy: takes the hit, keeps its health, shows the damage", async () => {
     assert.ok(b.e._groups.has("bubie:on") && !b.e._groups.has("bubie:dummy"), "back to normal when the job changes");
     assertClean("after the dummy");
 });
+
+test("farmer: a bed left bare for want of a seed is planted once it has one", async () => {
+    player._loc = { x: 698.5, y: 64, z: 698.5 };
+    sim.setBlock(699, 64, 699, "minecraft:chest");
+    for (let x = 702; x < 705; x++) {
+        sim.setBlock(x, 63, 700, "minecraft:farmland");
+        sim.setBlock(x, 64, 700, "minecraft:wheat", { growth: 7 });
+    }
+    const b = await newBubie(player, 700, 63, 699);
+    b.setChest([699, 64, 699]);
+    b.setJob(K.Job.FARMER);
+    // a harvest without a single seed
+    const give = b.give.bind(b);
+    b.give = (stack) => (stack.typeId === "minecraft:wheat_seeds" ? undefined : give(stack));
+    b.setMode(K.Mode.WORK);
+    const type = (x) => sim.overworld().getBlock({ x, y: 64, z: 700 }).typeId;
+    await work(b, () => [702, 703, 704].every((x) => type(x) === "minecraft:air"), 1200, "the wheat is cut");
+    b.give = give;
+    b.give(new ItemStack("minecraft:wheat_seeds", 3));
+    await work(b, () => [702, 703, 704].every((x) => type(x) === "minecraft:wheat"), 1200, "and sown again");
+    assertClean("after sowing the bare beds");
+});

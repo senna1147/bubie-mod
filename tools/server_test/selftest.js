@@ -61,7 +61,8 @@ class Arena {
     type(x, y, z) { return dim().getBlock(this.p(x, y, z))?.typeId.replace("minecraft:", ""); }
     chest(x, y, z) { return dim().getBlock(this.p(x, y, z))?.getComponent("minecraft:inventory")?.container; }
     async open() {
-        dim().runCommand(`tickingarea add ${this.x} 0 ${this.z} ${this.x + SIDE - 1} 0 ${this.z + SIDE - 1} t_${this.name} true`);
+        // a chunk more on each side: nothing moves in the outermost chunks of a ticking area (not even a falling egg)
+        dim().runCommand(`tickingarea add ${this.x - 16} 0 ${this.z - 16} ${this.x + SIDE + 15} 0 ${this.z + SIDE + 15} t_${this.name} true`);
         for (let i = 0; i < 200; i++) {
             await system.waitTicks(5);
             // every chunk of it, not just the corners
