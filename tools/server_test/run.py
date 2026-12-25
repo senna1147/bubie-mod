@@ -3,7 +3,7 @@
 
 The server comes from minecraft.net and has its own licence (minecraft.net/eula). This makes a new world "selftest" in
 it, puts the behavior pack in with the tests bundled into its script, and starts it twice: to play, and to look at what
-was saved. Prints the results; ends with 1 if something failed.
+was saved. ONLY=guard,miner plays just those scenes (and the crowd). Prints the results; ends with 1 if something failed.
 """
 import json
 import os
@@ -27,7 +27,8 @@ def install():
     shutil.rmtree(world, ignore_errors=True)
     shutil.copytree(ROOT / "packs" / "Bubie_BP", pack, ignore=shutil.ignore_patterns("scripts"))
     subprocess.run(["npx", "--yes", "esbuild", str(HERE / "all.js"), "--bundle", "--format=esm", "--charset=utf8", "--log-level=error",
-                    "--external:@minecraft/server", "--external:@minecraft/server-ui", f"--outfile={pack}/scripts/main.js"], check=True)
+                    "--external:@minecraft/server", "--external:@minecraft/server-ui", f"--outfile={pack}/scripts/main.js",
+                    "--define:SELFTEST_ONLY=" + json.dumps(os.environ.get("ONLY", ""))], check=True)
     m = json.loads((pack / "manifest.json").read_text())
     m["dependencies"] = [d for d in m["dependencies"] if "module_name" in d]  # there is no resource pack here
     (pack / "manifest.json").write_text(json.dumps(m))

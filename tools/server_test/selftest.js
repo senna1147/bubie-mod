@@ -62,7 +62,8 @@ class Arena {
         dim().runCommand(`tickingarea add ${this.x} 0 ${this.z} ${this.x + SIDE - 1} 0 ${this.z + SIDE - 1} t_${this.name} true`);
         for (let i = 0; i < 200; i++) {
             await system.waitTicks(5);
-            if ([[0, 0], [SIDE - 1, 0], [0, SIDE - 1], [SIDE - 1, SIDE - 1]].every(([x, z]) => {
+            // every chunk of it, not just the corners
+            if ([0, 16, 32, SIDE - 1].flatMap((x) => [0, 16, 32, SIDE - 1].map((z) => [x, z])).every(([x, z]) => {
                 try { return !!dim().getBlock(this.p(x, 0, z)); } catch { return false; }
             })) break;
         }
@@ -243,7 +244,8 @@ const SCENES = {
         z.addEffect("fire_resistance", 20000);
         const t = await until(() => !z.isValid || (z.getComponent("minecraft:health")?.currentValue ?? 0) <= 0, 1200, b);
         check(t >= 0, "guard: dealt with a zombie", `${t} ticks, health ${b.health}, ${where(b, a)}`);
-        check((b.tool?.getComponent("minecraft:durability")?.damage ?? 0) > 0, "guard: the sword wore a little");
+        const sword = b.tool; // held on to: a component is gone with the item it came from
+        check((sword?.getComponent("minecraft:durability")?.damage ?? 0) > 0, "guard: the sword wore a little");
     },
     async dummy(a) {
         const b = a.bubie(17, 16, { job: K.Job.DUMMY });
@@ -340,7 +342,16 @@ async function crowd() {
     const wood = () => add(box(a.chest(18, 0, 14)), box(a.chest(18, 0, 18)), ...team.map(holds)).oak_log ?? 0;
     const quarry = () => team.slice(10).every((b) => b.status === K.Status.DONE);
     const busy = await pace(600);
-    const t = await until(() => wood() >= logs && quarry(), 9000);
+    const standing = () => {
+        let n = 0;
+        for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) for (let y = 0; y < 5; y++) if (a.type(22 + i * 5, y, 6 + j * 5) === "oak_log") n++;
+        return n;
+    };
+    const look = (when) => log(`${when}: ${standing()} logs standing; chests ${[[18, 0, 14], [18, 0, 18], [12, 0, 34]].map((p) => a.type(...p) + show(box(a.chest(...p))))}; `
+        + team.map((b) => K.STATUS_KEYS[b.status] + (b.tool ? "" : "(no tool)") + show(holds(b))).join(" "));
+    look("after 600 ticks");
+    const t = await until(() => wood() >= logs && quarry(), 5000);
+    look("at the end");
     log(`pace: calm ${calm.avg.toFixed(1)} ms a tick (worst ${calm.worst}), 20 Bubies ${busy.avg.toFixed(1)} (worst ${busy.worst}), all of it ${((Date.now() - w0) / (system.currentTick - t0)).toFixed(1)}`);
     check(busy.avg < 52, "20 Bubies: the server keeps its 20 ticks a second");
     check(wood() === logs, "20 Bubies: every log once", `${wood()} of ${logs}, ${t} ticks`);
@@ -374,7 +385,8 @@ async function first() {
     dim().runCommand("time set 1000");
     dim().runCommand("difficulty normal");
     cfg.maxPerPlayer = 64;
-    const names = Object.keys(SCENES);
+    const only = typeof SELFTEST_ONLY === "string" && SELFTEST_ONLY ? SELFTEST_ONLY.split(",") : null;
+    const names = Object.keys(SCENES).filter((n) => !only || only.includes(n));
     for (let i = 0; i < names.length; i += 7) {
         await Promise.all(names.slice(i, i + 7).map(async (n, k) => {
             const a = new Arena(i + k, n);
