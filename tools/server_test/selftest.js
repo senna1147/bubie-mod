@@ -70,9 +70,19 @@ class Arena {
                 try { return !!dim().getBlock(this.p(x, 0, z)); } catch { return false; }
             })) break;
         }
-        this.fill(0, -10, 0, SIDE - 1, -2, SIDE - 1, "stone");
-        this.fill(0, -1, 0, SIDE - 1, -1, SIDE - 1, "grass_block");
-        this.fill(0, 0, 0, SIDE - 1, 30, SIDE - 1, "air");
+        // a block can be read a little before its whole chunk can be filled
+        for (let i = 0; ; i++) {
+            try {
+                this.fill(0, -10, 0, SIDE - 1, -2, SIDE - 1, "stone");
+                this.fill(0, -1, 0, SIDE - 1, -1, SIDE - 1, "grass_block");
+                this.fill(0, 0, 0, SIDE - 1, 30, SIDE - 1, "air");
+                if (i) log(`${this.name}: the ground was there after ${i * 10} more ticks`);
+                break;
+            } catch (err) {
+                if (i >= 200) throw err;
+                await system.waitTicks(10);
+            }
+        }
         await system.waitTicks(2);
     }
     bubie(x, z, set = {}) {

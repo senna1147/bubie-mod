@@ -64,6 +64,11 @@ def start(n, seconds):
 if __name__ == "__main__":
     install()
     good = start(1, FIRST)
-    good = start(2, 180) and good
+    # after a first start that broke off, the second would play the same scenes again among what they left lying about
+    if "[TEST] first start: " in (SERVER / "selftest1.log").read_text(errors="replace"):
+        good = start(2, 180) and good
+    else:
+        good = False
+        print("the first start did not get to its end: nothing saved to look at")
     print("all good" if good else "SOMETHING FAILED")
     sys.exit(0 if good else 1)
