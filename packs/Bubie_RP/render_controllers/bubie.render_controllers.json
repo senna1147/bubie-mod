@@ -1,0 +1,579 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.bubie.body": {
+      "arrays": {
+        "textures": {
+          "Array.body": [
+            "Texture.b_0_0",
+            "Texture.b_0_1",
+            "Texture.b_0_2",
+            "Texture.b_0_3",
+            "Texture.b_0_4",
+            "Texture.b_0_5",
+            "Texture.b_0_6",
+            "Texture.b_0_7",
+            "Texture.b_0_8",
+            "Texture.b_0_9",
+            "Texture.b_0_10",
+            "Texture.b_0_11",
+            "Texture.b_0_12",
+            "Texture.b_0_13",
+            "Texture.b_0_14",
+            "Texture.b_0_15",
+            "Texture.b_0_16",
+            "Texture.b_0_17",
+            "Texture.b_1_0",
+            "Texture.b_1_1",
+            "Texture.b_1_2",
+            "Texture.b_1_3",
+            "Texture.b_1_4",
+            "Texture.b_1_5",
+            "Texture.b_1_6",
+            "Texture.b_1_7",
+            "Texture.b_1_8",
+            "Texture.b_1_9",
+            "Texture.b_1_10",
+            "Texture.b_1_11",
+            "Texture.b_1_12",
+            "Texture.b_1_13",
+            "Texture.b_1_14",
+            "Texture.b_1_15",
+            "Texture.b_1_16",
+            "Texture.b_1_17",
+            "Texture.b_2_0",
+            "Texture.b_2_1",
+            "Texture.b_2_2",
+            "Texture.b_2_3",
+            "Texture.b_2_4",
+            "Texture.b_2_5",
+            "Texture.b_2_6",
+            "Texture.b_2_7",
+            "Texture.b_2_8",
+            "Texture.b_2_9",
+            "Texture.b_2_10",
+            "Texture.b_2_11",
+            "Texture.b_2_12",
+            "Texture.b_2_13",
+            "Texture.b_2_14",
+            "Texture.b_2_15",
+            "Texture.b_2_16",
+            "Texture.b_2_17",
+            "Texture.b_3_0",
+            "Texture.b_3_1",
+            "Texture.b_3_2",
+            "Texture.b_3_3",
+            "Texture.b_3_4",
+            "Texture.b_3_5",
+            "Texture.b_3_6",
+            "Texture.b_3_7",
+            "Texture.b_3_8",
+            "Texture.b_3_9",
+            "Texture.b_3_10",
+            "Texture.b_3_11",
+            "Texture.b_3_12",
+            "Texture.b_3_13",
+            "Texture.b_3_14",
+            "Texture.b_3_15",
+            "Texture.b_3_16",
+            "Texture.b_3_17",
+            "Texture.b_4_0",
+            "Texture.b_4_1",
+            "Texture.b_4_2",
+            "Texture.b_4_3",
+            "Texture.b_4_4",
+            "Texture.b_4_5",
+            "Texture.b_4_6",
+            "Texture.b_4_7",
+            "Texture.b_4_8",
+            "Texture.b_4_9",
+            "Texture.b_4_10",
+            "Texture.b_4_11",
+            "Texture.b_4_12",
+            "Texture.b_4_13",
+            "Texture.b_4_14",
+            "Texture.b_4_15",
+            "Texture.b_4_16",
+            "Texture.b_4_17",
+            "Texture.b_5_0",
+            "Texture.b_5_1",
+            "Texture.b_5_2",
+            "Texture.b_5_3",
+            "Texture.b_5_4",
+            "Texture.b_5_5",
+            "Texture.b_5_6",
+            "Texture.b_5_7",
+            "Texture.b_5_8",
+            "Texture.b_5_9",
+            "Texture.b_5_10",
+            "Texture.b_5_11",
+            "Texture.b_5_12",
+            "Texture.b_5_13",
+            "Texture.b_5_14",
+            "Texture.b_5_15",
+            "Texture.b_5_16",
+            "Texture.b_5_17",
+            "Texture.b_6_0",
+            "Texture.b_6_1",
+            "Texture.b_6_2",
+            "Texture.b_6_3",
+            "Texture.b_6_4",
+            "Texture.b_6_5",
+            "Texture.b_6_6",
+            "Texture.b_6_7",
+            "Texture.b_6_8",
+            "Texture.b_6_9",
+            "Texture.b_6_10",
+            "Texture.b_6_11",
+            "Texture.b_6_12",
+            "Texture.b_6_13",
+            "Texture.b_6_14",
+            "Texture.b_6_15",
+            "Texture.b_6_16",
+            "Texture.b_6_17",
+            "Texture.b_7_0",
+            "Texture.b_7_1",
+            "Texture.b_7_2",
+            "Texture.b_7_3",
+            "Texture.b_7_4",
+            "Texture.b_7_5",
+            "Texture.b_7_6",
+            "Texture.b_7_7",
+            "Texture.b_7_8",
+            "Texture.b_7_9",
+            "Texture.b_7_10",
+            "Texture.b_7_11",
+            "Texture.b_7_12",
+            "Texture.b_7_13",
+            "Texture.b_7_14",
+            "Texture.b_7_15",
+            "Texture.b_7_16",
+            "Texture.b_7_17"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.body[q.property('bubie:shell') * 18 + (q.property('bubie:outfit') == 0 ? q.property('bubie:cloth') : (11 + q.property('bubie:outfit')))]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "hood": "q.property('bubie:outfit') == 0"
+        }
+      ]
+    },
+    "controller.render.bubie.face": {
+      "arrays": {
+        "textures": {
+          "Array.face": [
+            "Texture.face_0",
+            "Texture.face_1",
+            "Texture.face_2",
+            "Texture.face_3",
+            "Texture.face_4",
+            "Texture.face_5",
+            "Texture.face_6",
+            "Texture.face_7"
+          ]
+        }
+      },
+      "geometry": "Geometry.face",
+      "materials": [
+        {
+          "*": "Material.glow"
+        }
+      ],
+      "textures": [
+        "Array.face[q.property('bubie:glow')]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "eyes_0": "v.show_eyes && v.eye == 0"
+        },
+        {
+          "eyes_w_0": "v.crt == 7 && q.property('bubie:fe') == 0"
+        },
+        {
+          "eyes_1": "v.show_eyes && v.eye == 1"
+        },
+        {
+          "eyes_w_1": "v.crt == 7 && q.property('bubie:fe') == 1"
+        },
+        {
+          "eyes_2": "v.show_eyes && v.eye == 2"
+        },
+        {
+          "eyes_w_2": "v.crt == 7 && q.property('bubie:fe') == 2"
+        },
+        {
+          "eyes_3": "v.show_eyes && v.eye == 3"
+        },
+        {
+          "eyes_w_3": "v.crt == 7 && q.property('bubie:fe') == 3"
+        },
+        {
+          "eyes_4": "v.show_eyes && v.eye == 4"
+        },
+        {
+          "eyes_w_4": "v.crt == 7 && q.property('bubie:fe') == 4"
+        },
+        {
+          "eyes_5": "v.show_eyes && v.eye == 5"
+        },
+        {
+          "eyes_w_5": "v.crt == 7 && q.property('bubie:fe') == 5"
+        },
+        {
+          "eyes_6": "v.show_eyes && v.eye == 6"
+        },
+        {
+          "eyes_w_6": "v.crt == 7 && q.property('bubie:fe') == 6"
+        },
+        {
+          "eyes_7": "v.show_eyes && v.eye == 7"
+        },
+        {
+          "eyes_w_7": "v.crt == 7 && q.property('bubie:fe') == 7"
+        },
+        {
+          "eyes_8": "v.show_eyes && v.eye == 8"
+        },
+        {
+          "eyes_w_8": "v.crt == 7 && q.property('bubie:fe') == 8"
+        },
+        {
+          "eyes_9": "v.show_eyes && v.eye == 9"
+        },
+        {
+          "eyes_w_9": "v.crt == 7 && q.property('bubie:fe') == 9"
+        },
+        {
+          "eyes_10": "v.show_eyes && v.eye == 10"
+        },
+        {
+          "eyes_w_10": "v.crt == 7 && q.property('bubie:fe') == 10"
+        },
+        {
+          "eyes_11": "v.show_eyes && v.eye == 11"
+        },
+        {
+          "eyes_w_11": "v.crt == 7 && q.property('bubie:fe') == 11"
+        },
+        {
+          "eyes_12": "v.show_eyes && v.eye == 12"
+        },
+        {
+          "eyes_w_12": "v.crt == 7 && q.property('bubie:fe') == 12"
+        },
+        {
+          "eyes_13": "v.show_eyes && v.eye == 13"
+        },
+        {
+          "eyes_w_13": "v.crt == 7 && q.property('bubie:fe') == 13"
+        },
+        {
+          "eyes_14": "v.show_eyes && v.eye == 14"
+        },
+        {
+          "eyes_w_14": "v.crt == 7 && q.property('bubie:fe') == 14"
+        },
+        {
+          "eyes_15": "v.show_eyes && v.eye == 15"
+        },
+        {
+          "eyes_w_15": "v.crt == 7 && q.property('bubie:fe') == 15"
+        },
+        {
+          "eyes_16": "v.show_eyes && v.eye == 16"
+        },
+        {
+          "eyes_w_16": "v.crt == 7 && q.property('bubie:fe') == 16"
+        },
+        {
+          "eyes_17": "v.show_eyes && v.eye == 17"
+        },
+        {
+          "eyes_w_17": "v.crt == 7 && q.property('bubie:fe') == 17"
+        },
+        {
+          "eyes_18": "v.show_eyes && v.eye == 18"
+        },
+        {
+          "eyes_w_18": "v.crt == 7 && q.property('bubie:fe') == 18"
+        },
+        {
+          "mouth_0": "v.show_mouth && v.mouth == 0"
+        },
+        {
+          "mouth_w_0": "v.crt == 7 && q.property('bubie:fm') == 0"
+        },
+        {
+          "mouth_1": "v.show_mouth && v.mouth == 1"
+        },
+        {
+          "mouth_w_1": "v.crt == 7 && q.property('bubie:fm') == 1"
+        },
+        {
+          "mouth_2": "v.show_mouth && v.mouth == 2"
+        },
+        {
+          "mouth_w_2": "v.crt == 7 && q.property('bubie:fm') == 2"
+        },
+        {
+          "mouth_3": "v.show_mouth && v.mouth == 3"
+        },
+        {
+          "mouth_w_3": "v.crt == 7 && q.property('bubie:fm') == 3"
+        },
+        {
+          "mouth_4": "v.show_mouth && v.mouth == 4"
+        },
+        {
+          "mouth_w_4": "v.crt == 7 && q.property('bubie:fm') == 4"
+        },
+        {
+          "mouth_5": "v.show_mouth && v.mouth == 5"
+        },
+        {
+          "mouth_w_5": "v.crt == 7 && q.property('bubie:fm') == 5"
+        },
+        {
+          "mouth_6": "v.show_mouth && v.mouth == 6"
+        },
+        {
+          "mouth_w_6": "v.crt == 7 && q.property('bubie:fm') == 6"
+        },
+        {
+          "mouth_7": "v.show_mouth && v.mouth == 7"
+        },
+        {
+          "mouth_w_7": "v.crt == 7 && q.property('bubie:fm') == 7"
+        },
+        {
+          "mouth_8": "v.show_mouth && v.mouth == 8"
+        },
+        {
+          "mouth_w_8": "v.crt == 7 && q.property('bubie:fm') == 8"
+        },
+        {
+          "mouth_9": "v.show_mouth && v.mouth == 9"
+        },
+        {
+          "mouth_w_9": "v.crt == 7 && q.property('bubie:fm') == 9"
+        },
+        {
+          "eq_0": "v.crt == 0 && v.scr == 1 && v.eq == 0"
+        },
+        {
+          "eq_1": "v.crt == 0 && v.scr == 1 && v.eq == 1"
+        },
+        {
+          "eq_2": "v.crt == 0 && v.scr == 1 && v.eq == 2"
+        },
+        {
+          "eq_3": "v.crt == 0 && v.scr == 1 && v.eq == 3"
+        },
+        {
+          "eq_4": "v.crt == 0 && v.scr == 1 && v.eq == 4"
+        },
+        {
+          "eq_5": "v.crt == 0 && v.scr == 1 && v.eq == 5"
+        },
+        {
+          "eq_6": "v.crt == 0 && v.scr == 1 && v.eq == 6"
+        },
+        {
+          "eq_7": "v.crt == 0 && v.scr == 1 && v.eq == 7"
+        },
+        {
+          "glitch_0": "v.crt == 0 && v.scr == 4 && v.gl == 0"
+        },
+        {
+          "glitch_1": "v.crt == 0 && v.scr == 4 && v.gl == 1"
+        },
+        {
+          "glitch_2": "v.crt == 0 && v.scr == 4 && v.gl == 2"
+        },
+        {
+          "glitch_3": "v.crt == 0 && v.scr == 4 && v.gl == 3"
+        },
+        {
+          "crt_dot": "v.crt == 2"
+        },
+        {
+          "crt_line": "v.crt == 3"
+        },
+        {
+          "crt_full": "v.crt == 4"
+        },
+        {
+          "crt_band": "v.crt == 5"
+        },
+        {
+          "crt_mask": "v.crt == 6"
+        },
+        {
+          "crt_flash": "v.crt == 7"
+        },
+        {
+          "scan_crt": "v.crt == 8"
+        },
+        {
+          "scan_saver": "v.crt == 0 && v.scr == 3"
+        },
+        {
+          "saver_a": "v.crt == 0 && v.scr == 3"
+        },
+        {
+          "saver_b": "v.crt == 0 && v.scr == 3"
+        },
+        {
+          "saver_c": "v.crt == 0 && v.scr == 3"
+        },
+        {
+          "batt_frame": "v.crt == 0 && v.scr == 2"
+        },
+        {
+          "batt_bars_0": "v.crt == 0 && v.scr == 2 && v.batt == 0"
+        },
+        {
+          "batt_bars_1": "v.crt == 0 && v.scr == 2 && v.batt == 1"
+        },
+        {
+          "batt_bars_2": "v.crt == 0 && v.scr == 2 && v.batt == 2"
+        },
+        {
+          "batt_bars_3": "v.crt == 0 && v.scr == 2 && v.batt == 3"
+        },
+        {
+          "batt_bars_4": "v.crt == 0 && v.scr == 2 && v.batt == 4"
+        },
+        {
+          "batt_bars_5": "v.crt == 0 && v.scr == 2 && v.batt == 5"
+        },
+        {
+          "batt_pulse_0": "v.crt == 0 && v.scr == 2 && v.batt == 0 && v.pulse"
+        },
+        {
+          "batt_pulse_1": "v.crt == 0 && v.scr == 2 && v.batt == 1 && v.pulse"
+        },
+        {
+          "batt_pulse_2": "v.crt == 0 && v.scr == 2 && v.batt == 2 && v.pulse"
+        },
+        {
+          "batt_pulse_3": "v.crt == 0 && v.scr == 2 && v.batt == 3 && v.pulse"
+        },
+        {
+          "batt_pulse_4": "v.crt == 0 && v.scr == 2 && v.batt == 4 && v.pulse"
+        }
+      ]
+    },
+    "controller.render.bubie.outfit_head": {
+      "arrays": {
+        "geometries": {
+          "Array.outfit_head": [
+            "Geometry.gear_none",
+            "Geometry.gear_head_1",
+            "Geometry.gear_head_2",
+            "Geometry.gear_head_3",
+            "Geometry.gear_head_4",
+            "Geometry.gear_head_5",
+            "Geometry.gear_head_6"
+          ]
+        }
+      },
+      "geometry": "Array.outfit_head[q.property('bubie:outfit')]",
+      "materials": [
+        {
+          "*": "Material.glow"
+        }
+      ],
+      "textures": [
+        "Texture.gear"
+      ]
+    },
+    "controller.render.bubie.outfit_body": {
+      "arrays": {
+        "geometries": {
+          "Array.outfit_body": [
+            "Geometry.gear_none",
+            "Geometry.gear_body_1",
+            "Geometry.gear_body_2",
+            "Geometry.gear_body_3",
+            "Geometry.gear_body_4",
+            "Geometry.gear_body_5",
+            "Geometry.gear_body_6"
+          ]
+        }
+      },
+      "geometry": "Array.outfit_body[q.property('bubie:outfit')]",
+      "materials": [
+        {
+          "*": "Material.glow"
+        }
+      ],
+      "textures": [
+        "Texture.gear"
+      ]
+    },
+    "controller.render.bubie.hat": {
+      "arrays": {
+        "geometries": {
+          "Array.hat": [
+            "Geometry.gear_none",
+            "Geometry.gear_hat_1",
+            "Geometry.gear_hat_2",
+            "Geometry.gear_hat_3",
+            "Geometry.gear_hat_4",
+            "Geometry.gear_hat_5",
+            "Geometry.gear_hat_6",
+            "Geometry.gear_hat_7",
+            "Geometry.gear_hat_8"
+          ]
+        }
+      },
+      "geometry": "Array.hat[q.property('bubie:hat')]",
+      "materials": [
+        {
+          "*": "Material.glow"
+        }
+      ],
+      "textures": [
+        "Texture.gear"
+      ]
+    },
+    "controller.render.bubie.dj": {
+      "geometry": "Geometry.gear_dj",
+      "materials": [
+        {
+          "*": "Material.glow"
+        }
+      ],
+      "textures": [
+        "Texture.gear"
+      ]
+    },
+    "controller.render.bubie.station_core": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

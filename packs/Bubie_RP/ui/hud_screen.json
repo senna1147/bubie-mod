@@ -1,0 +1,8853 @@
+{
+ "namespace": "hud",
+ "bubie_cards": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "anchor_from": "top_left",
+  "anchor_to": "top_left",
+  "layer": 5,
+  "controls": [
+   {
+    "heading": {
+     "type": "label",
+     "text": "bubie.m.my_bubies",
+     "localize": true,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "shadow": true,
+     "size": [
+      128,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      36,
+      7
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~bubiehud~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "card0": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/card",
+     "size": [
+      128,
+      33
+     ],
+     "layer": 1,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      34,
+      19
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0on~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "glow0_0": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gaa",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0gaa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow0_1": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gab",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0gab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow0_2": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gac",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0gac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow0_3": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gad",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0gad~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow0_4": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gae",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0gae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow0_5": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gaf",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0gaf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow0_6": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gag",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0gag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow0_7": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gah",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0gah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "eyes0_0": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eaa",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eaa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_1": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eab",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_2": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eac",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_3": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_ead",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0ead~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_4": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eae",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_5": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eaf",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eaf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_6": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eag",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_7": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eah",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_8": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eai",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eai~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_9": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eaj",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eaj~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_10": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eak",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eak~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_11": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eal",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eal~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_12": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eam",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eam~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_13": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_ean",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0ean~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_14": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eao",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eao~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_15": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eap",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eap~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_16": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eaq",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eaq~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_17": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_ear",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0ear~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes0_18": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eas",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      28
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0eas~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth0_0": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_maa",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      39
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0maa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth0_1": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mab",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      39
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0mab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth0_2": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mac",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      39
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0mac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth0_3": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mad",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      39
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0mad~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth0_4": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mae",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      39
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0mae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth0_5": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_maf",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      39
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0maf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth0_6": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mag",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      39
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0mag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth0_7": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mah",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      39
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0mah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth0_8": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mai",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      39
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0mai~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth0_9": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_maj",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      39
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0maj~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth0_10": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mak",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      39
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0mak~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_0": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/caa",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0baa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_1": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cad",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_2": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cag",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_3": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/caj",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bad~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_4": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cam",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_5": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cap",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0baf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_6": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cas",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_7": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cav",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_8": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cay",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bai~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_9": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbb",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0baj~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_10": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbe",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bak~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_11": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbh",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bal~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_12": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbk",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bam~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_13": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbn",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0ban~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_14": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbq",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bao~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_15": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbt",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bap~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_16": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbw",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0baq~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_17": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbz",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bar~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_18": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccc",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bas~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_19": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccf",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bat~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_20": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cci",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bau~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_21": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccl",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bav~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_22": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cco",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0baw~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_23": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccr",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bax~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_24": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccu",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bay~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_25": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccx",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0baz~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar0_26": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cda",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      44
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0bba~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_aa": {
+     "type": "label",
+     "text": "bubie.h.aa",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0saa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ab": {
+     "type": "label",
+     "text": "bubie.h.ab",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ac": {
+     "type": "label",
+     "text": "bubie.h.ac",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ad": {
+     "type": "label",
+     "text": "bubie.h.ad",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sad~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ae": {
+     "type": "label",
+     "text": "bubie.h.ae",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_af": {
+     "type": "label",
+     "text": "bubie.h.af",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0saf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ag": {
+     "type": "label",
+     "text": "bubie.h.ag",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ah": {
+     "type": "label",
+     "text": "bubie.h.ah",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ai": {
+     "type": "label",
+     "text": "bubie.h.ai",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sai~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_aj": {
+     "type": "label",
+     "text": "bubie.h.aj",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0saj~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ak": {
+     "type": "label",
+     "text": "bubie.h.ak",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sak~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_al": {
+     "type": "label",
+     "text": "bubie.h.al",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sal~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_am": {
+     "type": "label",
+     "text": "bubie.h.am",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sam~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_an": {
+     "type": "label",
+     "text": "bubie.h.an",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0san~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ao": {
+     "type": "label",
+     "text": "bubie.h.ao",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sao~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ap": {
+     "type": "label",
+     "text": "bubie.h.ap",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sap~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_aq": {
+     "type": "label",
+     "text": "bubie.h.aq",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0saq~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ar": {
+     "type": "label",
+     "text": "bubie.h.ar",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sar~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_as": {
+     "type": "label",
+     "text": "bubie.h.as",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sas~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_at": {
+     "type": "label",
+     "text": "bubie.h.at",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sat~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_au": {
+     "type": "label",
+     "text": "bubie.h.au",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sau~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_av": {
+     "type": "label",
+     "text": "bubie.h.av",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sav~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_aw": {
+     "type": "label",
+     "text": "bubie.h.aw",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0saw~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ax": {
+     "type": "label",
+     "text": "bubie.h.ax",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sax~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ay": {
+     "type": "label",
+     "text": "bubie.h.ay",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0say~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_az": {
+     "type": "label",
+     "text": "bubie.h.az",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0saz~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_ba": {
+     "type": "label",
+     "text": "bubie.h.ba",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sba~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_bb": {
+     "type": "label",
+     "text": "bubie.h.bb",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sbb~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_bc": {
+     "type": "label",
+     "text": "bubie.h.bc",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sbc~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_bd": {
+     "type": "label",
+     "text": "bubie.h.bd",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sbd~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_be": {
+     "type": "label",
+     "text": "bubie.h.be",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sbe~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_bf": {
+     "type": "label",
+     "text": "bubie.h.bf",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0sbf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status0_zz": {
+     "type": "label",
+     "text": "bubie.h.zz",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      33
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~0szz~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "card1": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/card",
+     "size": [
+      128,
+      33
+     ],
+     "layer": 1,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      34,
+      54
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1on~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "glow1_0": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gaa",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1gaa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow1_1": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gab",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1gab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow1_2": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gac",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1gac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow1_3": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gad",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1gad~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow1_4": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gae",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1gae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow1_5": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gaf",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1gaf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow1_6": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gag",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1gag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow1_7": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gah",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1gah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "eyes1_0": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eaa",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eaa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_1": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eab",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_2": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eac",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_3": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_ead",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1ead~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_4": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eae",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_5": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eaf",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eaf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_6": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eag",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_7": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eah",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_8": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eai",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eai~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_9": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eaj",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eaj~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_10": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eak",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eak~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_11": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eal",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eal~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_12": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eam",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eam~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_13": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_ean",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1ean~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_14": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eao",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eao~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_15": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eap",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eap~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_16": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eaq",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eaq~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_17": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_ear",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1ear~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes1_18": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eas",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      63
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1eas~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth1_0": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_maa",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      74
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1maa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth1_1": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mab",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      74
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1mab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth1_2": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mac",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      74
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1mac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth1_3": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mad",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      74
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1mad~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth1_4": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mae",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      74
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1mae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth1_5": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_maf",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      74
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1maf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth1_6": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mag",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      74
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1mag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth1_7": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mah",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      74
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1mah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth1_8": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mai",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      74
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1mai~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth1_9": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_maj",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      74
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1maj~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth1_10": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mak",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      74
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1mak~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_0": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/caa",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1baa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_1": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cad",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_2": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cag",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_3": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/caj",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bad~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_4": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cam",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_5": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cap",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1baf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_6": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cas",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_7": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cav",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_8": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cay",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bai~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_9": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbb",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1baj~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_10": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbe",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bak~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_11": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbh",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bal~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_12": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbk",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bam~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_13": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbn",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1ban~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_14": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbq",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bao~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_15": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbt",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bap~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_16": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbw",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1baq~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_17": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbz",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bar~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_18": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccc",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bas~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_19": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccf",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bat~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_20": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cci",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bau~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_21": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccl",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bav~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_22": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cco",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1baw~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_23": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccr",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bax~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_24": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccu",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bay~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_25": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccx",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1baz~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar1_26": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cda",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      79
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1bba~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_aa": {
+     "type": "label",
+     "text": "bubie.h.aa",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1saa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ab": {
+     "type": "label",
+     "text": "bubie.h.ab",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ac": {
+     "type": "label",
+     "text": "bubie.h.ac",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ad": {
+     "type": "label",
+     "text": "bubie.h.ad",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sad~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ae": {
+     "type": "label",
+     "text": "bubie.h.ae",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_af": {
+     "type": "label",
+     "text": "bubie.h.af",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1saf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ag": {
+     "type": "label",
+     "text": "bubie.h.ag",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ah": {
+     "type": "label",
+     "text": "bubie.h.ah",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ai": {
+     "type": "label",
+     "text": "bubie.h.ai",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sai~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_aj": {
+     "type": "label",
+     "text": "bubie.h.aj",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1saj~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ak": {
+     "type": "label",
+     "text": "bubie.h.ak",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sak~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_al": {
+     "type": "label",
+     "text": "bubie.h.al",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sal~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_am": {
+     "type": "label",
+     "text": "bubie.h.am",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sam~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_an": {
+     "type": "label",
+     "text": "bubie.h.an",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1san~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ao": {
+     "type": "label",
+     "text": "bubie.h.ao",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sao~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ap": {
+     "type": "label",
+     "text": "bubie.h.ap",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sap~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_aq": {
+     "type": "label",
+     "text": "bubie.h.aq",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1saq~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ar": {
+     "type": "label",
+     "text": "bubie.h.ar",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sar~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_as": {
+     "type": "label",
+     "text": "bubie.h.as",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sas~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_at": {
+     "type": "label",
+     "text": "bubie.h.at",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sat~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_au": {
+     "type": "label",
+     "text": "bubie.h.au",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sau~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_av": {
+     "type": "label",
+     "text": "bubie.h.av",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sav~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_aw": {
+     "type": "label",
+     "text": "bubie.h.aw",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1saw~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ax": {
+     "type": "label",
+     "text": "bubie.h.ax",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sax~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ay": {
+     "type": "label",
+     "text": "bubie.h.ay",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1say~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_az": {
+     "type": "label",
+     "text": "bubie.h.az",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1saz~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_ba": {
+     "type": "label",
+     "text": "bubie.h.ba",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sba~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_bb": {
+     "type": "label",
+     "text": "bubie.h.bb",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sbb~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_bc": {
+     "type": "label",
+     "text": "bubie.h.bc",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sbc~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_bd": {
+     "type": "label",
+     "text": "bubie.h.bd",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sbd~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_be": {
+     "type": "label",
+     "text": "bubie.h.be",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sbe~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_bf": {
+     "type": "label",
+     "text": "bubie.h.bf",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1sbf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status1_zz": {
+     "type": "label",
+     "text": "bubie.h.zz",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      68
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~1szz~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "card2": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/card",
+     "size": [
+      128,
+      33
+     ],
+     "layer": 1,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      34,
+      89
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2on~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "glow2_0": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gaa",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2gaa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow2_1": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gab",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2gab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow2_2": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gac",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2gac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow2_3": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gad",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2gad~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow2_4": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gae",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2gae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow2_5": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gaf",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2gaf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow2_6": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gag",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2gag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "glow2_7": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/gah",
+     "size": [
+      30,
+      15
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2gah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "keep_ratio": false
+    }
+   },
+   {
+    "eyes2_0": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eaa",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eaa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_1": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eab",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_2": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eac",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_3": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_ead",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2ead~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_4": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eae",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_5": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eaf",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eaf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_6": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eag",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_7": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eah",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_8": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eai",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eai~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_9": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eaj",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eaj~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_10": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eak",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eak~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_11": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eal",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eal~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_12": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eam",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eam~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_13": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_ean",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2ean~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_14": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eao",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eao~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_15": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eap",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eap~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_16": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eaq",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eaq~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_17": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_ear",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2ear~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "eyes2_18": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_eas",
+     "size": [
+      30,
+      11
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      98
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2eas~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth2_0": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_maa",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      109
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2maa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth2_1": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mab",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      109
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2mab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth2_2": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mac",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      109
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2mac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth2_3": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mad",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      109
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2mad~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth2_4": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mae",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      109
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2mae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth2_5": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_maf",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      109
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2maf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth2_6": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mag",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      109
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2mag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth2_7": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mah",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      109
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2mah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth2_8": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mai",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      109
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2mai~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth2_9": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_maj",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      109
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2maj~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "mouth2_10": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/face/mask_mak",
+     "size": [
+      30,
+      4
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      40,
+      109
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2mak~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_0": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/caa",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2baa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_1": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cad",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_2": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cag",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_3": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/caj",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bad~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_4": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cam",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_5": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cap",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2baf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_6": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cas",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_7": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cav",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_8": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cay",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bai~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_9": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbb",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2baj~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_10": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbe",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bak~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_11": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbh",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bal~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_12": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbk",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bam~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_13": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbn",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2ban~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_14": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbq",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bao~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_15": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbt",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bap~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_16": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbw",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2baq~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_17": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cbz",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bar~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_18": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccc",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bas~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_19": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccf",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bat~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_20": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cci",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bau~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_21": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccl",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bav~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_22": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cco",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2baw~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_23": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccr",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bax~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_24": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccu",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bay~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_25": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/ccx",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2baz~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "bar2_26": {
+     "type": "image",
+     "texture": "textures/bubie/ui2/bar/cda",
+     "size": [
+      80,
+      5
+     ],
+     "layer": 2,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      75,
+      114
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2bba~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_aa": {
+     "type": "label",
+     "text": "bubie.h.aa",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2saa~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ab": {
+     "type": "label",
+     "text": "bubie.h.ab",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sab~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ac": {
+     "type": "label",
+     "text": "bubie.h.ac",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sac~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ad": {
+     "type": "label",
+     "text": "bubie.h.ad",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sad~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ae": {
+     "type": "label",
+     "text": "bubie.h.ae",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sae~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_af": {
+     "type": "label",
+     "text": "bubie.h.af",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2saf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ag": {
+     "type": "label",
+     "text": "bubie.h.ag",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sag~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ah": {
+     "type": "label",
+     "text": "bubie.h.ah",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sah~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ai": {
+     "type": "label",
+     "text": "bubie.h.ai",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sai~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_aj": {
+     "type": "label",
+     "text": "bubie.h.aj",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2saj~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ak": {
+     "type": "label",
+     "text": "bubie.h.ak",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sak~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_al": {
+     "type": "label",
+     "text": "bubie.h.al",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sal~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_am": {
+     "type": "label",
+     "text": "bubie.h.am",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sam~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_an": {
+     "type": "label",
+     "text": "bubie.h.an",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2san~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ao": {
+     "type": "label",
+     "text": "bubie.h.ao",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sao~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ap": {
+     "type": "label",
+     "text": "bubie.h.ap",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sap~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_aq": {
+     "type": "label",
+     "text": "bubie.h.aq",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2saq~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ar": {
+     "type": "label",
+     "text": "bubie.h.ar",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sar~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_as": {
+     "type": "label",
+     "text": "bubie.h.as",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sas~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_at": {
+     "type": "label",
+     "text": "bubie.h.at",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sat~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_au": {
+     "type": "label",
+     "text": "bubie.h.au",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sau~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_av": {
+     "type": "label",
+     "text": "bubie.h.av",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sav~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_aw": {
+     "type": "label",
+     "text": "bubie.h.aw",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2saw~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ax": {
+     "type": "label",
+     "text": "bubie.h.ax",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sax~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ay": {
+     "type": "label",
+     "text": "bubie.h.ay",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2say~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_az": {
+     "type": "label",
+     "text": "bubie.h.az",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2saz~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_ba": {
+     "type": "label",
+     "text": "bubie.h.ba",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sba~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_bb": {
+     "type": "label",
+     "text": "bubie.h.bb",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sbb~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_bc": {
+     "type": "label",
+     "text": "bubie.h.bc",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sbc~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_bd": {
+     "type": "label",
+     "text": "bubie.h.bd",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sbd~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_be": {
+     "type": "label",
+     "text": "bubie.h.be",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sbe~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_bf": {
+     "type": "label",
+     "text": "bubie.h.bf",
+     "localize": true,
+     "color": [
+      0.376,
+      0.357,
+      0.329
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2sbf~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "status2_zz": {
+     "type": "label",
+     "text": "bubie.h.zz",
+     "localize": true,
+     "color": [
+      0.71,
+      0.275,
+      0.227
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      10
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      103
+     ],
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~2szz~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "names": {
+     "type": "label",
+     "text": "#text",
+     "localize": false,
+     "color": [
+      0.231,
+      0.208,
+      0.216
+     ],
+     "shadow": false,
+     "size": [
+      84,
+      105
+     ],
+     "layer": 3,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      76,
+      10.5
+     ],
+     "line_padding": 25,
+     "bindings": [
+      {
+       "binding_name": "#hud_title_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not ((#hud_title_text_string - '~bubiehud~') = #hud_title_text_string))",
+       "target_property_name": "#visible"
+      },
+      {
+       "binding_name": "#hud_subtitle_text_string"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(#hud_subtitle_text_string - '~bubienames~')",
+       "target_property_name": "#text"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "root_panel": {
+  "modifications": [
+   {
+    "array_name": "controls",
+    "operation": "insert_front",
+    "value": [
+     {
+      "bubie_cards@hud.bubie_cards": {}
+     }
+    ]
+   }
+  ]
+ },
+ "hud_title_text": {
+  "bindings": [
+   {
+    "binding_name": "#hud_title_text_string"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "((#hud_title_text_string - '~bubiehud~') = #hud_title_text_string)",
+    "target_property_name": "#visible"
+   }
+  ]
+ }
+}

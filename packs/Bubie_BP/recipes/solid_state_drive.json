@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "bubie:solid_state_drive"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "QGQ",
+      "RDR",
+      "QGQ"
+    ],
+    "key": {
+      "Q": {
+        "item": "minecraft:quartz"
+      },
+      "G": {
+        "item": "minecraft:gold_ingot"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "D": {
+        "item": "minecraft:diamond"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:diamond"
+      }
+    ],
+    "result": {
+      "item": "bubie:solid_state_drive",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "bubie-bedrock",
+  "version": "1.0.0",
+  "description": "Bubie for Minecraft Bedrock: build tools, type-check and tests",
+  "scripts": {
+    "check": "tools/check_api.sh",
+    "test": "node --import ./tests/sim/register.mjs --test tests/*.test.mjs",
+    "pack": "python3 tools/pack.py"
+  },
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@minecraft/server": "2.4.0",
+    "@minecraft/server-ui": "2.0.0",
+    "@minecraft/vanilla-data": "1.26.70",
+    "typescript": "7.1.2"
+  }
+}

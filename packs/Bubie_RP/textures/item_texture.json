@@ -1,0 +1,39 @@
+{
+  "resource_pack_name": "bubie",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "bubie": {
+      "textures": "textures/bubie/items/bubie"
+    },
+    "bubie_clipboard": {
+      "textures": "textures/bubie/items/bubie_clipboard"
+    },
+    "bubie_chip_efficiency": {
+      "textures": "textures/bubie/items/chip_efficiency"
+    },
+    "bubie_chip_magnet": {
+      "textures": "textures/bubie/items/chip_magnet"
+    },
+    "bubie_chip_program": {
+      "textures": "textures/bubie/items/chip_program"
+    },
+    "bubie_chip_range": {
+      "textures": "textures/bubie/items/chip_range"
+    },
+    "bubie_chip_smelting": {
+      "textures": "textures/bubie/items/chip_smelting"
+    },
+    "bubie_chip_speed": {
+      "textures": "textures/bubie/items/chip_speed"
+    },
+    "bubie_hard_drive": {
+      "textures": "textures/bubie/items/hard_drive"
+    },
+    "bubie_solid_state_drive": {
+      "textures": "textures/bubie/items/solid_state_drive"
+    },
+    "bubie_wireless_station": {
+      "textures": "textures/bubie/items/wireless_station"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "bubie:station_core",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/bubie/empty"
+      },
+      "geometry": {
+        "default": "geometry.bubie.empty"
+      },
+      "render_controllers": [
+        "controller.render.bubie.station_core"
+      ]
+    }
+  }
+}

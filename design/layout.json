@@ -1,0 +1,106 @@
+{
+  "canvas": {
+    "gui": [480, 216],
+    "scale": 5,
+    "output": [2400, 1080],
+    "unit": "GUI px, [x, y, w, h], origin top-left"
+  },
+  "palette": {
+    "outline": "#3B3537",
+    "casing_hi": "#FFF9EE",
+    "casing": "#F3E7D5",
+    "casing_shade": "#DDCBB2",
+    "casing_deep": "#BFA586",
+    "slot": "#E8DEC9",
+    "slot_locked": "#E2D6C2",
+    "screen": "#2A2629",
+    "screen_deep": "#1B181E",
+    "screen_line": "#3A3436",
+    "screen_hover": "#4A4347",
+    "amber_light": "#FFE6B0",
+    "amber": "#F4BF69",
+    "amber_dark": "#C98F3A",
+    "ink": "#3B3537",
+    "ink_soft": "#605B54",
+    "dim": "#9E978C",
+    "red": "#E86A5A",
+    "green": "#8FD18A"
+  },
+  "menu_frame": {
+    "casing": [28, 5, 424, 206],
+    "tab_rail": [35, 13, 40, 190],
+    "tab(i)": ["37", "16+37*i", 36, 36],
+    "tabs": ["Status", "Job", "Items", "Area", "DJ"],
+    "content": [83, 13, 250, 190],
+    "name": [342, 20],
+    "close": [415, 10, 30, 26],
+    "right_screen": [342, 41, 102, 162],
+    "face": [348, 47, 90, 45],
+    "status_text": [347, 99],
+    "battery_bar": [348, 112, 66, 6],
+    "battery_percent": [419, 111],
+    "mode(i)": ["346", "124+26*i", 94, 24],
+    "modes": ["Follow", "Stay", "Work"]
+  },
+  "status": {
+    "job_card": [83, 28, 250, 46],
+    "job_icon": [90, 35, 32, 32],
+    "health_bar": [133, 84, 198, 6],
+    "energy_bar": [133, 99, 156, 6],
+    "minutes_left": [299, 98],
+    "chip_card(i)": ["83+127*i", "126", 122, 30],
+    "edit_my_bubie": [83, 167, 123, 34],
+    "deliver_to_station": [210, 167, 123, 34]
+  },
+  "job": {
+    "grid_panel": [83, 27, 250, 115],
+    "cell(col,row)": ["86+82*col", "30+28*row", 80, 26],
+    "order": ["None", "Lumberjack", "Digger", "Quarry", "Farmer", "Miner", "Collector", "Courier", "Guard", "Rancher", "Dummy"],
+    "description": [83, 148, 250, 26],
+    "option(i)": ["83+63*i", "179", 61, 24]
+  },
+  "items": {
+    "slot_size": 18,
+    "slot_pitch": 20,
+    "storage(col,row)": ["84+20*col", "28+20*row"],
+    "storage_rows": 4,
+    "inventory(col,row)": ["84+20*col", "124+20*row"],
+    "inventory_rows": "0-2 inventory, 3 hotbar",
+    "tool": [273, 28],
+    "fuel": [273, 52],
+    "drive": [273, 76],
+    "chip(col,row)": ["273+20*col", "114+20*row"]
+  },
+  "area": {
+    "area_card": [83, 28, 250, 42],
+    "radius_minus": [199, 33, 32, 32],
+    "radius_plus": [297, 33, 32, 32],
+    "chest_card": [83, 77, 250, 37],
+    "home_card": [83, 121, 250, 37],
+    "forget_chest": [251, 82, 77, 27],
+    "forget_home": [251, 126, 77, 27],
+    "show_in_world": [83, 167, 250, 34]
+  },
+  "editor": {
+    "casing": [180, 5, 272, 206],
+    "tabs": {"Appearance": [188, 12, 74, 24], "Outfits": [265, 12, 64, 24], "Firmware": [332, 12, 66, 24]},
+    "close": [414, 10, 30, 26],
+    "swatch(i)": ["188+21*i", "row y", 19, 18],
+    "swatch_row_y": {"Casing": 52, "Hoodie": 84, "Screen light": 116},
+    "eyes": [188, 148, 125, 25],
+    "mouth": [319, 148, 125, 25],
+    "random": [188, 180, 62, 24],
+    "default": [254, 180, 62, 24],
+    "save": [348, 180, 96, 24],
+    "turn_left": [50, 172, 34, 30],
+    "turn_right": [116, 172, 34, 30]
+  },
+  "hud": {
+    "bubie_card(i)": ["34", "19+35*i", 128, 33],
+    "card_face": "30x15 at +6,+9",
+    "card_text_x": "+42",
+    "card_battery_bar": "+42,+26,78,3",
+    "interact_button": "centred, y 150, h 24",
+    "vanilla_hotbar": [150, 193, 180, 22]
+  }
+}

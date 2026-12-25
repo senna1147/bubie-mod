@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "pack.name",
+    "description": "pack.description",
+    "uuid": "d666660b-c844-431b-a11b-66b7179521f0",
+    "version": [
+      1,
+      1,
+      6
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      130
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3a7f0d7b-cfd2-44df-948a-404ec6afd927",
+      "version": [
+        1,
+        1,
+        6
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "cf2f939d-d2f0-4e67-84c3-fe33c3c048f2",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        1,
+        6
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9b9f8961-2e7f-4dc0-9a85-89c624ae4f50",
+      "version": [
+        1,
+        1,
+        6
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.4.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Senna"
+    ],
+    "license": "MIT",
+    "url": "https://github.com/senna1147/bubie-mod"
+  }
+}

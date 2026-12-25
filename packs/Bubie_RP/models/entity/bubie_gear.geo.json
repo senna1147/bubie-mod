@@ -1,0 +1,2854 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.none",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.head_1",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "santa_hat",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "santa_brim",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "santa_hat",
+          "cubes": [
+            {
+              "origin": [
+                -6.5,
+                15.5,
+                -4.5
+              ],
+              "size": [
+                13,
+                2,
+                9
+              ],
+              "uv": [
+                128,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "santa_base",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "santa_hat",
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                17.5,
+                -3.5
+              ],
+              "size": [
+                9,
+                2,
+                7
+              ],
+              "uv": [
+                128,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "name": "santa_middle",
+          "pivot": [
+            0.0,
+            19.5,
+            0.0
+          ],
+          "parent": "santa_hat",
+          "rotation": [
+            0.0,
+            0.0,
+            10.313
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.0,
+                19.5,
+                -2.5
+              ],
+              "size": [
+                6,
+                2,
+                5
+              ],
+              "uv": [
+                128,
+                22
+              ]
+            }
+          ]
+        },
+        {
+          "name": "santa_tip",
+          "pivot": [
+            1.0,
+            21.0,
+            0.0
+          ],
+          "parent": "santa_hat",
+          "rotation": [
+            0.0,
+            0.0,
+            31.513
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.0,
+                21.0,
+                -2.0
+              ],
+              "size": [
+                4,
+                2,
+                4
+              ],
+              "uv": [
+                128,
+                30
+              ]
+            }
+          ]
+        },
+        {
+          "name": "santa_pompom",
+          "pivot": [
+            4.0,
+            23.0,
+            0.0
+          ],
+          "parent": "santa_tip",
+          "cubes": [
+            {
+              "origin": [
+                2.5,
+                21.5,
+                -1.5
+              ],
+              "size": [
+                3,
+                3,
+                3
+              ],
+              "uv": [
+                128,
+                37
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.body_1",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.head_2",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "elf_hat",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "elf_brim",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "elf_hat",
+          "cubes": [
+            {
+              "origin": [
+                -6.5,
+                15.5,
+                -4.5
+              ],
+              "size": [
+                13,
+                2,
+                9
+              ],
+              "uv": [
+                192,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "elf_base",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "elf_hat",
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                17.5,
+                -3.5
+              ],
+              "size": [
+                9,
+                2,
+                7
+              ],
+              "uv": [
+                192,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "name": "elf_middle",
+          "pivot": [
+            0.0,
+            19.5,
+            0.0
+          ],
+          "parent": "elf_hat",
+          "rotation": [
+            0.0,
+            0.0,
+            -6.875
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.0,
+                19.5,
+                -2.5
+              ],
+              "size": [
+                6,
+                3,
+                5
+              ],
+              "uv": [
+                192,
+                22
+              ]
+            }
+          ]
+        },
+        {
+          "name": "elf_tip",
+          "pivot": [
+            0.0,
+            22.5,
+            -0.5
+          ],
+          "parent": "elf_hat",
+          "rotation": [
+            -6.875,
+            0.0,
+            -17.189
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                22.5,
+                -2.0
+              ],
+              "size": [
+                3,
+                3,
+                3
+              ],
+              "uv": [
+                192,
+                31
+              ]
+            }
+          ]
+        },
+        {
+          "name": "elf_bell",
+          "pivot": [
+            0.0,
+            25.5,
+            -0.5
+          ],
+          "parent": "elf_tip",
+          "cubes": [
+            {
+              "origin": [
+                -1.0,
+                24.5,
+                -1.5
+              ],
+              "size": [
+                2,
+                2,
+                2
+              ],
+              "uv": [
+                192,
+                38
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.body_2",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "elf_collar",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "parent": "torso",
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                6.5,
+                -2.5
+              ],
+              "size": [
+                7,
+                1,
+                5
+              ],
+              "uv": [
+                192,
+                44
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.head_3",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "maid_band",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "maid_band_strip",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "maid_band",
+          "cubes": [
+            {
+              "origin": [
+                -6.5,
+                15.8,
+                -2.0
+              ],
+              "size": [
+                13,
+                1,
+                3
+              ],
+              "uv": [
+                128,
+                64
+              ]
+            }
+          ]
+        },
+        {
+          "name": "maid_frill_center",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "maid_band",
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                16.8,
+                -1.0
+              ],
+              "size": [
+                9,
+                2,
+                1
+              ],
+              "uv": [
+                128,
+                70
+              ]
+            }
+          ]
+        },
+        {
+          "name": "maid_frill_top",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "maid_band",
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                18.8,
+                -1.0
+              ],
+              "size": [
+                5,
+                1,
+                1
+              ],
+              "uv": [
+                150,
+                70
+              ]
+            }
+          ]
+        },
+        {
+          "name": "maid_ribbon_left",
+          "pivot": [
+            -6.0,
+            16.3,
+            -0.5
+          ],
+          "parent": "maid_band",
+          "cubes": [
+            {
+              "origin": [
+                -7.0,
+                13.3,
+                -1.5
+              ],
+              "size": [
+                1,
+                3,
+                2
+              ],
+              "uv": [
+                128,
+                76
+              ]
+            }
+          ]
+        },
+        {
+          "name": "maid_ribbon_right",
+          "pivot": [
+            6.0,
+            16.3,
+            -0.5
+          ],
+          "parent": "maid_band",
+          "cubes": [
+            {
+              "origin": [
+                6.0,
+                13.3,
+                -1.5
+              ],
+              "size": [
+                1,
+                3,
+                2
+              ],
+              "uv": [
+                136,
+                76
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.body_3",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "maid_skirt",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "parent": "torso",
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                3.0,
+                -2.5
+              ],
+              "size": [
+                7,
+                1,
+                5
+              ],
+              "uv": [
+                128,
+                84
+              ]
+            }
+          ]
+        },
+        {
+          "name": "maid_bow",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "parent": "torso",
+          "cubes": [
+            {
+              "origin": [
+                -2.0,
+                4.5,
+                2.0
+              ],
+              "size": [
+                4,
+                2,
+                1
+              ],
+              "uv": [
+                128,
+                92
+              ]
+            }
+          ]
+        },
+        {
+          "name": "maid_bow_tails",
+          "pivot": [
+            0.0,
+            4.600000000000001,
+            2.5
+          ],
+          "parent": "maid_bow",
+          "cubes": [
+            {
+              "origin": [
+                -1.0,
+                2.6000000000000014,
+                2.0
+              ],
+              "size": [
+                2,
+                2,
+                1
+              ],
+              "uv": [
+                140,
+                92
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.head_4",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "wizard_hat",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "wizard_brim",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "wizard_hat",
+          "cubes": [
+            {
+              "origin": [
+                -8.0,
+                16.0,
+                -6.0
+              ],
+              "size": [
+                16,
+                1,
+                12
+              ],
+              "uv": [
+                192,
+                64
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wizard_cone_base",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "wizard_hat",
+          "cubes": [
+            {
+              "origin": [
+                -5.0,
+                17.0,
+                -4.0
+              ],
+              "size": [
+                10,
+                3,
+                8
+              ],
+              "uv": [
+                192,
+                78
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wizard_cone_mid",
+          "pivot": [
+            0.0,
+            20.0,
+            0.0
+          ],
+          "parent": "wizard_hat",
+          "rotation": [
+            0.0,
+            0.0,
+            -8.021
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.0,
+                20.0,
+                -2.5
+              ],
+              "size": [
+                6,
+                3,
+                5
+              ],
+              "uv": [
+                192,
+                90
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wizard_cone_tip",
+          "pivot": [
+            -0.4,
+            22.8,
+            0.0
+          ],
+          "parent": "wizard_hat",
+          "rotation": [
+            0.0,
+            0.0,
+            -20.626
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.9,
+                22.8,
+                -1.5
+              ],
+              "size": [
+                3,
+                3,
+                3
+              ],
+              "uv": [
+                216,
+                90
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.body_4",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "wizard_collar",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "parent": "torso",
+          "cubes": [
+            {
+              "origin": [
+                -3.5,
+                6.800000000000001,
+                -2.5
+              ],
+              "size": [
+                7,
+                1,
+                5
+              ],
+              "uv": [
+                192,
+                100
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.head_5",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "astro_gear",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "astro_band",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "astro_gear",
+          "cubes": [
+            {
+              "origin": [
+                -6.5,
+                16.0,
+                -4.5
+              ],
+              "size": [
+                13,
+                1,
+                9
+              ],
+              "uv": [
+                0,
+                128
+              ]
+            }
+          ]
+        },
+        {
+          "name": "astro_antenna",
+          "pivot": [
+            4.5,
+            17.0,
+            0.0
+          ],
+          "parent": "astro_gear",
+          "cubes": [
+            {
+              "origin": [
+                4.0,
+                16.5,
+                -0.5
+              ],
+              "size": [
+                1,
+                4,
+                1
+              ],
+              "uv": [
+                0,
+                140
+              ]
+            }
+          ]
+        },
+        {
+          "name": "astro_antenna_tip",
+          "pivot": [
+            4.5,
+            17.0,
+            0.0
+          ],
+          "parent": "astro_antenna",
+          "cubes": [
+            {
+              "origin": [
+                3.5,
+                20.5,
+                -1.0
+              ],
+              "size": [
+                2,
+                1,
+                2
+              ],
+              "uv": [
+                6,
+                140
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.body_5",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "astro_pack",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ],
+          "parent": "torso",
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                3.5,
+                2.0
+              ],
+              "size": [
+                5,
+                4,
+                2
+              ],
+              "uv": [
+                0,
+                148
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.head_6",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "cat_ears",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "cat_ear_left",
+          "pivot": [
+            -4.0,
+            16.0,
+            -1.0
+          ],
+          "parent": "cat_ears",
+          "cubes": [
+            {
+              "origin": [
+                -5.5,
+                16.0,
+                -2.0
+              ],
+              "size": [
+                3,
+                3,
+                2
+              ],
+              "uv": [
+                64,
+                128
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cat_ear_right",
+          "pivot": [
+            4.0,
+            16.0,
+            -1.0
+          ],
+          "parent": "cat_ears",
+          "cubes": [
+            {
+              "origin": [
+                2.5,
+                16.0,
+                -2.0
+              ],
+              "size": [
+                3,
+                3,
+                2
+              ],
+              "uv": [
+                76,
+                128
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.body_6",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "cat_tail",
+          "pivot": [
+            0.0,
+            4.199999999999999,
+            2.0
+          ],
+          "parent": "torso",
+          "rotation": [
+            20.054,
+            0.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.5,
+                3.6999999999999993,
+                2.0
+              ],
+              "size": [
+                1,
+                1,
+                4
+              ],
+              "uv": [
+                64,
+                136
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cat_tail_tip",
+          "pivot": [
+            0.0,
+            4.199999999999999,
+            2.0
+          ],
+          "parent": "cat_tail",
+          "cubes": [
+            {
+              "origin": [
+                -0.5,
+                4.199999999999999,
+                5.0
+              ],
+              "size": [
+                1,
+                2,
+                1
+              ],
+              "uv": [
+                76,
+                136
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.hat_1",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "hat_straw",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "straw_brim",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_straw",
+          "cubes": [
+            {
+              "origin": [
+                -9.0,
+                15.5,
+                -7.0
+              ],
+              "size": [
+                18,
+                1,
+                14
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "straw_crown",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_straw",
+          "cubes": [
+            {
+              "origin": [
+                -5.0,
+                16.5,
+                -4.0
+              ],
+              "size": [
+                10,
+                3,
+                8
+              ],
+              "uv": [
+                64,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.hat_2",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "hat_cowboy",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "cowboy_brim",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_cowboy",
+          "cubes": [
+            {
+              "origin": [
+                -8.0,
+                15.5,
+                -6.0
+              ],
+              "size": [
+                16,
+                1,
+                12
+              ],
+              "uv": [
+                0,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cowboy_curl_r",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_cowboy",
+          "cubes": [
+            {
+              "origin": [
+                -9.0,
+                16.5,
+                -6.0
+              ],
+              "size": [
+                1,
+                1,
+                12
+              ],
+              "uv": [
+                56,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cowboy_curl_l",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_cowboy",
+          "cubes": [
+            {
+              "origin": [
+                8.0,
+                16.5,
+                -6.0
+              ],
+              "size": [
+                1,
+                1,
+                12
+              ],
+              "uv": [
+                82,
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cowboy_crown",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_cowboy",
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                16.5,
+                -3.5
+              ],
+              "size": [
+                9,
+                4,
+                7
+              ],
+              "uv": [
+                0,
+                28
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.hat_3",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "hat_miner",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "miner_shell",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_miner",
+          "cubes": [
+            {
+              "origin": [
+                -6.5,
+                15.5,
+                -4.5
+              ],
+              "size": [
+                13,
+                3,
+                9
+              ],
+              "uv": [
+                32,
+                28
+              ]
+            }
+          ]
+        },
+        {
+          "name": "miner_top",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_miner",
+          "cubes": [
+            {
+              "origin": [
+                -5.0,
+                18.5,
+                -3.5
+              ],
+              "size": [
+                10,
+                1,
+                7
+              ],
+              "uv": [
+                76,
+                28
+              ]
+            }
+          ]
+        },
+        {
+          "name": "miner_brim",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_miner",
+          "cubes": [
+            {
+              "origin": [
+                -6.5,
+                15.5,
+                -6.5
+              ],
+              "size": [
+                13,
+                1,
+                2
+              ],
+              "uv": [
+                0,
+                40
+              ]
+            }
+          ]
+        },
+        {
+          "name": "miner_lamp",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_miner",
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                16.5,
+                -5.5
+              ],
+              "size": [
+                3,
+                2,
+                1
+              ],
+              "uv": [
+                30,
+                40
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.hat_4",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "hat_hard",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "hard_shell",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_hard",
+          "cubes": [
+            {
+              "origin": [
+                -6.5,
+                15.5,
+                -4.5
+              ],
+              "size": [
+                13,
+                3,
+                9
+              ],
+              "uv": [
+                38,
+                40
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hard_top",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_hard",
+          "cubes": [
+            {
+              "origin": [
+                -5.0,
+                18.5,
+                -3.5
+              ],
+              "size": [
+                10,
+                1,
+                7
+              ],
+              "uv": [
+                82,
+                40
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hard_ridge",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_hard",
+          "cubes": [
+            {
+              "origin": [
+                -0.5,
+                19.5,
+                -3.5
+              ],
+              "size": [
+                1,
+                1,
+                7
+              ],
+              "uv": [
+                0,
+                52
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hard_brim",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_hard",
+          "cubes": [
+            {
+              "origin": [
+                -6.5,
+                15.5,
+                -6.5
+              ],
+              "size": [
+                13,
+                1,
+                2
+              ],
+              "uv": [
+                16,
+                52
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.hat_5",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "hat_beanie",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "beanie_fold",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_beanie",
+          "cubes": [
+            {
+              "origin": [
+                -7.0,
+                15.5,
+                -5.0
+              ],
+              "size": [
+                14,
+                1,
+                10
+              ],
+              "uv": [
+                46,
+                52
+              ]
+            }
+          ]
+        },
+        {
+          "name": "beanie_cap",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_beanie",
+          "cubes": [
+            {
+              "origin": [
+                -6.5,
+                16.5,
+                -4.5
+              ],
+              "size": [
+                13,
+                3,
+                9
+              ],
+              "uv": [
+                0,
+                63
+              ]
+            }
+          ]
+        },
+        {
+          "name": "beanie_pom",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_beanie",
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                19.5,
+                -1.5
+              ],
+              "size": [
+                3,
+                2,
+                3
+              ],
+              "uv": [
+                44,
+                63
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.hat_6",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "hat_cap",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "cap_crown",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_cap",
+          "cubes": [
+            {
+              "origin": [
+                -6.5,
+                15.5,
+                -4.5
+              ],
+              "size": [
+                13,
+                3,
+                9
+              ],
+              "uv": [
+                56,
+                63
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cap_button",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_cap",
+          "cubes": [
+            {
+              "origin": [
+                -1.0,
+                18.5,
+                -1.0
+              ],
+              "size": [
+                2,
+                1,
+                2
+              ],
+              "uv": [
+                100,
+                63
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cap_visor",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_cap",
+          "cubes": [
+            {
+              "origin": [
+                -5.0,
+                15.5,
+                -7.5
+              ],
+              "size": [
+                10,
+                1,
+                3
+              ],
+              "uv": [
+                0,
+                75
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.hat_7",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "hat_helm",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "helm_shell",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_helm",
+          "cubes": [
+            {
+              "origin": [
+                -6.5,
+                15.5,
+                -4.5
+              ],
+              "size": [
+                13,
+                3,
+                9
+              ],
+              "uv": [
+                26,
+                75
+              ]
+            }
+          ]
+        },
+        {
+          "name": "helm_top",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_helm",
+          "cubes": [
+            {
+              "origin": [
+                -5.0,
+                18.5,
+                -3.5
+              ],
+              "size": [
+                10,
+                1,
+                7
+              ],
+              "uv": [
+                70,
+                75
+              ]
+            }
+          ]
+        },
+        {
+          "name": "helm_plume",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_helm",
+          "cubes": [
+            {
+              "origin": [
+                -0.5,
+                19.5,
+                -3.0
+              ],
+              "size": [
+                1,
+                2,
+                7
+              ],
+              "uv": [
+                104,
+                75
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.hat_8",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "hat_bandana",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "bandana_band",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_bandana",
+          "cubes": [
+            {
+              "origin": [
+                -6.5,
+                15.5,
+                -4.5
+              ],
+              "size": [
+                13,
+                2,
+                9
+              ],
+              "uv": [
+                0,
+                87
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bandana_knot",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_bandana",
+          "cubes": [
+            {
+              "origin": [
+                -1.0,
+                15.5,
+                4.5
+              ],
+              "size": [
+                2,
+                2,
+                1
+              ],
+              "uv": [
+                44,
+                87
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bandana_tail",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "hat_bandana",
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                13.5,
+                4.5
+              ],
+              "size": [
+                3,
+                2,
+                1
+              ],
+              "uv": [
+                50,
+                87
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.bubie.gear.dj",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "root",
+          "pivot": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        },
+        {
+          "name": "headphones",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "hp_band_top",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "headphones",
+          "cubes": [
+            {
+              "origin": [
+                -7.0,
+                16.5,
+                -1.5
+              ],
+              "size": [
+                14,
+                1,
+                3
+              ],
+              "uv": [
+                128,
+                128
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hp_band_r",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "headphones",
+          "cubes": [
+            {
+              "origin": [
+                -7.5,
+                13.5,
+                -1.0
+              ],
+              "size": [
+                1,
+                3,
+                2
+              ],
+              "uv": [
+                128,
+                134
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hp_band_l",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "headphones",
+          "cubes": [
+            {
+              "origin": [
+                6.5,
+                13.5,
+                -1.0
+              ],
+              "size": [
+                1,
+                3,
+                2
+              ],
+              "uv": [
+                136,
+                134
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hp_cup_r",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "headphones",
+          "cubes": [
+            {
+              "origin": [
+                -8.0,
+                10.0,
+                -2.0
+              ],
+              "size": [
+                2,
+                4,
+                4
+              ],
+              "uv": [
+                128,
+                142
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hp_cup_l",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "headphones",
+          "cubes": [
+            {
+              "origin": [
+                6.0,
+                10.0,
+                -2.0
+              ],
+              "size": [
+                2,
+                4,
+                4
+              ],
+              "uv": [
+                144,
+                142
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hp_glow_r",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "headphones",
+          "cubes": [
+            {
+              "origin": [
+                -8.5,
+                11.0,
+                -1.0
+              ],
+              "size": [
+                1,
+                2,
+                2
+              ],
+              "uv": [
+                128,
+                152
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hp_glow_l",
+          "pivot": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "parent": "headphones",
+          "cubes": [
+            {
+              "origin": [
+                7.5,
+                11.0,
+                -1.0
+              ],
+              "size": [
+                1,
+                2,
+                2
+              ],
+              "uv": [
+                136,
+                152
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

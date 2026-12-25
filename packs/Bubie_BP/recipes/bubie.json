@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "bubie:bubie"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "CGC",
+      "CHC",
+      "RWR"
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "G": {
+        "item": "minecraft:glass_pane"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "W": {
+        "item": "minecraft:black_wool"
+      },
+      "H": {
+        "item": "bubie:hard_drive"
+      }
+    },
+    "unlock": [
+      {
+        "item": "bubie:hard_drive"
+      }
+    ],
+    "result": {
+      "item": "bubie:bubie",
+      "count": 1
+    }
+  }
+}

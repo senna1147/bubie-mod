@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bubie:bubie",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bubie",
+      "minecraft:max_stack_size": 1,
+      "minecraft:should_despawn": false
+    }
+  }
+}

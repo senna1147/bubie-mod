@@ -1,0 +1,23 @@
+{
+  "resource_pack_name": "bubie",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "bubie_station_back": {
+      "textures": "textures/bubie/blocks/bubie_station_back"
+    },
+    "bubie_station_bottom": {
+      "textures": "textures/bubie/blocks/bubie_station_bottom"
+    },
+    "bubie_station_front": {
+      "textures": "textures/bubie/blocks/bubie_station_front"
+    },
+    "bubie_station_side": {
+      "textures": "textures/bubie/blocks/bubie_station_side"
+    },
+    "bubie_station_top": {
+      "textures": "textures/bubie/blocks/bubie_station_top"
+    }
+  }
+}

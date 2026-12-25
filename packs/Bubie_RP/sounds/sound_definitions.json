@@ -1,0 +1,163 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "bubie.boot": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/boot",
+          "volume": 1.0
+        }
+      ]
+    },
+    "bubie.shutdown": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/shutdown",
+          "volume": 1.0
+        }
+      ]
+    },
+    "bubie.chirp_happy": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/chirp_happy_1",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/bubie/chirp_happy_2",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/bubie/chirp_happy_3",
+          "volume": 1.0
+        }
+      ]
+    },
+    "bubie.chirp_idle": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/chirp_idle_1",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/bubie/chirp_idle_2",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/bubie/chirp_idle_3",
+          "volume": 1.0
+        }
+      ]
+    },
+    "bubie.error": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/error",
+          "volume": 1.0
+        }
+      ]
+    },
+    "bubie.hurt": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/hurt",
+          "volume": 1.0
+        }
+      ]
+    },
+    "bubie.charge": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/charge",
+          "volume": 1.0
+        }
+      ]
+    },
+    "bubie.chip_install": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/chip_install",
+          "volume": 1.0
+        }
+      ]
+    },
+    "bubie.pack_up": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/pack_up",
+          "volume": 1.0
+        }
+      ]
+    },
+    "bubie.step": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/step_1",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/bubie/step_2",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/bubie/step_3",
+          "volume": 1.0
+        }
+      ]
+    },
+    "bubie.purr": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/purr",
+          "volume": 1.0
+        }
+      ]
+    },
+    "bubie.alert": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/alert",
+          "volume": 1.0
+        }
+      ]
+    },
+    "bubie.startle": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/startle",
+          "volume": 1.0
+        }
+      ]
+    },
+    "bubie.chat": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/bubie/chat_1",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/bubie/chat_2",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/bubie/chat_3",
+          "volume": 1.0
+        }
+      ]
+    }
+  }
+}
