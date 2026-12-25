@@ -220,7 +220,10 @@ const SCENES = {
     },
     async rancher(a) {
         a.set(16, 0, 16, "chest");
-        const f = (type, x, z) => { const e = dim().spawnEntity(type, a.p(x + 0.5, 0, z + 0.5)); e.nameTag = "t"; return e; };
+        const f = (type, x, z) => { const e = dim().spawnEntity(type, a.p(x + 0.5, 0, z + 0.5)); e.nameTag = "t";
+            // one in twenty is born a calf, which gives no milk and has no young
+            if (e.hasComponent("minecraft:is_baby")) e.triggerEvent("minecraft:ageable_grow_up");
+            return e; };
         a.fill(8, 0, 8, 28, 0, 8, "oak_fence");
         a.fill(8, 0, 28, 28, 0, 28, "oak_fence");
         a.fill(8, 0, 8, 8, 0, 28, "oak_fence");
