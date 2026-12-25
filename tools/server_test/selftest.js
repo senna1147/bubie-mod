@@ -44,8 +44,9 @@ const show = (n) => JSON.stringify(n).replace(/"/g, "");
 class Arena {
     constructor(i, name) {
         this.name = name;
-        this.x = (i % 5) * 64;
-        this.z = Math.floor(i / 5) * 64;
+        // far enough apart that no two loaded areas touch
+        this.x = (i % 5) * 112;
+        this.z = Math.floor(i / 5) * 112;
     }
     p(x, y, z) { return { x: this.x + x, y: Y + y, z: this.z + z }; }
     a(x, y, z) { const p = this.p(x, y, z); return [p.x, p.y, p.z]; }
@@ -336,9 +337,8 @@ async function pace(ticks) {
     return { avg: (last - t0) / ticks, worst };
 }
 
-async function crowd() {
-    const a = new Arena(19, "crowd");
-    await a.open();
+/** @param {Arena} a */
+async function crowd(a) {
     const calm = await pace(200);
     let logs = 0;
     for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) {
@@ -444,6 +444,9 @@ async function first() {
     dim().runCommand("difficulty normal");
     cfg.maxPerPlayer = 64;
     const only = typeof SELFTEST_ONLY === "string" && SELFTEST_ONLY ? SELFTEST_ONLY.split(",") : null;
+    // the crowd's ground first: after a dozen areas came and went, the server no longer loads all of a new one
+    const a = new Arena(19, "crowd");
+    await a.open();
     const names = Object.keys(SCENES).filter((n) => !only || only.includes(n));
     for (let i = 0; i < names.length; i += 7) {
         await Promise.all(names.slice(i, i + 7).map(async (n, k) => {
@@ -461,7 +464,7 @@ async function first() {
             a.close();
         }));
     }
-    const a = await crowd();
+    await crowd(a);
     for (const b of bubies.values()) if (b.e.isValid) b.setMode(K.Mode.STAY);
     await system.waitTicks(60);
     world.setDynamicProperty(SAVED, JSON.stringify(picture(a)));
