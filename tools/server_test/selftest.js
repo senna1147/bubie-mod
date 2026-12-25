@@ -3,6 +3,7 @@
 // plays the scenes; the second one, on the same world, checks that everything is still there.
 import { BlockPermutation, BlockVolume, ItemStack, system, world } from "@minecraft/server";
 import { adopt, bubies } from "../../packs/Bubie_BP/scripts/bubie.js";
+import { takenByOther } from "../../packs/Bubie_BP/scripts/claims.js";
 import { cfg } from "../../packs/Bubie_BP/scripts/config.js";
 import * as K from "../../packs/Bubie_BP/scripts/const.js";
 import { inventoryOf } from "../../packs/Bubie_BP/scripts/items.js";
@@ -345,7 +346,21 @@ async function crowd() {
     const t0 = system.currentTick, w0 = Date.now();
     const wood = () => add(box(a.chest(18, 0, 14)), box(a.chest(18, 0, 18)), ...team.map(holds)).oak_log ?? 0;
     const quarry = () => team.slice(10).every((b) => b.status === K.Status.DONE);
+    const trace = [];
+    const feet = [];
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) feet.push(a.p(22 + i * 5, 0, 6 + j * 5));
+    const watch = system.runInterval(() => {
+        const t = system.currentTick - t0;
+        if (t > 260) return;
+        const taken = feet.filter((f) => takenByOther(dim().id, f, "nobody", 2)).length;
+        trace.push(`${t}: ${taken} taken; ` + team.slice(0, 10).map((b) => {
+            const r = b.runner, l = b.e.location, g = r.target;
+            return `[${K.STATUS_KEYS[b.status]} s${r.state} m${b.mover.state} ${(l.x - a.x).toFixed(1)},${(l.y - Y).toFixed(1)},${(l.z - a.z).toFixed(1)}`
+                + (g ? ` >${g.x - a.x},${g.y - Y},${g.z - a.z}` : "") + ` f${r.moveFails} b${[...r.blacklist].map(([k, u]) => k + "+" + (u - system.currentTick)).join("/")}]`;
+        }).join(" "));
+    }, 10);
     const busy = await pace(600);
+    system.clearRun(watch);
     const standing = () => {
         let n = 0;
         for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) for (let y = 0; y < 5; y++) if (a.type(22 + i * 5, y, 6 + j * 5) === "oak_log") n++;
@@ -355,6 +370,7 @@ async function crowd() {
         + team.map((b) => K.STATUS_KEYS[b.status] + (b.tool ? "" : "(no tool)") + show(holds(b))).join(" "));
     look("after 600 ticks");
     if (standing()) {
+        for (const line of trace) log(line);
         // why is a tree not good enough?
         const b = team[0], job = b.runner.job, foot = dim().getBlock(a.p(22, 0, 6));
         let raw;
