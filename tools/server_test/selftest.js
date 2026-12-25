@@ -370,7 +370,20 @@ async function crowd() {
         + team.map((b) => K.STATUS_KEYS[b.status] + (b.tool ? "" : "(no tool)") + show(holds(b))).join(" "));
     look("after 600 ticks");
     if (standing()) {
-        for (const line of trace) log(line);
+        for (const line of trace.slice(0, 3)) log(line);
+        // is it the Bubies, or does nothing move here? A cow and an item in the air, beside them and further in
+        for (const [x, z] of [[14, 10], [24, 24]]) {
+            const cow = dim().spawnEntity("minecraft:cow", a.p(x + 0.5, 6, z + 0.5));
+            const item = dim().spawnItem(new ItemStack("minecraft:egg", 1), a.p(x + 2.5, 6, z + 0.5));
+            await system.waitTicks(40);
+            log(`dropped from 6 blocks up at ${x},${z}: the cow is at ${cow.isValid ? (cow.location.y - Y).toFixed(1) : "?"}, the egg at ${item.isValid ? (item.location.y - Y).toFixed(1) : "?"}`);
+            for (const e of [cow, item]) if (e.isValid) e.remove();
+        }
+        const stuck = team[0].e;
+        const from = stuck.location;
+        stuck.teleport(a.p(24.5, 0, 24.5));
+        await system.waitTicks(100);
+        log(`a Bubie moved further in: ${K.STATUS_KEYS[team[0].status]}, now ${(stuck.location.x - a.x).toFixed(1)},${(stuck.location.z - a.z).toFixed(1)}; it was at ${(from.x - a.x).toFixed(1)},${(from.z - a.z).toFixed(1)}`);
         // why is a tree not good enough?
         const b = team[0], job = b.runner.job, foot = dim().getBlock(a.p(22, 0, 6));
         let raw;
