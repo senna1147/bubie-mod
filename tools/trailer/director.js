@@ -229,7 +229,7 @@ export const SHOTS = [
         const all = [], tools = ["iron_axe", "diamond_pickaxe", "iron_hoe", "iron_shovel", "iron_sword"];
         const jobs = [K.Job.LUMBERJACK, K.Job.MINER, K.Job.FARMER, K.Job.DIGGER, K.Job.GUARD];
         for (let r = 0; r < 4; r++) for (let i = 0; i < 5; i++) {
-            const n = r * 5 + i, x = 0.5 + (i - 2) * 1.8 + (r % 2 ? 0.5 : -0.4) * (i === 2 && r === 0 ? 0 : 1), z = 8 - r * 2.1;
+            const n = r * 5 + i, x = 0.5 + (i - 2) * 1.55 + (r % 2 ? 0.45 : -0.35) * (i === 2 && r === 0 ? 0 : 1), z = 8 - r * 2.1;
             const b = cast(x, z, { tool: tools[(i + r * 2) % 5], job: jobs[(i + r * 2) % 5], look: { shell: n % 8, cloth: (n * 5) % 12, glow: (n * 3) % 8 }, name: "Bubie" });
             posed(b, [0.5, 1.5, 24]);
             all.push(b);
@@ -283,7 +283,23 @@ export async function film(player, only = null) {
 
 const PERMS = [InputPermissionCategory.Camera, InputPermissionCategory.Movement];
 
-/** On the player's device: the button that starts it, and everything out of the picture. */
+/** One take, with everything but the scene out of the picture. @param {import("@minecraft/server").Player} player */
+export async function take(player, only = null) {
+    player.setGameMode(GameMode.Spectator);
+    player.onScreenDisplay.hideAllExcept([]);
+    for (const c of PERMS) player.inputPermissions.setPermissionCategory(c, false);
+    await wait(10);
+    try {
+        await film(face(player), only);
+    } finally {
+        player.camera.clear();
+        player.onScreenDisplay.resetHudElementsVisibility();
+        for (const c of PERMS) player.inputPermissions.setPermissionCategory(c, true);
+        player.setGameMode(GameMode.Creative);
+    }
+}
+
+/** On the player's device: the button that starts it. */
 export async function ready(player) {
     player.setGameMode(GameMode.Creative);
     setCards(player, false);
@@ -296,17 +312,7 @@ export async function ready(player) {
             await wait(20);
             continue;
         }
-        player.setGameMode(GameMode.Spectator);
-        player.onScreenDisplay.hideAllExcept([]);
-        for (const c of PERMS) player.inputPermissions.setPermissionCategory(c, false);
-        await wait(10);
-        try {
-            await film(face(player));
-        } finally {
-            player.onScreenDisplay.resetHudElementsVisibility();
-            for (const c of PERMS) player.inputPermissions.setPermissionCategory(c, true);
-            player.setGameMode(GameMode.Creative);
-        }
+        await take(player);
         await new ActionFormData().title("Bubie trailer").body("Done! Stop the recording now.\n\nPress the button to film it again.").button("OK").show(player).catch(() => null);
     }
 }
