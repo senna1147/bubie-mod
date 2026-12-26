@@ -1,7 +1,7 @@
 // Plays the scenes of the mockups against the simulator and writes down the forms and the title the scripts send, for
 // tools/check_screens.py to draw.   node --import ./tests/sim/register.mjs tools/dump_screens.mjs out.json
 import { writeFileSync } from "node:fs";
-import { ItemStack, K, assertClean, newBubie, newPlayer, sim } from "../tests/helpers.mjs";
+import { buttonOf, ItemStack, K, assertClean, newBubie, newPlayer, sim } from "../tests/helpers.mjs";
 
 const { openBubieMenu } = await import("../packs/Bubie_BP/scripts/menu.js");
 const { cfg } = await import("../packs/Bubie_BP/scripts/config.js");
@@ -94,11 +94,11 @@ await shoot("items_ssd", "items");
 
 // the lists
 const ui = await import("../packs/Bubie_BP/scripts/ui.js");
-async function list(name, open) {
+async function list(name, open, press = []) {
     let last = null;
     sim.onForm = (_p, form) => {
         last = form;
-        return undefined;
+        return press.length ? { selection: buttonOf(form, press.shift()) } : undefined;
     };
     await open();
     sim.onForm = null;
@@ -114,6 +114,17 @@ b.d.off = false;
 b.setHome([131, 64, -309]);
 (await import("../packs/Bubie_BP/scripts/registry.js")).report(b);
 await list("tracker", () => ui.openTracker(player, { dim: player.dimension.id, pos: { x: 131, y: 64, z: -309 } }));
+{
+    // a Station and what it keeps
+    const { ensureStation } = await import("../packs/Bubie_BP/scripts/station.js");
+    sim.setBlock(101, 63, 103, "bubie:bubie_station");
+    const s = ensureStation(player.dimension, { x: 101, y: 63, z: 103 });
+    const { ItemStack } = await import("@minecraft/server");
+    for (const [id, n] of [["oak_log", 64], ["cobblestone", 64], ["redstone", 12], ["wheat", 30], ["egg", 5]]) s.e.getComponent("minecraft:inventory").container.addItem(new ItemStack("minecraft:" + id, n));
+    player.teleport({ x: 101.5, y: 63, z: 101.5 });
+    await list("station", () => ui.openStationMenu(player, s));
+    await list("station_items", () => ui.openStationMenu(player, s), ["bubie.m.tab.items"]);
+}
 
 // the cards
 const { updateCards } = await import("../packs/Bubie_BP/scripts/cards.js");

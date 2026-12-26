@@ -38,9 +38,9 @@ Everything is done with taps (or the use button of a controller or mouse). Nothi
 | See through its eyes | Sneak + tap (or tap its big face in the menu) > **Bubie Cam**. Walk, look around or jump to come back |
 | Use menus without the drawings (they broke, or you prefer it) | `/bubie:menu`, or sneak + tap > **Simple menu**. A screen that fails to draw has the button at its end |
 | Pack it up into its item | Sneak + tap > **Pack up** |
-| Open a Station's storage | Tap the Station |
+| Open a Station's storage | Tap the Station (on a touch screen the tap opens its menu: **Items**) |
 | Open a Station's menu (fuel, who lives there) | Sneak + tap the Station |
-| Take a Station away | Hit it with a pickaxe, or **Pick up the Station** in its menu |
+| Take a Station away | Hit it with a pickaxe (not on a touch screen), or **Pick up the Station** in its menu |
 | Track the Bubies of a Station from afar | Tap the Station with the Wireless Station, then tap any block with it (or use it in the air) |
 | World settings (operators) | `/bubie:config`, or sneak + tap > World settings |
 | Journal (the Java advancements) | `/bubie:journal`, or sneak + tap > Bubie journal |
@@ -142,7 +142,7 @@ This add-on has not been run in Minecraft yet. These are the things to look at f
 5. **A job.** Give it an axe (Items tab: tap the axe, tap Tool), tap a chest with the
    Clipboard, tap the Bubie, pick Lumberjack. It fells trees, replants and fills the chest.
 6. **The tool in its hand** shows, and swings while it works.
-7. **The Station.** Place one: a tap opens its storage, sneak + tap its menu, a pickaxe hit picks it up.
+7. **The Station.** Place one: a tap opens its storage (touch: its menu), sneak + tap its menu, a pickaxe hit picks it up (touch: only the menu does).
 8. **Looks.** Status > Edit my Bubie: the camera puts the Bubie at the left, beside the window; a tap puts the thing on
    at once; Save keeps it, the X does not; either way your own view comes back.
 9. **Balloon and status line** when it has a problem (take its tool away).

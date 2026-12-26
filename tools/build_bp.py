@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RP = os.path.join(ROOT, "packs", "Bubie_RP")
 BP = os.path.join(ROOT, "packs", "Bubie_BP")
 
-VERSION = [1, 1, 7]
+VERSION = [1, 1, 8]
 #: The scripts ask for script API versions a year old on purpose: every newer game still offers them, so the pack
 #: also loads on a phone that has not updated in months. tools/check_api.sh type-checks the scripts against them.
 SERVER_API = "2.4.0"

@@ -1,7 +1,7 @@
 // Bubie for Minecraft Bedrock: the entry point. It wires the game's events to the Bubies and runs the one tick loop
 // they all share (each Bubie thinks every 4 ticks and looks after itself once a second, on its own turn, so many of
 // them together never land on the same tick).
-import { ButtonState, CommandPermissionLevel, CustomCommandStatus, InputButton, system, world } from "@minecraft/server";
+import { ButtonState, CommandPermissionLevel, CustomCommandStatus, InputButton, InputMode, system, world } from "@minecraft/server";
 import { onHurt, ownerCrouched, rescueFromVoid, setRaining, slow, startle, think } from "./behavior.js";
 import { adopt, bubies } from "./bubie.js";
 import { release, sweepClaims } from "./claims.js";
@@ -27,6 +27,8 @@ import { distSq, now, safe, sound, text, tr } from "./util.js";
 let players = [];
 /** When each player last tapped something of ours: one tap, one action. @type {Map<string, number>} */
 const lastTap = new Map();
+/** When the game itself last opened a Station's storage for them. @type {Map<string, number>} */
+const lastStorage = new Map();
 let errors = 0;
 
 /** @param {string} where @param {any} err */
@@ -116,6 +118,24 @@ function bubieTapped(player, entity) {
     openBubieMenu(player, b).catch((err) => complain("menu", err));
 }
 
+/**
+ * A tap on a Station's core that is ours to answer: an item of ours does its thing, anything else opens the menu.
+ * @param {Player} player @param {import("@minecraft/server").Entity} target
+ */
+function stationTapped(player, target) {
+    if (!target.isValid || !player.isValid) return;
+    const held = heldItem(player)?.typeId;
+    const s = trackCore(target);
+    const block = safe(() => target.dimension.getBlock(s.pos));
+    if (held === ITEM.CLIPBOARD && block) clipboardOnBlock(player, block, say);
+    else if (held === ITEM.TRACKER) linkTracker(player, target.dimension.id, s.pos, say);
+    else if (held === ITEM.BUBIE && block) {
+        const msg = placeBubie(player, block, "Up");
+        if (msg) say(player, msg);
+        else grant(player, "root");
+    } else openStationMenu(player, s).catch((err) => complain("station menu", err));
+}
+
 world.beforeEvents.playerInteractWithEntity.subscribe((ev) => {
     const target = ev.target, player = ev.player;
     const type = target.typeId;
@@ -138,21 +158,15 @@ world.beforeEvents.playerInteractWithEntity.subscribe((ev) => {
     } else if (type === ENTITY.CORE) {
         const held = ev.itemStack?.typeId;
         const special = held === ITEM.CLIPBOARD || held === ITEM.TRACKER || held === ITEM.BUBIE;
-        if (!special && !player.isSneaking) return; // the game opens the Station's storage
+        if (!special && !player.isSneaking) {
+            lastStorage.set(player.id, now());
+            return; // the game opens the Station's storage
+        }
         ev.cancel = true;
         if (!firstTap(player)) return;
         system.run(() => {
             try {
-                if (!target.isValid || !player.isValid) return;
-                const s = trackCore(target);
-                const block = safe(() => target.dimension.getBlock(s.pos));
-                if (held === ITEM.CLIPBOARD && block) clipboardOnBlock(player, block, say);
-                else if (held === ITEM.TRACKER) linkTracker(player, target.dimension.id, s.pos, say);
-                else if (held === ITEM.BUBIE && block) {
-                    const msg = placeBubie(player, block, "Up");
-                    if (msg) say(player, msg);
-                    else grant(player, "root");
-                } else openStationMenu(player, s).catch((err) => complain("station menu", err));
+                stationTapped(player, target);
             } catch (err) {
                 complain("station tap", err);
             }
@@ -258,6 +272,12 @@ world.afterEvents.entityHitEntity.subscribe((ev) => {
     if (!hit || hit.typeId !== ENTITY.CORE || !by || by.typeId !== "minecraft:player") return;
     try {
         const player = /** @type {Player} */ (by);
+        const mode = safe(() => player.inputInfo.lastInputModeUsed);
+        if (mode !== InputMode.KeyboardAndMouse && mode !== InputMode.Gamepad) {
+            // on a touch screen a tap on an entity IS a hit: it opens the Station, and only its menu picks it up
+            if (firstTap(player) && now() - (lastStorage.get(player.id) ?? -100) >= 6) stationTapped(player, hit);
+            return;
+        }
         const creative = isCreative(player);
         // a Station is picked up with a pickaxe (its core takes the hit in place of the block)
         if (!creative && !/_pickaxe$/.test(heldItem(player)?.typeId ?? "")) return say(player, tr("bubie.be.station.need_pickaxe"));
@@ -332,6 +352,7 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
 world.afterEvents.playerLeave.subscribe((ev) => {
     forgetPlayer(ev.playerId);
     lastTap.delete(ev.playerId);
+    lastStorage.delete(ev.playerId);
     players = players.filter((p) => p.isValid && p.id !== ev.playerId);
 });
 

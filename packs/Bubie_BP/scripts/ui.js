@@ -10,7 +10,7 @@ import { cfg, configLimits, saveConfig } from "./config.js";
 import { FUEL_TANK_MAX, ITEM, Job, STATUS_KEYS } from "./const.js";
 import { formatDamage, streak } from "./damagelog.js";
 import { say, showArea, startCam } from "./hud.js";
-import { giveTo, inventoryOf, isCreative, packUp } from "./items.js";
+import { giveTo, heldItem, inventoryOf, isCreative, packUp, setHeldItem } from "./items.js";
 import { ADVANCEMENTS, earned, grant } from "./journal.js";
 import { draw, editArea, facePictures, openBubieMenu, shortStatus } from "./menu.js";
 import { isPlain, setPlain } from "./plain.js";
@@ -416,6 +416,50 @@ function trackerLines(player, list) {
 }
 
 /**
+ * What a Station keeps, as buttons: a script cannot open the game's own chest screen, and on a touch screen a tap on the
+ * Station does not reach it either.
+ * @param {Player} player @param {import("./station.js").Station} s
+ */
+async function stationItems(player, s) {
+    const near = () => player.isValid && s.e.isValid && s.e.dimension.id === player.dimension.id && distSq(s.pos, player.location) <= 8 * 8;
+    const box = safe(() => s.e.getComponent("minecraft:inventory")?.container);
+    if (!near() || !box) return;
+    const again = () => stationItems(player, s);
+    /** Hands over a slot; what does not fit in the player's pockets stays. @param {number} slot @param {string} typeId */
+    const take = (slot, typeId) => {
+        const it = box.getItem(slot), mine = inventoryOf(player);
+        if (!it || it.typeId !== typeId || !mine) return true; // gone meanwhile: a Bubie or a hopper was quicker
+        const rest = mine.addItem(it);
+        box.setItem(slot, rest);
+        return !rest;
+    };
+    /** @type {{slot: number, it: ItemStack}[]} */
+    const full = [];
+    for (let slot = 0; slot < box.size; slot++) {
+        const it = box.getItem(slot);
+        if (it) full.push({ slot, it });
+    }
+    /** @type {Item[]} */
+    const items = [];
+    const held = heldItem(player);
+    if (held && held.lockMode === "none") items.push({ text: tr("bubie.m.l.store"), icon: "chest", run: () => {
+        const now = near() ? heldItem(player) : undefined;
+        if (now && now.typeId === held.typeId && now.lockMode === "none") setHeldItem(player, box.addItem(now));
+        return again();
+    } });
+    if (full.length > 1) items.push({ text: tr("bubie.m.l.takeall"), icon: "pack", run: () => {
+        if (near()) for (const { slot, it } of full) if (!take(slot, it.typeId)) break;
+        return again();
+    } });
+    for (const { slot, it } of full) items.push({ text: text(itemName(it), " x" + it.amount), run: () => {
+        if (near()) take(slot, it.typeId);
+        return again();
+    } });
+    await menu(player, { title: tr("tile.bubie:bubie_station.name"), body: [text("§6" + full.length + "/" + box.size), tr("bubie.m.st.hint")], items,
+        back: () => openStationMenu(player, s) });
+}
+
+/**
  * The menu of a Station: its fuel, who lives there, and taking it away.
  * @param {Player} player @param {import("./station.js").Station} s
  * @param {boolean} remote opened from a Wireless Station: no picking it up from afar
@@ -453,6 +497,7 @@ export async function openStationMenu(player, s, remote = false) {
         } });
     }
     if (!remote) {
+        items.unshift({ text: tr("bubie.m.tab.items"), icon: "chest", run: () => stationItems(player, s) });
         items.push({ text: tr("bubie.m.l.take"), icon: "pack", run: () => {
             if (!s.e.isValid || distSq(s.pos, player.location) > 8 * 8) return;
             dismantle(s, true, !isCreative(player));

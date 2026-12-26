@@ -669,6 +669,7 @@ export class Player extends Entity {
         this.selectedSlotIndex = 0;
         this._inv = new Container(36);
         this._mode = "Survival";
+        this._inputMode = "KeyboardAndMouse";
         this.commandPermissionLevel = 0;
         this.actionbar = null;
         this.title = null;
@@ -705,7 +706,7 @@ export class Player extends Entity {
         this._open = false;
     }
     getGameMode() { return this._mode; }
-    get inputInfo() { return { lastInputModeUsed: "KeyboardAndMouse" }; }
+    get inputInfo() { return { lastInputModeUsed: this._inputMode }; }
     sendMessage(msg) {
         checkText(msg, "chat");
         this.messages.push(msg);

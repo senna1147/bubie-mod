@@ -134,6 +134,45 @@ test("the Wireless Station links to a Station and shows who lives there", async 
     assertClean("after the Wireless Station");
 });
 
+test("touch: a tap on the Station arrives as a hit, and opens it instead of picking it up", async () => {
+    const s = stationAt(dim, { x: 100, y: 64, z: 100 });
+    const box = s.e._inv, before = box.count("minecraft:cobblestone");
+    const mode = player._mode;
+    player._inputMode = "Touch";
+    for (const creative of [true, false]) {
+        player._mode = creative ? "Creative" : "Survival";
+        for (const held of [undefined, "minecraft:iron_pickaxe"]) {
+            player.hold(held && new ItemStack(held, 1));
+            await sim.run(10);
+            sim.forms.length = 0;
+            sim.hit(player, s.e);
+            sim.hit(player, s.e); // a held finger hits again and again
+            await sim.run(3);
+            assert.equal(sim.block(100, 64, 100), "bubie:bubie_station");
+            assert.equal(sim.forms.length, 1, "its menu, once");
+        }
+    }
+    player._mode = mode;
+    // its storage through the menu: put 40 in, take them out again
+    player.hold(new ItemStack("minecraft:cobblestone", 40));
+    const had = player._inv.count("minecraft:cobblestone");
+    const steps = ["bubie.m.tab.items", "bubie.m.l.store"];
+    sim.onForm = (_p, form) => (steps.length ? { selection: buttonOf(form, steps.shift()) } : undefined);
+    await ui.openStationMenu(player, s);
+    assert.equal(box.count("minecraft:cobblestone"), before + 40);
+    assert.equal(player._inv.count("minecraft:cobblestone"), had - 40);
+    box.addItem(new ItemStack("minecraft:oak_log", 3)); // two kinds, so there is an "everything"
+    const kept = box.count("minecraft:cobblestone"), logs = player._inv.count("minecraft:oak_log") + box.count("minecraft:oak_log");
+    steps.push("bubie.m.tab.items", "bubie.m.l.takeall");
+    await ui.openStationMenu(player, s);
+    sim.onForm = null;
+    assert.equal(box.count("minecraft:cobblestone"), 0);
+    assert.equal(player._inv.count("minecraft:cobblestone"), had - 40 + kept, "nothing lost, nothing doubled");
+    assert.equal(player._inv.count("minecraft:oak_log"), logs);
+    player._inputMode = "KeyboardAndMouse";
+    assertClean("after the touches");
+});
+
 test("a pickaxe takes the Station away with everything in it; a Station without its block takes itself apart", async () => {
     const s = stationAt(dim, { x: 100, y: 64, z: 100 });
     s.e._inv.addItem(new ItemStack("minecraft:oak_log", 7));
