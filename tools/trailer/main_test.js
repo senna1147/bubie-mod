@@ -15,6 +15,7 @@ world.afterEvents.worldLoad.subscribe(async () => {
         log(`built in ${system.currentTick - t0} ticks; ground ${dim().getBlock(p(20, -1, 22))?.typeId}, far ${dim().getTopmostBlock({ x: at.x + 60, z: at.z - 60 })?.typeId}`);
         const player = spawnSimulatedPlayer({ dimension: dim(), ...p(0, 1, 12) }, "Actor", GameMode.Creative);
         await system.waitTicks(20);
+        log("hill behind: y " + dim().getTopmostBlock({ x: at.x, z: at.z - 62 })?.location.y);
         log("player " + player.name + " " + JSON.stringify(player.location));
         use(face(player));
         const t1 = system.currentTick;
