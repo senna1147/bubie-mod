@@ -230,7 +230,7 @@ for (const [name, s] of shots) {
         for (; ci < s.changes.length && s.changes[ci][0] <= f.t; ci++) for (const [x, y, z, id] of s.changes[ci][1]) {
             const o = cell(Number(x), Number(y), Number(z));
             if (!was.has(o)) was.set(o, vox[o]);
-            if (!ids.has(id)) ids.set(id, 0);
+            if (!ids.has(id)) { ids.set(id, kinds.length); kinds.push({ n: id, tex: [null, null, null], shape: "cube" }); }
             vox[o] = ids.get(id);
         }
         const img = render(f), x0 = (WD - CROP) >> 1;

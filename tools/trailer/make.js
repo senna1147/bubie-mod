@@ -113,7 +113,7 @@ export async function make() {
             const f = c.was ? Math.min(1, (system.currentTick - c.t0) / c.ticks) : 1, e = 0.5 - Math.cos(Math.PI * f) / 2, mix = (a, b) => a.map((v, i) => +(v + (b[i] - v) * e).toFixed(2));
             const mobs = dim().getEntities({ location: p(0, 0, 0), maxDistance: 60, type: "minecraft:zombie" }).map(pos);
             log(`F ${shot} ${t} ${JSON.stringify({ c: c.was ? mix(c.was.from, c.from) : c.from, l: c.was ? mix(c.was.to, c.to) : c.to, b: list.map((b) => [...pos(b.e), Math.round(b.e.getRotation().y), b.d.look.shell, b.d.look.outfit, b.status]), z: mobs })}`);
-            if (t % 40 === 0 && /tree|farm|mine|quarry|crowd/.test(shot)) changes(shot, t);
+            if (t % 40 === 0 && /tree|farm|mine|quarry|charge/.test(shot)) changes(shot, t);
         });
         await film(stand);
         log("SPOT " + JSON.stringify(at));
@@ -126,12 +126,12 @@ export async function make() {
 /** The blocks of the set that are not what they were, for the preview. */
 const first = new Map();
 function changes(shot, t) {
-    const boxes = { tree: [-17, 0, -3, -10, 8, 5], farm: [10, 0, -9, 20, 0, 1], mine: [15, 0, 8, 16, 4, 18], quarry: [-24, -9, 11, -16, 0, 19], crowd: [-28, -9, -9, 24, 7, 20] };
+    const boxes = { tree: [-17, 0, -3, -10, 8, 5], farm: [10, 0, -9, 20, 0, 1], mine: [15, 0, 8, 16, 4, 18], quarry: [-24, -9, 11, -16, 0, 19], charge: [3, 0, -10, 9, 1, -4] };
     const [x0, y0, z0, x1, y1, z1] = boxes[shot], out = [];
     for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) {
         const id = dim().getBlock(p(x, y, z))?.typeId.replace("minecraft:", ""), k = shot + x + "," + y + "," + z;
-        if (t === 0 || !first.has(k)) first.set(k, id);
-        else if (first.get(k) !== id) out.push(`${x},${y},${z},${id}`), first.set(k, id);
+        if (t === 0 && shot !== "charge") first.set(k, id);
+        else if ((first.get(k) ?? "air") !== id) out.push(`${x},${y},${z},${id}`), first.set(k, id);
     }
-    if (t) for (let i = 0; i < out.length || i === 0; i += 60) log(`C ${shot} ${t} ${out.slice(i, i + 60).join(" ")}`);
+    if (t || out.length) for (let i = 0; i < out.length || i === 0; i += 60) log(`C ${shot} ${t} ${out.slice(i, i + 60).join(" ")}`);
 }
