@@ -257,6 +257,7 @@ export async function film(player, only = null) {
         const cast_ = await shot.ready();
         await wait(Math.max(1, GAP - (system.currentTick - t0)));
         const from = system.currentTick;
+        onStep(shot.name, 0);
         const step = system.runInterval(() => onStep(shot.name, system.currentTick - from), 1);
         await shot.play(cast_);
         system.clearRun(step);

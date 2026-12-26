@@ -130,7 +130,7 @@ function changes(shot, t) {
     const [x0, y0, z0, x1, y1, z1] = boxes[shot], out = [];
     for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) {
         const id = dim().getBlock(p(x, y, z))?.typeId.replace("minecraft:", ""), k = shot + x + "," + y + "," + z;
-        if (t === 0) first.set(k, id);
+        if (t === 0 || !first.has(k)) first.set(k, id);
         else if (first.get(k) !== id) out.push(`${x},${y},${z},${id}`), first.set(k, id);
     }
     if (t) for (let i = 0; i < out.length || i === 0; i += 60) log(`C ${shot} ${t} ${out.slice(i, i + 60).join(" ")}`);
