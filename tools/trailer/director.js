@@ -73,14 +73,14 @@ function chests() {
         else block.getComponent("minecraft:inventory")?.container?.clearAll();
     }
 }
-const STATION = [5, 0, -8];
+const STATION = [5, 0, -6];
 function station() {
     set(...STATION, "bubie:bubie_station");
     const s = ensureStation(dim(), p(...STATION));
     if (s) addFuel(s, 200);
 }
 
-const LUMBER = { tool: "iron_axe", give: [["oak_sapling", 6]], chest: [-11, 0, 3], job: K.Job.LUMBERJACK, fast: true };
+const LUMBER = { tool: "iron_axe", give: [["oak_sapling", 6]], chest: [-11, 0, 3], job: K.Job.LUMBERJACK };
 const HERO = [0.5, 3.5];
 
 /** Every shot: what to prepare while the screen is magenta, then what happens. Times are in ticks (20 a second). */
@@ -88,12 +88,18 @@ export const SHOTS = [
     { name: "tree", ticks: 170, time: 10500, async ready() {
         grove();
         const b = cast(-12.5, 2.5, { ...LUMBER, area: [-16, -1, -2, -11, 9, 4], face: [-14, 1, 0] });
-        place([-9.2, 1.5, 7.4], [-13.4, 2.5, 0.5]);
+        place([-8.4, 1.5, -1.5], [-13.2, 2.0, 1.2]);
         return b;
     }, async play(b) {
         go(b);
-        move([-10.4, 1.2, 6.6], [-13.4, 2.6, 0.5], 170);
-        await wait(170);
+        move([-9.4, 1.25, -0.9], [-13.2, 2.0, 1.2], 170);
+        for (let t = 0, left = 0; t < 170; t++) {
+            await wait(1);
+            if (left) left--, left || dim().runCommand("gamerule randomtickspeed 0");
+            // the leaves of a felled tree go at their own slow pace: hurry them
+            else if (t < 120 && left === 0 && dim().getBlock(p(-14, 2, 0))?.isAir && !dim().getBlock(p(-14, 6, 0))?.isAir) dim().runCommand("gamerule randomtickspeed 500"), left = 40;
+        }
+        dim().runCommand("gamerule randomtickspeed 0");
     } },
     { name: "turn", ticks: 90, time: 10500, async ready() {
         const b = cast(...HERO, { face: [-6, 1, -2] });
@@ -102,7 +108,7 @@ export const SHOTS = [
     }, async play(b) {
         await wait(24);
         posed(b, [1.0, 1.0, 6.4]);
-        move([0.8, 0.85, 5.5], [0.5, 0.72, 3.5], 60, EasingType.OutCubic);
+        move([0.8, 0.9, 5.8], [0.5, 0.75, 3.5], 60, EasingType.OutCubic);
         await wait(34);
         b.pose = null;
         b.playGesture(K.Gesture.WAVE_BACK);
@@ -112,12 +118,12 @@ export const SHOTS = [
     { name: "boot", ticks: 100, time: 10500, async ready() {
         const b = cast(...HERO, { face: [0.9, 1, 6.4] });
         b.d.off = true, b.syncMode(), b.setProp("off", true);
-        place([0.9, 0.8, 5.9], [0.5, 0.68, 3.5]);
+        place([0.9, 0.9, 6.3], [0.5, 0.72, 3.5]);
         return b;
     }, async play(b) {
         await wait(8);
         b.startBoot();
-        move([0.7, 0.85, 5.4], [0.5, 0.72, 3.5], 90);
+        move([0.7, 0.9, 5.75], [0.5, 0.75, 3.5], 90);
         await wait(62);
         b.playGesture(K.Gesture.CELEBRATE);
         await wait(30);
@@ -148,22 +154,22 @@ export const SHOTS = [
     { name: "farm", ticks: 130, time: 10500, async ready() {
         field();
         const o = { tool: "iron_hoe", give: [["wheat_seeds", 20], ["carrot", 12]], chest: [9, 0, -3], job: K.Job.FARMER, area: [11, -1, -8, 19, 1, 0], fast: true };
-        const list = [cast(14.5, 1.6, { ...o, face: [14, 0, -3] }), cast(16.5, 1.6, { ...o, name: "Pixel", look: { shell: 3 }, face: [16, 0, -3] })];
-        place([15.6, 1.5, 5.4], [15.4, 0.6, -1.5]);
+        const list = [cast(14.8, 1.6, { ...o, face: [14, 0, -3] }), cast(16.3, 1.6, { ...o, name: "Pixel", look: { shell: 3 }, face: [16, 0, -3] })];
+        place([15.9, 1.9, -4.2], [15.5, 0.45, 1.4]);
         return list;
     }, async play(list) {
         go(...list);
-        move([15.2, 2.1, 4.4], [15.2, 0.4, -2.5], 130);
+        move([15.1, 1.6, -3.4], [15.5, 0.45, 1.4], 130);
         await wait(130);
     } },
     { name: "mine", ticks: 130, time: 10500, async ready() {
         rock();
         const b = cast(13.2, 13.5, { tool: "diamond_pickaxe", chest: [12, 0, 10], job: K.Job.MINER, area: [12, 0, 8, 16, 4, 18], fast: true, face: [15, 1, 14] });
-        place([9.6, 1.5, 15.4], [14.8, 1.2, 13.6]);
+        place([10.0, 1.3, 16.6], [14.2, 0.95, 13.3]);
         return b;
     }, async play(b) {
         go(b);
-        move([10.4, 1.3, 14.6], [15, 1.1, 13.7], 130);
+        move([10.5, 1.15, 15.9], [14.2, 0.95, 13.3], 130);
         await wait(130);
     } },
     { name: "quarry", ticks: 130, time: 10500, async ready() {
@@ -178,26 +184,26 @@ export const SHOTS = [
         await wait(130);
     } },
     { name: "guard", ticks: 130, time: 10500, async ready() {
-        const b = cast(-0.5, 9.5, { tool: "diamond_sword", job: K.Job.GUARD, chest: [7, 0, -8], area: [-7, -1, 3, 7, 3, 15], face: [5, 1, 9.5] });
-        place([1.8, 1.4, 14.6], [1.6, 0.9, 9.5]);
+        const b = cast(0.5, 9.5, { tool: "diamond_sword", job: K.Job.GUARD, chest: [7, 0, -8], area: [-7, -1, -4, 7, 3, 12], face: [0.5, 1, 4] });
+        place([3.4, 1.5, 12.2], [0.5, 0.9, 7]);
         return b;
     }, async play(b) {
-        go(b);
-        const z = dim().spawnEntity("minecraft:zombie", p(5.5, 0, 9.5));
+        const z = dim().spawnEntity("minecraft:zombie", p(0.5, 0, 5));
         z.addEffect("fire_resistance", 2000, { showParticles: false });
-        z.setRotation({ x: 0, y: 90 });
-        move([1.0, 1.2, 13.4], [1.2, 0.8, 9.5], 130);
-        await wait(130);
+        move([3.0, 1.3, 9.6], [0.5, 0.85, 5.6], 130);
+        await wait(14);
+        go(b);
+        await wait(116);
     } },
-    { name: "charge", ticks: 120, time: 10500, async ready() {
+    { name: "charge", ticks: 140, time: 10500, async ready() {
         station();
-        const b = cast(5.6, -4.4, { energy: 0.03, home: STATION, chest: [7, 0, -8], tool: "iron_axe", job: K.Job.LUMBERJACK, area: [-16, -1, -2, -11, 9, 4], face: [5.5, 1, -8] });
-        place([7.4, 1.5, -2.6], [5.6, 0.7, -7]);
+        const b = cast(6.8, -0.8, { energy: 0.03, home: STATION, chest: [7, 0, -8], tool: "iron_axe", job: K.Job.LUMBERJACK, area: [-16, -1, -2, -11, 9, 4], face: [5.5, 1, -6] });
+        place([9.2, 1.5, -1.0], [5.9, 0.6, -4.6]);
         return b;
     }, async play(b) {
         go(b);
-        move([6.6, 1.2, -3.8], [5.6, 0.7, -7], 120);
-        await wait(120);
+        move([8.5, 1.15, -2.2], [5.8, 0.6, -5.0], 140);
+        await wait(140);
     } },
     { name: "outfits", ticks: 170, time: 10500, async ready() {
         const b = cast(...HERO, { face: [0.7, 1, 6] });
@@ -215,21 +221,25 @@ export const SHOTS = [
         }
         await wait(2);
     } },
-    { name: "crowd", ticks: 230, time: 10500, async ready() {
-        grove(), field(), rock(), pit();
-        const o = { fast: true }, all = [];
-        const L = { ...LUMBER, area: [-27, -1, -7, -11, 9, 10] };
-        for (const [i, [x, z]] of [[-12, 3], [-18, 1], [-19, -1], [-15, 7], [-23, 1]].entries()) all.push(cast(x + 0.5, z + 0.5, { ...L, look: { shell: i } }));
-        for (const [i, [x, z]] of [[12, 2], [14, 2], [16, 2], [18, 2]].entries()) all.push(cast(x + 0.5, z + 0.5, { ...o, tool: "iron_hoe", give: [["wheat_seeds", 20], ["carrot", 12]], chest: [9, 0, -3], job: K.Job.FARMER, area: [11, -1, -8, 19, 1, 0], look: { shell: 7 - i } }));
-        for (const [i, [x, z]] of [[13, 12], [13, 14], [13, 16]].entries()) all.push(cast(x + 0.5, z + 0.5, { ...o, tool: "diamond_pickaxe", chest: [12, 0, 10], job: K.Job.MINER, area: [12, 0, 8, 16, 4, 18], look: { shell: i * 2 } }));
-        for (const [i, [x, z]] of [[-20, 14], [-18, 16], [-22, 16], [-20, 17]].entries()) all.push(cast(x + 0.5, z + 0.5, { ...o, y: -3, tool: "diamond_pickaxe", give: [["cobblestone", 32]], chest: [-15, 0, 15], job: K.Job.QUARRY, area: [-23, -9, 12, -17, -1, 18], look: { shell: 6 - i } }));
-        for (const [i, [x, z]] of [[-3, 8], [4, 6], [-4, 1], [4, 1]].entries()) all.push(cast(x + 0.5, z + 0.5, { ...o, tool: "iron_sword", chest: [7, 0, -8], job: K.Job.GUARD, area: [-8, -1, -6, 8, 3, 16], look: { shell: i } }));
-        place([0.5, 2.6, 15.5], [0.5, 1.2, 0]);
+    { name: "crowd", ticks: 200, time: 10500, async ready() {
+        const all = [], tools = ["iron_axe", "diamond_pickaxe", "iron_hoe", "iron_shovel", "iron_sword"];
+        const jobs = [K.Job.LUMBERJACK, K.Job.MINER, K.Job.FARMER, K.Job.DIGGER, K.Job.GUARD];
+        for (let r = 0; r < 4; r++) for (let i = 0; i < 5; i++) {
+            const n = r * 5 + i, x = 0.5 + (i - 2) * 1.8 + (r % 2 ? 0.5 : -0.4) * (i === 2 && r === 0 ? 0 : 1), z = 8 - r * 2.1;
+            const b = cast(x, z, { tool: tools[(i + r * 2) % 5], job: jobs[(i + r * 2) % 5], look: { shell: n % 8, cloth: (n * 5) % 12, glow: (n * 3) % 8 }, name: "Bubie" });
+            posed(b, [0.5, 1.5, 24]);
+            all.push(b);
+        }
+        place([0.5, 0.95, 10.4], [0.5, 0.75, 8]);
         return all;
     }, async play(all) {
-        go(...all);
-        move([0.5, 25, 39], [0.5, -3, 3], 215);
-        await wait(230);
+        await wait(16);
+        move([0.5, 6.2, 18.5], [0.5, 0.1, 4.6], 110, EasingType.InOutCubic);
+        await wait(80);
+        for (const [i, b] of all.entries()) system.runTimeout(() => { if (b.e.isValid) b.playGesture(K.Gesture.CELEBRATE), i % 4 || b.voice("bubie.chirp_happy", 0.8); }, (i * 7) % 20);
+        await wait(52);
+        for (const [i, b] of all.entries()) system.runTimeout(() => { if (b.e.isValid) b.playGesture(K.Gesture.WAVE_BACK); }, (i * 3) % 12);
+        await wait(52);
     } },
     { name: "pet", ticks: 130, time: 12300, async ready() {
         const b = cast(...HERO, { face: [0.7, 1, 6] });

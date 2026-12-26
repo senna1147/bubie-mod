@@ -126,7 +126,7 @@ export async function make() {
 /** The blocks of the set that are not what they were, for the preview. */
 const first = new Map();
 function changes(shot, t) {
-    const boxes = { tree: [-17, 0, -3, -10, 7, 5], farm: [10, 0, -9, 20, 0, 1], mine: [15, 0, 8, 16, 4, 18], quarry: [-24, -9, 11, -16, 0, 19], crowd: [-28, -9, -9, 24, 7, 20] };
+    const boxes = { tree: [-17, 0, -3, -10, 8, 5], farm: [10, 0, -9, 20, 0, 1], mine: [15, 0, 8, 16, 4, 18], quarry: [-24, -9, 11, -16, 0, 19], crowd: [-28, -9, -9, 24, 7, 20] };
     const [x0, y0, z0, x1, y1, z1] = boxes[shot], out = [];
     for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) {
         const id = dim().getBlock(p(x, y, z))?.typeId.replace("minecraft:", ""), k = shot + x + "," + y + "," + z;

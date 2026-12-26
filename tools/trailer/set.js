@@ -134,14 +134,16 @@ export function pit() {
     for (let i = 0; i < 3; i++) fill(-23 + i, -3, 12, -23 + i, -1 - i, 12, "cobblestone");
 }
 
+/** Where a camera stands or looks close to the ground: nothing grows there. */
+const CLEAR = [[-7, -9, 9, 20], [-18, -4, -7, 8], [7, -9, 21, 8], [8, 8, 15, 20], [-25, 10, -14, 25]];
 function garden() {
     for (let z = -10; z <= 24; z++) for (let x = -1; x <= 1; x++) if (x === 0 || rnd(x, z) > 0.25) set(x, -1, z, "grass_path");
     for (let x = 2; x <= 10; x++) set(x, -1, -2, "grass_path");
     for (let x = -10; x <= -2; x++) set(x, -1, 2, "grass_path");
-    for (const [x, z] of [[-3, -7], [3, -4], [-3, 5], [3, 9], [-3, 17], [9, 3], [-10, 10]]) lamp(x, z);
+    for (const [x, z] of [[-3, -7], [3, -4], [-5, 6], [4, 12], [-4, 17], [9, 3], [-10, 11]]) lamp(x, z);
     const plants = ["poppy", "dandelion", "cornflower", "oxeye_daisy", "short_grass", "short_grass", "short_grass", "short_grass"];
     for (let x = -W; x <= W; x++) for (let z = N; z <= S; z++) {
-        if (rnd(x, z, 3) > 0.16 || Math.abs(x) < 5 && z > -9 && z < 14) continue;
+        if (rnd(x, z, 3) > 0.16 || CLEAR.some(([x0, z0, x1, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1)) continue;
         const under = dim().getBlock(p(x, -1, z)), here = dim().getBlock(p(x, 0, z));
         if (under?.typeId === "minecraft:grass_block" && here?.isAir) set(x, 0, z, plants[Math.floor(rnd(z, x, 5) * plants.length)]);
     }

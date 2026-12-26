@@ -82,7 +82,7 @@ function load(name) {
 const missing = new Set();
 const kinds = names.map((n) => {
     if (n === "air" || n === "structure_void") return null;
-    let t = blocks[n]?.textures ?? n;
+    let t = (blocks[n] ?? blocks[{ grass_block: "grass" }[n]])?.textures ?? n;
     if (typeof t === "string") t = { up: t, down: t, side: t };
     const side = t.side ?? t.north ?? t.south ?? t.up, tex = [load(t.up ?? side), load(side), load(t.down ?? side)];
     if (!tex[1]) missing.add(n);
